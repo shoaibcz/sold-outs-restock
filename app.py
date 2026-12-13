@@ -65,26 +65,43 @@ def load_cards(client, flags):
 
 # --- HTML ---------------------------------------------------------------------------------------
 CSS = """
-*{box-sizing:border-box}body{margin:0;font:17px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3f4f6;color:#111}
-header{background:#0b6e4f;color:#fff;padding:14px 16px}h1{font-size:20px;margin:0 0 4px}header p{margin:0;opacity:.9;font-size:15px}
-main{padding:12px;max-width:640px;margin:0 auto}
-form.rep{display:flex;gap:8px;margin:0 0 12px}select,input,textarea,button{font:inherit}
-select,input[type=text],textarea{width:100%;min-height:48px;padding:10px;border:1px solid #9ca3af;border-radius:10px;background:#fff}
-button{min-height:48px;padding:0 18px;border:0;border-radius:10px;background:#0b6e4f;color:#fff;font-weight:600}
-.summary{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.summary span{padding:4px 10px;border-radius:999px;background:#fff;font-size:15px}
-.card{background:#fff;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.card h2{font-size:18px;margin:0}.deal{margin:2px 0 0;color:#374151}
-.badge{flex:none;display:inline-block;padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
-.b-call{background:#0b6e4f;color:#fff}.b-cap{background:#f59e0b;color:#111}.b-skip{background:#e5e7eb;color:#374151}.b-dnc{background:#b91c1c;color:#fff}
-.why{margin:10px 0 6px}.money{font-size:22px;font-weight:700}.range{color:#4b5563;font-size:15px}
-.meta{color:#4b5563;font-size:15px;margin:6px 0 0}
-details{margin:10px 0 0;border-top:1px solid #e5e7eb;padding-top:6px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:#0b6e4f}
-blockquote{margin:6px 0 10px;padding:8px 12px;border-left:4px solid #f59e0b;background:#fffbeb}blockquote small{display:block;color:#4b5563;margin-top:4px}
-.mark{margin:10px 0 0;padding:10px;border-radius:10px;background:#eef2ff}
-.markform label{display:block;margin:8px 0 4px;font-size:15px;font-weight:600}.markform button{width:100%;margin-top:10px}
-.msg{padding:12px;border-radius:10px;margin:0 0 12px}.ok{background:#dcfce7}.err{background:#fee2e2}
-footer{color:#6b7280;font-size:14px;text-align:center;padding:16px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:17px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14121f;
+background:linear-gradient(135deg,#c7d2fe 0%,#e9d5ff 45%,#fbcfe8 75%,#a7f3d0 100%) fixed}
+header,main>*,.panel{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(60,40,120,.10)}
+header{max-width:640px;margin:12px auto 0;width:calc(100% - 24px);border-radius:22px;padding:14px 18px;
+display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0}header p{margin:0;font-size:14px;color:#4b4760}
+header p strong{color:#14121f}
+main{padding:12px;max-width:640px;margin:0 auto}main>*{border-radius:22px}
+select,input,textarea,button{font:inherit}
+form.rep{display:flex;gap:8px;padding:8px;margin:0 0 12px}
+select,input[type=text],textarea{width:100%;min-height:48px;padding:10px 16px;border:1px solid #e4e1ef;border-radius:999px;background:#f7f6fb;color:inherit}
+.markform select,.markform input[type=text]{border-radius:14px}
+button{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#5b3fd6;color:#fff;font-weight:700;
+box-shadow:0 4px 14px rgba(91,63,214,.35);cursor:pointer}
+button:active{transform:translateY(1px)}
+.summary{display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin:0 0 12px}
+.summary span{padding:8px 14px;border-radius:999px;background:#fff;font-size:15px;border:1px solid #ece9f5;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.summary span:first-child{background:#5b3fd6;color:#fff;border-color:#5b3fd6;font-weight:700}
+.card{padding:18px;margin:0 0 12px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0}.deal{margin:2px 0 0;color:#4b4760}
+.badge{flex:none;display:inline-block;padding:8px 16px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.b-call{background:#2f6f4f;color:#fff;box-shadow:0 4px 12px rgba(47,111,79,.35)}.b-cap{background:#fde68a;color:#3b2a00}
+.b-skip{background:#eceaf3;color:#3f3b52}.b-dnc{background:#b91c1c;color:#fff}
+.why{margin:12px 0 8px}
+.money{font-size:34px;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.range{color:#5d5873;font-size:15px}
+.meta{color:#5d5873;font-size:14px;margin:10px 0 0}
+details{margin:12px 0 0;border-top:1px solid #ece9f5;padding-top:6px}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#5b3fd6}
+blockquote{margin:6px 0 10px;padding:12px 14px;border-radius:14px;background:#fdf3c4;border:1px solid #f5e39a}
+blockquote small{display:block;color:#5d5873;margin-top:6px;font-size:13px}
+.mark{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#ede9fe}
+.markform label{display:block;margin:10px 0 4px;font-size:14px;font-weight:700}.markform button{width:100%;margin-top:14px}
+.msg{padding:12px 16px;margin:0 0 12px}.ok{background:#dcfce7}.err{background:#fee2e2}
+footer{color:#4b4760;font-size:13px;text-align:center;padding:16px}
 """
 
 
@@ -131,13 +148,13 @@ def render_page(cards, reps, rep="", today=None, message=None, error=None):
         f'<option value="{e(rid)}"{" selected" if rid == rep else ""}>{e(name)} ({e(rid)})</option>'
         for rid, name in sorted(reps.items(), key=lambda kv: kv[1] or ""))
     n = counts(shown)
-    summary = "".join(f"<span>{e(lbl)}: {n.get(k, 0)}</span>" for k, lbl in
+    summary = f"<span>All: {len(shown)}</span>" + "".join(f"<span>{e(lbl)}: {n.get(k, 0)}</span>" for k, lbl in
                       (("call", "Call"), ("check_capacity", "Small raise"), ("skip", "Skip"), ("do_not_contact", "Don't contact")))
     msg = (f'<div class="msg ok">{e(message)}</div>' if message else "") + (f'<div class="msg err">{e(error)}</div>' if error else "")
     body = "".join(render_card(c, rep) for c in shown) or '<p class="card">No sold-outs for this rep today.</p>'
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Today's sold-outs</title><style>{CSS}</style></head>
-<body><header><h1>Today's sold-outs</h1><p>{e(today.get("date", ""))} &middot; team time {e(today.get("team_time", ""))} &middot; {len(shown)} task{"" if len(shown) == 1 else "s"}</p></header>
+<body><header><h1>Today's sold-outs</h1><p>{e(today.get("date", ""))} &middot; team time <strong>{e(today.get("team_time", ""))}</strong> &middot; <strong>{len(shown)}</strong> task{"" if len(shown) == 1 else "s"}</p></header>
 <main>{msg}<form class="rep" method="get" action="/"><select name="rep" aria-label="Rep" onchange="this.form.submit()">{opts}</select><button type="submit">Show</button></form>
 <div class="summary">{summary}</div>{body}</main><footer>{e(FOOTER)}</footer></body></html>"""
 
