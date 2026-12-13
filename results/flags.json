@@ -1,0 +1,2755 @@
+{
+ "M10003": {
+  "merchant_id": "M10003",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-001717",
+    "quote": "we set up the monthly top-up back in the spring and it's been working fine ever since",
+    "why": "Merchant has a standing monthly top-up arrangement in place.",
+    "source": "merchant reply",
+    "date": "2026-04-14"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 18,
+  "error": null
+ },
+ "M10001": {
+  "merchant_id": "M10001",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-002114",
+    "quote": "Full. Not raising it.",
+    "why": "Merchant says fully booked and won't raise the cap.",
+    "source": "merchant reply",
+    "date": "2026-06-21"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-000943",
+    "quote": "Could someone please stop these. I've asked before.",
+    "why": "Merchant asked for contact to stop.",
+    "source": "merchant reply",
+    "date": "2025-12-23"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-003606",
+    "quote": "no slots. refunded as goodwill",
+    "why": "Customers refunded because they couldn't get booked in.",
+    "source": "refund reason",
+    "date": "2026-06-28"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 67,
+  "error": null
+ },
+ "M11395": {
+  "merchant_id": "M11395",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 9,
+  "error": null
+ },
+ "M11571": {
+  "merchant_id": "M11571",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "RF-004044",
+    "quote": "Merchant only has two of them working so diary is rammed, next opening 7 weeks away.",
+    "why": "Diary full with small team, next slot seven weeks out.",
+    "source": "refund reason",
+    "date": "2026-08-24"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002423",
+    "quote": "can u just emial me which deal and what number i need to change to",
+    "why": "Merchant asks for email rather than a call.",
+    "source": "merchant reply",
+    "date": "2026-08-17"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-004044",
+    "quote": "Customer unable to redeem.",
+    "why": "Customer refunded because they couldn't book a slot.",
+    "source": "refund reason",
+    "date": "2026-08-24"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 31,
+  "error": null
+ },
+ "M10703": {
+  "merchant_id": "M10703",
+  "flags": [
+   {
+    "flag": "service_problems",
+    "id": "RF-001532",
+    "quote": "Dble booked. Their diary system obviously not working.",
+    "why": "Customer refunded after a double booking at reception.",
+    "source": "refund reason",
+    "date": "2025-11-17"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-010176",
+    "quote": "34 ok'd",
+    "why": "Rep note says merchant approved a cap of 34.",
+    "source": "rep note",
+    "date": "2026-03-04"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M10240": {
+  "merchant_id": "M10240",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-001212",
+    "quote": "we’ll be keeping it that way. Last time we went over, customers waited ages and left us a few unhappy reviews",
+    "why": "Merchant refuses to raise cap after past overcapacity caused long waits.",
+    "source": "merchant reply",
+    "date": "2026-01-30"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001258",
+    "quote": "the sold out emails are doing my head in. Could someone switch them off for the salon?",
+    "why": "Merchant wants sold-out contact switched off, clearly unwelcoming of outreach.",
+    "source": "merchant reply",
+    "date": "2026-02-09"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-002682",
+    "quote": "CX unable to book before expiry, merchant no availability. Full refund £35 processed.",
+    "why": "Recent refund because customer couldn't book before voucher expired.",
+    "source": "refund reason",
+    "date": "2026-03-05"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 39,
+  "error": null
+ },
+ "M11893": {
+  "merchant_id": "M11893",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-012376",
+    "quote": "Femi happy to lift the cap, going with 105.",
+    "why": "Merchant agreed to raise the cap to 105 most recently.",
+    "source": "rep note",
+    "date": "2026-06-25"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RV-008403",
+    "quote": "Cancelled my table the same morning because of a 'private function' but only after I rang to check.",
+    "why": "Customer reports merchant cancelled their booking.",
+    "source": "review",
+    "date": "2026-07-26"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-003797",
+    "quote": "No tables free before it expired. Restaurant said booked up for weeks, the earliest was 6 weeks away.",
+    "why": "Refund because customer couldn't book before voucher expired.",
+    "source": "refund reason",
+    "date": "2026-07-22"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 19,
+  "error": null
+ },
+ "M10168": {
+  "merchant_id": "M10168",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M10444": {
+  "merchant_id": "M10444",
+  "flags": [
+   {
+    "flag": "service_problems",
+    "id": "RV-008644",
+    "quote": "told they'd double booked and I'd have to come back another time",
+    "why": "Customer reports a double booking and was turned away.",
+    "source": "review",
+    "date": "2026-08-09"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RV-008191",
+    "quote": "They rang at 10am to say the therapist was off sick",
+    "why": "Appointment cancelled at short notice by merchant.",
+    "source": "review",
+    "date": "2026-07-14"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "RF-000729",
+    "quote": "Chantelle the therapist is booked out and next gap is after expiry",
+    "why": "Therapist fully booked; no availability before voucher expiry.",
+    "source": "refund reason",
+    "date": "2025-08-15"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-005011",
+    "quote": "18 ok'd",
+    "why": "Rep note shows merchant approved raising to 18 and was thrilled.",
+    "source": "rep note",
+    "date": "2025-06-06"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 12,
+  "error": null
+ },
+ "M10658": {
+  "merchant_id": "M10658",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-002181",
+    "quote": "Raise it to 30 please.",
+    "why": "Merchant explicitly asked to raise the cap after selling out.",
+    "source": "merchant reply",
+    "date": "2026-07-07"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-012182",
+    "quote": "she said she'd have done it earlier if she'd known",
+    "why": "Merchant welcomed raising the cap and would have done so sooner.",
+    "source": "rep note",
+    "date": "2026-06-17"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 10,
+  "error": null
+ },
+ "M10048": {
+  "merchant_id": "M10048",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-000139",
+    "quote": "Could you double it please? We’ve the room and I’d rather say yes than no.",
+    "why": "Merchant agreed to raise the cap and asked for it doubled.",
+    "source": "merchant reply",
+    "date": "2025-09-08"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M12820": {
+  "merchant_id": "M12820",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M11287": {
+  "merchant_id": "M11287",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-001423",
+    "quote": "yes please to a top up, 25 if possible",
+    "why": "Merchant replied agreeing to raise the cap to 25.",
+    "source": "merchant reply",
+    "date": "2026-02-27"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 27,
+  "error": null
+ },
+ "M10002": {
+  "merchant_id": "M10002",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-000400",
+    "quote": "We're booked solid most weekends and I'd rather not overbook.",
+    "why": "Merchant says diary is booked solid and won't overbook.",
+    "source": "merchant reply",
+    "date": "2025-10-14"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001008",
+    "quote": "dont call",
+    "why": "Merchant explicitly asked not to be called.",
+    "source": "merchant reply",
+    "date": "2025-12-29"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-003903",
+    "quote": "no appts avail b4 expiry (earliest = 6 wks). exp extension delcined by merchant so refunding",
+    "why": "Customer couldn't book before expiry, refunded.",
+    "source": "refund reason",
+    "date": "2026-08-07"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 49,
+  "error": null
+ },
+ "M10004": {
+  "merchant_id": "M10004",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-005082",
+    "quote": "would sell more now, gets a 2nd therapist in at busy times",
+    "why": "Merchant said they would sell more and can add a second therapist.",
+    "source": "rep note",
+    "date": "2025-06-10"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "N-013750",
+    "quote": "shut. no answer",
+    "why": "Merchant premises shut and unreachable recently.",
+    "source": "rep note",
+    "date": "2026-09-08"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M10005": {
+  "merchant_id": "M10005",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-010930",
+    "quote": "packed. xmas parties booked into September already",
+    "why": "Diary is full, booked months ahead",
+    "source": "rep note",
+    "date": "2026-04-14"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-008581",
+    "quote": "Leanne says yes 46",
+    "why": "Merchant agreed to raise cap to 46",
+    "source": "rep note",
+    "date": "2025-12-09"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "N-009087",
+    "quote": "rings out. no vm. text instead",
+    "why": "Phone unanswered; rep switched to texting",
+    "source": "rep note",
+    "date": "2026-01-02"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 16,
+  "error": null
+ },
+ "M10006": {
+  "merchant_id": "M10006",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-005668",
+    "quote": "Amira said just do it",
+    "why": "Merchant gave go-ahead to raise the cap to 15.",
+    "source": "rep note",
+    "date": "2025-07-12"
+   },
+   {
+    "flag": "self_serves",
+    "id": "N-005961",
+    "quote": "auto top up. wasted trip",
+    "why": "Rep notes merchant tops up automatically; no call needed.",
+    "source": "rep note",
+    "date": "2025-07-26"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-002681",
+    "quote": "salon cancelled the day before by text but she never got it, travelled 40 mins for nothing",
+    "why": "Customer affected by a cancellation and refunded.",
+    "source": "refund reason",
+    "date": "2026-03-05"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "N-005668",
+    "quote": "two therapists so fine for 15",
+    "why": "Small team of two therapists limits how many customers they take.",
+    "source": "rep note",
+    "date": "2025-07-12"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M10007": {
+  "merchant_id": "M10007",
+  "flags": [
+   {
+    "flag": "service_problems",
+    "id": "RV-007395",
+    "quote": "every time I tried to book there was nothing for weeks, and my voucher ran out in the meantime",
+    "why": "Customer couldn't book before voucher expired, suggesting limited availability.",
+    "source": "review",
+    "date": "2026-06-02"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-000876",
+    "quote": "Short break in the Lake District. Replies from Thursday.",
+    "why": "Merchant is away and will only reply from Thursday.",
+    "source": "merchant reply",
+    "date": "2025-12-17"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 8,
+  "error": null
+ },
+ "M10024": {
+  "merchant_id": "M10024",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 4,
+  "error": null
+ },
+ "M10027": {
+  "merchant_id": "M10027",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "N-013294",
+    "quote": "after scool hols she says. leave",
+    "why": "Merchant wants to be left alone until after school holidays.",
+    "source": "rep note",
+    "date": "2026-08-14"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-012175",
+    "quote": "S thrilled. 13 ok'd",
+    "why": "Merchant seemingly approved 13 extra places and was pleased.",
+    "source": "rep note",
+    "date": "2026-06-16"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M10038": {
+  "merchant_id": "M10038",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M10053": {
+  "merchant_id": "M10053",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-011322",
+    "quote": "Gemma no problem w/ more vouchers. 17.",
+    "why": "Merchant agreed to raise the voucher cap to 17.",
+    "source": "rep note",
+    "date": "2026-05-05"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M10075": {
+  "merchant_id": "M10075",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-009913",
+    "quote": "just her so was nervous",
+    "why": "Solo operator, nervous about volume; rep told her to go steady.",
+    "source": "rep note",
+    "date": "2026-02-18"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M10078": {
+  "merchant_id": "M10078",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002718",
+    "quote": "I'm on holiday with my phone switched off, so you'll hear from me on Thursday.",
+    "why": "Merchant is away and unreachable until Thursday.",
+    "source": "merchant reply",
+    "date": "2026-10-09"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-013807",
+    "quote": "agreed to 40. wants reminder in 8 wks",
+    "why": "Merchant agreed to raise cap to 40 and wants a later reminder.",
+    "source": "rep note",
+    "date": "2026-09-10"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RV-002362",
+    "quote": "Turned up and was told they'd double booked and I'd have to come back another time.",
+    "why": "Customer reports a double booking.",
+    "source": "review",
+    "date": "2025-09-10"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 9,
+  "error": null
+ },
+ "M10090": {
+  "merchant_id": "M10090",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-009806",
+    "quote": "Paul says yes 30",
+    "why": "Rep note records the merchant agreeing to a cap of 30.",
+    "source": "rep note",
+    "date": "2026-02-13"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 4,
+  "error": null
+ },
+ "M10095": {
+  "merchant_id": "M10095",
+  "flags": [
+   {
+    "flag": "self_serves",
+    "id": "DAR-000377",
+    "quote": "I've topped it up myself using the link so no need to chase.",
+    "why": "Merchant raises the cap themselves via the link without needing a call.",
+    "source": "merchant reply",
+    "date": "2025-10-12"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002586",
+    "quote": "I'm not checking emails until Wednesday, so please contact Lucy about any bookings or vouchers.",
+    "why": "Merchant is away and unreachable for a while, redirecting contact to Lucy.",
+    "source": "merchant reply",
+    "date": "2026-09-18"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M10127": {
+  "merchant_id": "M10127",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 24,
+  "error": null
+ },
+ "M10147": {
+  "merchant_id": "M10147",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001962",
+    "quote": "im at a festival with no signal and back Tuseday",
+    "why": "Merchant away and unreachable until Tuesday.",
+    "source": "merchant reply",
+    "date": "2026-05-24"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-003591",
+    "quote": "Phone never answered, emails ignored, tried again Tuesday still nothing.",
+    "why": "Customer couldn't reach merchant and requested a refund.",
+    "source": "refund reason",
+    "date": "2026-06-25"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 15,
+  "error": null
+ },
+ "M10161": {
+  "merchant_id": "M10161",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-013730",
+    "quote": "Lauren wants it live again. cap 13",
+    "why": "Merchant wants deal live again with a cap of 13.",
+    "source": "rep note",
+    "date": "2026-09-06"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M10165": {
+  "merchant_id": "M10165",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-013499",
+    "quote": "1 rooms all booked solid so no worries on capacity",
+    "why": "Rep note says the single room is booked solid.",
+    "source": "rep note",
+    "date": "2026-08-22"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-002261",
+    "quote": "update the cap to 20 and ill sort the rota",
+    "why": "Merchant asked for the cap to be raised and will handle staffing.",
+    "source": "merchant reply",
+    "date": "2026-07-20"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002376",
+    "quote": "Out of office unitl Friday. For anything about the facial vouchers, please email Kayleigh",
+    "why": "Merchant is away and directs voucher queries to email.",
+    "source": "merchant reply",
+    "date": "2026-08-11"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RV-001469",
+    "quote": "they still took far more bookings than they could handle",
+    "why": "Customer says the merchant was overbooked and short staffed.",
+    "source": "review",
+    "date": "2025-07-22"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 14,
+  "error": null
+ },
+ "M10249": {
+  "merchant_id": "M10249",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M10262": {
+  "merchant_id": "M10262",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 0,
+  "error": null
+ },
+ "M10286": {
+  "merchant_id": "M10286",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-001709",
+    "quote": "Please carry on and top up",
+    "why": "Merchant gave standing OK to top up the deal.",
+    "source": "merchant reply",
+    "date": "2026-04-14"
+   },
+   {
+    "flag": "self_serves",
+    "id": "DAR-000683",
+    "quote": "Have just pressed the link, hope that worked.",
+    "why": "Merchant raised the cap herself via the Deal Alert link.",
+    "source": "merchant reply",
+    "date": "2025-11-20"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "N-007221",
+    "quote": "Kemi says 1 rooms can't do 3 at once.",
+    "why": "Merchant has one room and can't serve multiple customers simultaneously.",
+    "source": "rep note",
+    "date": "2025-10-04"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001709",
+    "quote": "I'll not be near a cmputer until Tuesday.",
+    "why": "Merchant is temporarily unreachable.",
+    "source": "merchant reply",
+    "date": "2026-04-14"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 9,
+  "error": null
+ },
+ "M10325": {
+  "merchant_id": "M10325",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 4,
+  "error": null
+ },
+ "M10345": {
+  "merchant_id": "M10345",
+  "flags": [
+   {
+    "flag": "service_problems",
+    "id": "RV-003100",
+    "quote": "got a call at 4pm saying they had 'staffing issues' and cancelled. Second time this has happened.",
+    "why": "Customer reports repeated merchant-side cancellations due to staffing issues.",
+    "source": "review",
+    "date": "2025-10-18"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M10355": {
+  "merchant_id": "M10355",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-010780",
+    "quote": "two therapists so fine for 20",
+    "why": "Small team of two therapists, limited to about 20 customers",
+    "source": "rep note",
+    "date": "2026-04-07"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-010780",
+    "quote": "Hannah said just do it",
+    "why": "Merchant gave go-ahead to raise the cap",
+    "source": "rep note",
+    "date": "2026-04-07"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M10404": {
+  "merchant_id": "M10404",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-012371",
+    "quote": "cap raised. 40.",
+    "why": "Merchant agreed to raise the cap to 40 on the most recent call.",
+    "source": "rep note",
+    "date": "2026-06-25"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RV-001716",
+    "quote": "no dates available at all. had to buy something else instead.",
+    "why": "Customer couldn't book with the voucher and bought something else instead.",
+    "source": "review",
+    "date": "2025-08-05"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M10425": {
+  "merchant_id": "M10425",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-001925",
+    "quote": "we are an activity centre with a maximum of 2 sessions at once",
+    "why": "Merchant states a hard limit of two concurrent sessions.",
+    "source": "merchant reply",
+    "date": "2026-05-18"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M10427": {
+  "merchant_id": "M10427",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 12,
+  "error": null
+ },
+ "M10460": {
+  "merchant_id": "M10460",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-010450",
+    "quote": "happy to raise",
+    "why": "Rep note says merchant is happy to raise the cap.",
+    "source": "rep note",
+    "date": "2026-03-17"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M10464": {
+  "merchant_id": "M10464",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-011650",
+    "quote": "booked solid",
+    "why": "Rep note says merchant is booked solid.",
+    "source": "rep note",
+    "date": "2026-05-20"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M10495": {
+  "merchant_id": "M10495",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-002149",
+    "quote": "we're keeping it at 10 on purpose so we don't get swamped",
+    "why": "Merchant deliberately keeps the cap low to avoid being overwhelmed.",
+    "source": "merchant reply",
+    "date": "2026-06-26"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M10502": {
+  "merchant_id": "M10502",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "RF-001881",
+    "quote": "Merchant has 1 rooms and all are booked solid, per Tom.",
+    "why": "Merchant reportedly fully booked with a single room",
+    "source": "refund reason",
+    "date": "2025-12-15"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RV-008080",
+    "quote": "she couldn't get a single date",
+    "why": "Recent review: customer couldn't book any date for voucher",
+    "source": "review",
+    "date": "2026-07-08"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 34,
+  "error": null
+ },
+ "M10507": {
+  "merchant_id": "M10507",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001671",
+    "quote": "bank holiday weekend off!! back Monday and ill sort it then.",
+    "why": "Merchant away over the bank holiday, will deal with it on return.",
+    "source": "merchant reply",
+    "date": "2026-04-09"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-004497",
+    "quote": "Phone just rings out and nobody has replied to any of my emails. I want my money back please.",
+    "why": "Recent refund: customer cannot book, phone and emails unanswered.",
+    "source": "refund reason",
+    "date": "2026-10-24"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "RF-002059",
+    "quote": "Holly the therapist is booked out and next gap is after expiry.",
+    "why": "Therapist fully booked, no availability before voucher expiry.",
+    "source": "refund reason",
+    "date": "2025-12-25"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 39,
+  "error": null
+ },
+ "M10530": {
+  "merchant_id": "M10530",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-002772",
+    "quote": "just two girls part time here and 3 rooms, and the last time we let the numbers run away the whole diary went to pieces",
+    "why": "Merchant says small team and limited rooms; declined top-up, most recent row.",
+    "source": "merchant reply",
+    "date": "2026-10-17"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001038",
+    "quote": "one is plenty, so none please",
+    "why": "Merchant complained about repeated emails and a phone call; wants no further contact.",
+    "source": "merchant reply",
+    "date": "2026-01-07"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 20,
+  "error": null
+ },
+ "M10534": {
+  "merchant_id": "M10534",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M10547": {
+  "merchant_id": "M10547",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-014012",
+    "quote": "Tariq no problem w/ more vouchers. 20.",
+    "why": "Merchant agreed to more vouchers, raising cap to 20.",
+    "source": "rep note",
+    "date": "2026-09-19"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 12,
+  "error": null
+ },
+ "M10557": {
+  "merchant_id": "M10557",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 0,
+  "error": null
+ },
+ "M10616": {
+  "merchant_id": "M10616",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-000117",
+    "quote": "Could you push it up to 20? I'd rather not turn people away.",
+    "why": "Merchant asks to raise the cap to 20 and wants to avoid turning people away.",
+    "source": "merchant reply",
+    "date": "2025-09-02"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M10630": {
+  "merchant_id": "M10630",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-013334",
+    "quote": "she raised to 31 there n then",
+    "why": "Merchant agreed on the phone to raise the cap to 31.",
+    "source": "rep note",
+    "date": "2026-08-16"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 4,
+  "error": null
+ },
+ "M10653": {
+  "merchant_id": "M10653",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-011177",
+    "quote": "just her so was nervous. still went to 19. told her go steady",
+    "why": "Solo operator, nervous about volume, rep told her to go steady",
+    "source": "rep note",
+    "date": "2026-04-26"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-002639",
+    "quote": "the massage was cut short because of a staff shortage",
+    "why": "Refund after treatment cut short due to staff shortage",
+    "source": "refund reason",
+    "date": "2026-02-28"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 14,
+  "error": null
+ },
+ "M10656": {
+  "merchant_id": "M10656",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-012802",
+    "quote": "booked solid",
+    "why": "Most recent rep note says merchant is booked solid.",
+    "source": "rep note",
+    "date": "2026-07-19"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-009748",
+    "quote": "no problem w/ more vouchers",
+    "why": "Merchant agreed to more vouchers and a higher cap.",
+    "source": "rep note",
+    "date": "2026-02-09"
+   },
+   {
+    "flag": "self_serves",
+    "id": "N-005608",
+    "quote": "sells out every Thursday, tops up every Thursday",
+    "why": "Merchant tops up cap weekly without needing a call.",
+    "source": "rep note",
+    "date": "2025-07-09"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-002162",
+    "quote": "had to cancel all bookings",
+    "why": "Customer refunded after venue cancelled all bookings.",
+    "source": "refund reason",
+    "date": "2026-01-05"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 9,
+  "error": null
+ },
+ "M10662": {
+  "merchant_id": "M10662",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M10664": {
+  "merchant_id": "M10664",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-002536",
+    "quote": "We've no spare appointments until November though",
+    "why": "Merchant says fully booked until November, so cannot take more customers.",
+    "source": "merchant reply",
+    "date": "2026-09-11"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RV-009224",
+    "quote": "Rang on Wednesday, rang again the next Wednesday, rang a third time.",
+    "why": "Customer repeatedly could not get through to book; recent complaint.",
+    "source": "review",
+    "date": "2026-09-10"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 30,
+  "error": null
+ },
+ "M10717": {
+  "merchant_id": "M10717",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M10766": {
+  "merchant_id": "M10766",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-000985",
+    "quote": "The team is small and we need to look after the customers we've already got.",
+    "why": "Merchant says team is small and wants to keep cap at 20.",
+    "source": "merchant reply",
+    "date": "2025-12-27"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002090",
+    "quote": "I'm taking 5 weeks off so I won't be answering until Friday",
+    "why": "Merchant away and unreachable for a period.",
+    "source": "merchant reply",
+    "date": "2026-06-18"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 30,
+  "error": null
+ },
+ "M10790": {
+  "merchant_id": "M10790",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-000722",
+    "quote": "the weekly top-up handles it",
+    "why": "Merchant relies on weekly top-up, implying standing OK to top up.",
+    "source": "merchant reply",
+    "date": "2025-11-25"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 8,
+  "error": null
+ },
+ "M10798": {
+  "merchant_id": "M10798",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-002596",
+    "quote": "Go on then, raise it to 25.",
+    "why": "Merchant explicitly agreed to raise the cap to 25.",
+    "source": "merchant reply",
+    "date": "2026-09-19"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-001492",
+    "quote": "they said they'd given my slot to someone else. Double booked.",
+    "why": "Customer was double booked and requested a refund.",
+    "source": "refund reason",
+    "date": "2025-11-13"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 14,
+  "error": null
+ },
+ "M10811": {
+  "merchant_id": "M10811",
+  "flags": [
+   {
+    "flag": "self_serves",
+    "id": "DAR-002517",
+    "quote": "we've got auto topup no need to ring",
+    "why": "Merchant has auto top-up and says no call needed.",
+    "source": "merchant reply",
+    "date": "2026-09-09"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002517",
+    "quote": "no need to ring thx",
+    "why": "Merchant explicitly says no need to phone.",
+    "source": "merchant reply",
+    "date": "2026-09-09"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 4,
+  "error": null
+ },
+ "M10843": {
+  "merchant_id": "M10843",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-013829",
+    "quote": "Fraser chuffed. cap up to 23",
+    "why": "Most recent note: merchant pleased and cap was raised to 23.",
+    "source": "rep note",
+    "date": "2026-09-11"
+   },
+   {
+    "flag": "self_serves",
+    "id": "DAR-000464",
+    "quote": "Done and dusted, link clicked.",
+    "why": "Merchant raised the cap themselves by clicking the alert link.",
+    "source": "merchant reply",
+    "date": "2025-10-21"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 8,
+  "error": null
+ },
+ "M10885": {
+  "merchant_id": "M10885",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 8,
+  "error": null
+ },
+ "M10887": {
+  "merchant_id": "M10887",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-006915",
+    "quote": "29 ok'd",
+    "why": "Merchant approved raising the cap to 29.",
+    "source": "rep note",
+    "date": "2025-09-17"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001643",
+    "quote": "I'm taing 5 weeks off so I won't be answering until Wednesday",
+    "why": "Merchant is away and unreachable for weeks.",
+    "source": "merchant reply",
+    "date": "2026-03-31"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 13,
+  "error": null
+ },
+ "M10908": {
+  "merchant_id": "M10908",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-012393",
+    "quote": "just her so was nervous",
+    "why": "Solo operator, nervous about taking many customers",
+    "source": "rep note",
+    "date": "2026-06-26"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-012393",
+    "quote": "still went to 27",
+    "why": "Merchant agreed to raise the cap to 27",
+    "source": "rep note",
+    "date": "2026-06-26"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 11,
+  "error": null
+ },
+ "M10921": {
+  "merchant_id": "M10921",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 0,
+  "error": null
+ },
+ "M10922": {
+  "merchant_id": "M10922",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-011687",
+    "quote": "2 chairs, busy as owt.",
+    "why": "Only two chairs and very busy suggests limited capacity.",
+    "source": "rep note",
+    "date": "2026-05-22"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M10980": {
+  "merchant_id": "M10980",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M11000": {
+  "merchant_id": "M11000",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M11006": {
+  "merchant_id": "M11006",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "N-009256",
+    "quote": "prefers email not phone",
+    "why": "Rep note says merchant prefers email over phone calls.",
+    "source": "rep note",
+    "date": "2026-01-13"
+   },
+   {
+    "flag": "self_serves",
+    "id": "DAR-000382",
+    "quote": "I've topped it up myself using the link so no need to chase.",
+    "why": "Merchant raised the cap themselves via the alert link.",
+    "source": "merchant reply",
+    "date": "2025-10-12"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 10,
+  "error": null
+ },
+ "M11071": {
+  "merchant_id": "M11071",
+  "flags": [
+   {
+    "flag": "self_serves",
+    "id": "N-009534",
+    "quote": "says not needed, will do it himself. did so while i waited.",
+    "why": "Merchant raised the cap himself during the call, no top-up schedule needed.",
+    "source": "rep note",
+    "date": "2026-01-26"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-001524",
+    "quote": "just make it 15 pls",
+    "why": "Merchant asked for the cap to be raised to 15.",
+    "source": "merchant reply",
+    "date": "2026-03-14"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "N-013397",
+    "quote": "wants nothing live over christmas. pause",
+    "why": "Merchant wants deals paused over Christmas, so unavailable for a while.",
+    "source": "rep note",
+    "date": "2026-08-18"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 7,
+  "error": null
+ },
+ "M11104": {
+  "merchant_id": "M11104",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002730",
+    "quote": "I'm off work and away from the computer until Tuesday",
+    "why": "Merchant away and unreachable until Tuesday; most recent such reply.",
+    "source": "merchant reply",
+    "date": "2026-10-10"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-002735",
+    "quote": "Unable to book appointmnet in time, the clinic said wait 5 weeks which is after my vucher ends.",
+    "why": "Customer refund because they couldn't book before voucher expired.",
+    "source": "refund reason",
+    "date": "2026-03-11"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 14,
+  "error": null
+ },
+ "M11144": {
+  "merchant_id": "M11144",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 4,
+  "error": null
+ },
+ "M11164": {
+  "merchant_id": "M11164",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002484",
+    "quote": "the clinic is shut until Thursday. Messages will be dealt with in order when we return.",
+    "why": "Merchant is away and unreachable until Thursday.",
+    "source": "merchant reply",
+    "date": "2026-08-28"
+   },
+   {
+    "flag": "self_serves",
+    "id": "N-006105",
+    "quote": "Mo saw email, did link while we talked.",
+    "why": "Merchant used the email link to raise the cap themselves.",
+    "source": "rep note",
+    "date": "2025-08-05"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M11244": {
+  "merchant_id": "M11244",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M11255": {
+  "merchant_id": "M11255",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M11292": {
+  "merchant_id": "M11292",
+  "flags": [
+   {
+    "flag": "service_problems",
+    "id": "RV-009664",
+    "quote": "They rang at 10am to say the therapist was off sick and offered me nothing by way of apology.",
+    "why": "Customer's booked spa day was cancelled on the day.",
+    "source": "review",
+    "date": "2026-10-03"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 11,
+  "error": null
+ },
+ "M11308": {
+  "merchant_id": "M11308",
+  "flags": [
+   {
+    "flag": "service_problems",
+    "id": "RF-001017",
+    "quote": "Our booking was cancelled by the venue with a text at 7:50am for a 9am session.",
+    "why": "Customer's booking cancelled by venue at short notice and refund requested.",
+    "source": "refund reason",
+    "date": "2025-09-19"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M11331": {
+  "merchant_id": "M11331",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 9,
+  "error": null
+ },
+ "M11342": {
+  "merchant_id": "M11342",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-005595",
+    "quote": "Lisa laughed, topup running",
+    "why": "Merchant seemingly fine with top-up; a top-up is actively running.",
+    "source": "rep note",
+    "date": "2025-07-09"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M11349": {
+  "merchant_id": "M11349",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001859",
+    "quote": "I'm at a wedding in January and offline until Tuesday",
+    "why": "Merchant says they are offline and unreachable until Tuesday.",
+    "source": "merchant reply",
+    "date": "2026-05-10"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M11377": {
+  "merchant_id": "M11377",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-002137",
+    "quote": "Can u up it to 20 ta. Bianca says shes got room",
+    "why": "Merchant asked for cap increase to 20, saying there's room.",
+    "source": "merchant reply",
+    "date": "2026-06-24"
+   },
+   {
+    "flag": "self_serves",
+    "id": "DAR-001397",
+    "quote": "ok done it. sent from my iPhone",
+    "why": "Merchant replied that they raised the cap themselves.",
+    "source": "merchant reply",
+    "date": "2026-02-24"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 12,
+  "error": null
+ },
+ "M11387": {
+  "merchant_id": "M11387",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-007649",
+    "quote": "12 ok'd",
+    "why": "Rep note indicates merchant approved 12 additional vouchers; S thrilled.",
+    "source": "rep note",
+    "date": "2025-10-24"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 14,
+  "error": null
+ },
+ "M11415": {
+  "merchant_id": "M11415",
+  "flags": [
+   {
+    "flag": "self_serves",
+    "id": "DAR-002435",
+    "quote": "Already on auto top-up, ta.",
+    "why": "Merchant says cap top-ups already happen automatically, no call needed.",
+    "source": "merchant reply",
+    "date": "2026-08-19"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-000945",
+    "quote": "we only have 2 roms so I'd rather not go higher than that",
+    "why": "Merchant limits cap to 45 because of only two rooms.",
+    "source": "merchant reply",
+    "date": "2025-12-23"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 27,
+  "error": null
+ },
+ "M11417": {
+  "merchant_id": "M11417",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-008551",
+    "quote": "Laura said just do it",
+    "why": "Merchant contact gave go-ahead to raise the cap to 15.",
+    "source": "rep note",
+    "date": "2025-12-08"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "N-008551",
+    "quote": "two therapists so fine for 15",
+    "why": "Small team of two therapists limits capacity.",
+    "source": "rep note",
+    "date": "2025-12-08"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-004068",
+    "quote": "Voucher expired while I was still waiting for a slot. They offered me November which is too late.",
+    "why": "Customer couldn't get a booking slot in time and requested refund.",
+    "source": "refund reason",
+    "date": "2026-08-27"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M11428": {
+  "merchant_id": "M11428",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M11429": {
+  "merchant_id": "M11429",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 5,
+  "error": "Extra data: line 5 column 1 (char 373)"
+ },
+ "M11442": {
+  "merchant_id": "M11442",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-012680",
+    "quote": "yes to 22. done while on phone",
+    "why": "Merchant agreed to raise cap to 22 on the call.",
+    "source": "rep note",
+    "date": "2026-07-14"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 7,
+  "error": null
+ },
+ "M11501": {
+  "merchant_id": "M11501",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M11543": {
+  "merchant_id": "M11543",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002082",
+    "quote": "They're a bit relentless, and someone rang me straight after the email anyway, so I've heard it twice.",
+    "why": "Merchant complains about being contacted twice, including an unwanted phone call.",
+    "source": "merchant reply",
+    "date": "2026-06-16"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M11568": {
+  "merchant_id": "M11568",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-014646",
+    "quote": "lost a chair. now 2 not 4. fewer xmas slots",
+    "why": "Merchant's capacity reduced from 4 to 2 chairs, fewer Christmas slots.",
+    "source": "rep note",
+    "date": "2026-10-21"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 7,
+  "error": null
+ },
+ "M11569": {
+  "merchant_id": "M11569",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 0,
+  "error": null
+ },
+ "M11682": {
+  "merchant_id": "M11682",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M11688": {
+  "merchant_id": "M11688",
+  "flags": [
+   {
+    "flag": "service_problems",
+    "id": "RV-005849",
+    "quote": "Cancelled on me an hour before my appointment on Wednesday. Text message, no apology, no offer of anything else.",
+    "why": "Customer reports merchant cancelled appointment at short notice.",
+    "source": "review",
+    "date": "2026-03-09"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-002235",
+    "quote": "I want to put a limit of two vouchers per custoemr on the facial before it restocks.",
+    "why": "Merchant wants to restrict vouchers per customer before restocking.",
+    "source": "merchant reply",
+    "date": "2026-07-15"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 21,
+  "error": null
+ },
+ "M11704": {
+  "merchant_id": "M11704",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-007294",
+    "quote": "spoke to Laura. cap now 16.",
+    "why": "Merchant agreed to raise the cap to 16 after rep conversation.",
+    "source": "rep note",
+    "date": "2025-10-08"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M11797": {
+  "merchant_id": "M11797",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-008863",
+    "quote": "happy. raised pls check it went thru",
+    "why": "Rep note says merchant was happy and cap was raised after the call.",
+    "source": "rep note",
+    "date": "2025-12-20"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M11827": {
+  "merchant_id": "M11827",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-000103",
+    "quote": "ive only got 1 rooms and cant fill them all with voucher people",
+    "why": "Merchant has one room and can't fill it all with voucher customers.",
+    "source": "merchant reply",
+    "date": "2025-08-27"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 9,
+  "error": null
+ },
+ "M11840": {
+  "merchant_id": "M11840",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-002767",
+    "quote": "Megan is on leave and we're stuffed with bookings for 6 weeks",
+    "why": "Most recent merchant reply: staff on leave, diary full for six weeks.",
+    "source": "merchant reply",
+    "date": "2026-10-16"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-000992",
+    "quote": "dont call me plese",
+    "why": "Merchant explicitly asked not to be called.",
+    "source": "merchant reply",
+    "date": "2025-12-27"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 33,
+  "error": null
+ },
+ "M11851": {
+  "merchant_id": "M11851",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-000658",
+    "quote": "Sounds good, make it 20.",
+    "why": "Merchant agreed to raise the cap to 20 in reply to the sold-out email.",
+    "source": "merchant reply",
+    "date": "2025-11-18"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-002253",
+    "quote": "Clinic closed on the day because the practitoner was taken ill, no one rang her.",
+    "why": "Customer refunded after clinic closed unannounced and no one contacted her.",
+    "source": "refund reason",
+    "date": "2026-01-15"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M11896": {
+  "merchant_id": "M11896",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-002511",
+    "quote": "Could you push it up to 20? I'd rather not turn people away.",
+    "why": "Merchant asked for the cap to be raised to 20.",
+    "source": "merchant reply",
+    "date": "2026-09-08"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M11902": {
+  "merchant_id": "M11902",
+  "flags": [
+   {
+    "flag": "self_serves",
+    "id": "DAR-002557",
+    "quote": "did the link, all good on my end",
+    "why": "Merchant replied to the sold-out email saying they used the link themselves.",
+    "source": "merchant reply",
+    "date": "2026-09-15"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M11975": {
+  "merchant_id": "M11975",
+  "flags": [
+   {
+    "flag": "service_problems",
+    "id": "RF-001864",
+    "quote": "venue cancelled 2 hrs before due to staff shortage, no new slots til after voucher expiry",
+    "why": "Customer refunded after venue cancelled last-minute and had no available slots.",
+    "source": "refund reason",
+    "date": "2025-12-14"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M11981": {
+  "merchant_id": "M11981",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-001141",
+    "quote": "We're a tiny team and the last promotion left people waiting 4 weeks for an appointment, which isn't fair on them.",
+    "why": "Merchant deliberately keeps cap small; tiny team.",
+    "source": "merchant reply",
+    "date": "2026-01-21"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001095",
+    "quote": "Please don't again.",
+    "why": "Merchant annoyed at repeated sold-out alerts, asking them to stop.",
+    "source": "merchant reply",
+    "date": "2026-01-15"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-003749",
+    "quote": "I never managed to use my voucher as there was no availability at all.",
+    "why": "Recent refund request because customer couldn't book.",
+    "source": "refund reason",
+    "date": "2026-07-16"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 53,
+  "error": null
+ },
+ "M12006": {
+  "merchant_id": "M12006",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-014815",
+    "quote": "raised to approx 17 anyway",
+    "why": "Rep note says the cap was raised despite rooms being fully booked.",
+    "source": "rep note",
+    "date": "2026-10-29"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M12059": {
+  "merchant_id": "M12059",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-007035",
+    "quote": "yes to more. 21. sorted",
+    "why": "Merchant agreed to more capacity, raising to 21, in the most recent rep note.",
+    "source": "rep note",
+    "date": "2025-09-22"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 4,
+  "error": null
+ },
+ "M12090": {
+  "merchant_id": "M12090",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M12109": {
+  "merchant_id": "M12109",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-013328",
+    "quote": "agreed to 37",
+    "why": "Rep note shows merchant agreed to raise the cap to 37.",
+    "source": "rep note",
+    "date": "2026-08-16"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M12125": {
+  "merchant_id": "M12125",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-000045",
+    "quote": "no more emails pls",
+    "why": "Merchant asked to stop sold-out emails, signalling they don't want contact.",
+    "source": "merchant reply",
+    "date": "2025-08-18"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 8,
+  "error": null
+ },
+ "M12138": {
+  "merchant_id": "M12138",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-014100",
+    "quote": "went to 13 no bother",
+    "why": "Merchant agreed to raise the cap to 13 after the rep's call.",
+    "source": "rep note",
+    "date": "2026-09-23"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M12177": {
+  "merchant_id": "M12177",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-010590",
+    "quote": "S raised to 15 no fuss",
+    "why": "Merchant raised the cap to 15 without resistance when called.",
+    "source": "rep note",
+    "date": "2026-03-25"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M12198": {
+  "merchant_id": "M12198",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-010470",
+    "quote": "bumped to 20. easy",
+    "why": "Rep note shows cap was raised from 10 to 20 with no resistance.",
+    "source": "rep note",
+    "date": "2026-03-18"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M12221": {
+  "merchant_id": "M12221",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-010614",
+    "quote": "yes to 19. done while on phone",
+    "why": "Merchant agreed to raise the cap during the call.",
+    "source": "rep note",
+    "date": "2026-03-26"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 7,
+  "error": null
+ },
+ "M12242": {
+  "merchant_id": "M12242",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-012432",
+    "quote": "said yes to bigger cap",
+    "why": "Merchant agreed to raise the cap per rep note.",
+    "source": "rep note",
+    "date": "2026-06-27"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M12259": {
+  "merchant_id": "M12259",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-002793",
+    "quote": "Increase it please, 15 will do us nicely until January.",
+    "why": "Merchant explicitly agreed to raise the cap to 15.",
+    "source": "merchant reply",
+    "date": "2026-10-21"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M12260": {
+  "merchant_id": "M12260",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-009678",
+    "quote": "yes to 14. done while on phone",
+    "why": "Merchant agreed to raise the cap to 14 during the call.",
+    "source": "rep note",
+    "date": "2026-02-05"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M12261": {
+  "merchant_id": "M12261",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-010107",
+    "quote": "happy to raise. 30",
+    "why": "Rep note records merchant agreeing to raise the cap, with a figure of 30.",
+    "source": "rep note",
+    "date": "2026-02-27"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M12270": {
+  "merchant_id": "M12270",
+  "flags": [
+   {
+    "flag": "service_problems",
+    "id": "RF-002674",
+    "quote": "i could not get in!! every time i rang they said no availability, its not worth keeping if I cant use it",
+    "why": "Customer couldn't book and asked for a refund because of no availability.",
+    "source": "refund reason",
+    "date": "2026-03-04"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 14,
+  "error": null
+ },
+ "M12301": {
+  "merchant_id": "M12301",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-013405",
+    "quote": "just her so was nervous",
+    "why": "Sole operator was nervous about taking more customers.",
+    "source": "rep note",
+    "date": "2026-08-18"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002639",
+    "quote": "I'm lying on a beach somewhere and have been told off for checking email. Back Saturday!",
+    "why": "Merchant is away on holiday and unreachable until Saturday.",
+    "source": "merchant reply",
+    "date": "2026-09-25"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 14,
+  "error": null
+ },
+ "M12346": {
+  "merchant_id": "M12346",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 4,
+  "error": null
+ },
+ "M12352": {
+  "merchant_id": "M12352",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 4,
+  "error": null
+ },
+ "M12378": {
+  "merchant_id": "M12378",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M12400": {
+  "merchant_id": "M12400",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M12402": {
+  "merchant_id": "M12402",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M12415": {
+  "merchant_id": "M12415",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 0,
+  "error": null
+ },
+ "M12434": {
+  "merchant_id": "M12434",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M12484": {
+  "merchant_id": "M12484",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-011772",
+    "quote": "cap 40 agreed",
+    "why": "Rep note records merchant agreeing to a cap of 40.",
+    "source": "rep note",
+    "date": "2026-05-26"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-000477",
+    "quote": "we'll manage with her and her sister",
+    "why": "Merchant implies a very small team handles the bookings.",
+    "source": "merchant reply",
+    "date": "2025-10-22"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M12558": {
+  "merchant_id": "M12558",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-002165",
+    "quote": "I'm out walking the Pennine Way for a week and back on Saturday, so I'll be in touch then.",
+    "why": "Merchant is away for a week and will contact us on return.",
+    "source": "merchant reply",
+    "date": "2026-07-01"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M12593": {
+  "merchant_id": "M12593",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M12663": {
+  "merchant_id": "M12663",
+  "flags": [
+   {
+    "flag": "self_serves",
+    "id": "N-013236",
+    "quote": "clicekd it herself",
+    "why": "Merchant clicked the email link herself to top up.",
+    "source": "rep note",
+    "date": "2026-08-11"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-002461",
+    "quote": "venue cancelled 2 hrs before due to staff shortage, no new slots til after voucher expiry",
+    "why": "Customer's booking cancelled late; refunded because no slots available.",
+    "source": "refund reason",
+    "date": "2026-02-08"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 16,
+  "error": null
+ },
+ "M12664": {
+  "merchant_id": "M12664",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-000994",
+    "quote": "Fully booked over Christmas",
+    "why": "Merchant says diary is full over the Christmas period",
+    "source": "merchant reply",
+    "date": "2025-12-27"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-000994",
+    "quote": "will increase the cap in January",
+    "why": "Merchant states they will raise the cap themselves in January",
+    "source": "merchant reply",
+    "date": "2025-12-27"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 14,
+  "error": null
+ },
+ "M12705": {
+  "merchant_id": "M12705",
+  "flags": [
+   {
+    "flag": "self_serves",
+    "id": "N-011747",
+    "quote": "dont ring L again re cap. its auto",
+    "why": "Rep note says the cap is automatic, so no call needed.",
+    "source": "rep note",
+    "date": "2026-05-25"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001237",
+    "quote": "I’m not checking emails until Wednesday, so please contact Kerry about any bookings or vouchers.",
+    "why": "Merchant is away and unreachable for a while, redirecting to Kerry.",
+    "source": "merchant reply",
+    "date": "2026-02-05"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 9,
+  "error": null
+ },
+ "M12717": {
+  "merchant_id": "M12717",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-013478",
+    "quote": "easy call. cap raised.",
+    "why": "Rep note says the cap was raised after an easy call.",
+    "source": "rep note",
+    "date": "2026-08-21"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-000972",
+    "quote": "Booking cancelled by the merchant by text at 8am on the morning.",
+    "why": "Customer reports last-minute merchant cancellation and requested a refund.",
+    "source": "refund reason",
+    "date": "2025-09-15"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M12752": {
+  "merchant_id": "M12752",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-001673",
+    "quote": "yes pls more cut and blow-drys!! 25 is fine by me",
+    "why": "Merchant explicitly agreed to raising the cap to 25.",
+    "source": "merchant reply",
+    "date": "2026-04-09"
+   },
+   {
+    "flag": "self_serves",
+    "id": "DAR-001262",
+    "quote": "I've upped it myself through the link, now at 25.",
+    "why": "Merchant raised the cap herself via the Deal Alert link.",
+    "source": "merchant reply",
+    "date": "2026-02-09"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "RF-002447",
+    "quote": "Merchant only has her and one girl working so diary is rammed, next opening 5 weeks away.",
+    "why": "Small team and full diary limit capacity.",
+    "source": "refund reason",
+    "date": "2026-02-07"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 31,
+  "error": null
+ },
+ "M12801": {
+  "merchant_id": "M12801",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-009082",
+    "quote": "only one therapist so no valentines evenings",
+    "why": "Single therapist limits availability for extra customers.",
+    "source": "rep note",
+    "date": "2026-01-02"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-009516",
+    "quote": "Laura chuffed. cap up to 11",
+    "why": "Merchant was pleased and the cap was raised to 11.",
+    "source": "rep note",
+    "date": "2026-01-25"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-000314",
+    "quote": "We are off on our yearly family trip and I'll reply on Monday.",
+    "why": "Merchant away and will only reply later by email.",
+    "source": "merchant reply",
+    "date": "2025-09-27"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 10,
+  "error": null
+ },
+ "M12813": {
+  "merchant_id": "M12813",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-001525",
+    "quote": "Yes please increase from 15 to 30, but no more than that",
+    "why": "Merchant explicitly agreed to raise the cap from 15 to 30.",
+    "source": "merchant reply",
+    "date": "2026-03-14"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-001525",
+    "quote": "no more than that as Megan is off in April",
+    "why": "Merchant limits the increase due to staff absence.",
+    "source": "merchant reply",
+    "date": "2026-03-14"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 5,
+  "error": null
+ },
+ "M12831": {
+  "merchant_id": "M12831",
+  "flags": [
+   {
+    "flag": "self_serves",
+    "id": "N-013620",
+    "quote": "cilcked it herself. 58. proud of her",
+    "why": "Merchant raised the cap herself via the emailed link, no call needed.",
+    "source": "rep note",
+    "date": "2026-08-28"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "N-010743",
+    "quote": "leave cap, shrot til July",
+    "why": "Merchant asked to keep cap as is, short-staffed until July.",
+    "source": "rep note",
+    "date": "2026-04-06"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-003962",
+    "quote": "Clinic never ansers the phone and Kayleigh who I was told to ask for nveer called back. Please refund.",
+    "why": "Recent refund: customer couldn't book, no answer from clinic.",
+    "source": "refund reason",
+    "date": "2026-08-15"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 18,
+  "error": null
+ },
+ "M12846": {
+  "merchant_id": "M12846",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-014233",
+    "quote": "Matteo rang back. 26 fine",
+    "why": "Merchant agreed to a raised cap of 26 on a call.",
+    "source": "rep note",
+    "date": "2026-09-29"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-004189",
+    "quote": "tried 3 times to use code on the day, mrchant says never heard of it",
+    "why": "Customer couldn't redeem voucher; merchant unaware of it, refund issued.",
+    "source": "refund reason",
+    "date": "2026-09-15"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 30,
+  "error": null
+ },
+ "M12853": {
+  "merchant_id": "M12853",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-010121",
+    "quote": "went to 22 no bother",
+    "why": "Merchant agreed to raise cap to 22 after sell-out, recent and unproblematic.",
+    "source": "rep note",
+    "date": "2026-02-28"
+   },
+   {
+    "flag": "capacity_limit",
+    "id": "N-010377",
+    "quote": "diary full 6 wks",
+    "why": "Diary is full for six weeks despite hiring Kerry.",
+    "source": "rep note",
+    "date": "2026-03-14"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 13,
+  "error": null
+ },
+ "M12863": {
+  "merchant_id": "M12863",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-002409",
+    "quote": "We are a small team, just three staff, so please not higher.",
+    "why": "Merchant states small team and asks for cap not to go higher.",
+    "source": "merchant reply",
+    "date": "2026-08-15"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-010744",
+    "quote": "yes to 45. done while on phone",
+    "why": "Merchant agreed to raise the cap to 45 on a recent call.",
+    "source": "rep note",
+    "date": "2026-04-06"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 22,
+  "error": null
+ },
+ "M12871": {
+  "merchant_id": "M12871",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 15,
+  "error": null
+ },
+ "M12877": {
+  "merchant_id": "M12877",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-000808",
+    "quote": "Go on then, 45 and let's see how it goes over the next 7 weeks.",
+    "why": "Merchant agreed to raise the cap to 45 after sold-out email.",
+    "source": "merchant reply",
+    "date": "2025-12-10"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 3,
+  "error": null
+ },
+ "M12882": {
+  "merchant_id": "M12882",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-001267",
+    "quote": "The team is small and we need to look after the customers we’ve already got.",
+    "why": "Recent merchant reply says small team, declines raising cap.",
+    "source": "merchant reply",
+    "date": "2026-02-10"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-000538",
+    "quote": "Please don't ring me about this.",
+    "why": "Merchant explicitly asks not to be phoned.",
+    "source": "merchant reply",
+    "date": "2025-10-30"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RV-007976",
+    "quote": "they said the offer was off because it was 'too busy'",
+    "why": "Customer's confirmed booking was refused, so they couldn't book.",
+    "source": "review",
+    "date": "2026-07-02"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 16,
+  "error": null
+ },
+ "M12886": {
+  "merchant_id": "M12886",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-006613",
+    "quote": "Leah said just do it",
+    "why": "Merchant (Leah) gave a go-ahead to raise to 15.",
+    "source": "rep note",
+    "date": "2025-08-30"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M12895": {
+  "merchant_id": "M12895",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-002495",
+    "quote": "Lift it to 20 please.",
+    "why": "Merchant explicitly asked to raise the cap to 20.",
+    "source": "merchant reply",
+    "date": "2026-09-01"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M12902": {
+  "merchant_id": "M12902",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-013598",
+    "quote": "M thrilled. 20 ok'd",
+    "why": "Merchant approved a top-up of 20 after the deal sold out.",
+    "source": "rep note",
+    "date": "2026-08-26"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 8,
+  "error": null
+ },
+ "M12909": {
+  "merchant_id": "M12909",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "N-010026",
+    "quote": "13 ok'd",
+    "why": "Merchant approved raising the cap to 13 after the call.",
+    "source": "rep note",
+    "date": "2026-02-23"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 6,
+  "error": null
+ },
+ "M12912": {
+  "merchant_id": "M12912",
+  "flags": [
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-001321",
+    "quote": "yes pls more skin peels!! 15 is fine by me",
+    "why": "Merchant explicitly agreed to more skin peels at a 15 cap.",
+    "source": "merchant reply",
+    "date": "2026-02-16"
+   },
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001304",
+    "quote": "Please don't ring about this, we're fine as we are thanks.",
+    "why": "Merchant explicitly asked not to be phoned about this.",
+    "source": "merchant reply",
+    "date": "2026-02-14"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 15,
+  "error": null
+ },
+ "M12922": {
+  "merchant_id": "M12922",
+  "flags": [
+   {
+    "flag": "prefers_no_call",
+    "id": "DAR-001829",
+    "quote": "I'll tell you when I want the cap moving from 10, so no more emails.",
+    "why": "Merchant wants no further cap-raising contact; will initiate herself.",
+    "source": "merchant reply",
+    "date": "2026-05-05"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 13,
+  "error": null
+ },
+ "M12925": {
+  "merchant_id": "M12925",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "N-012926",
+    "quote": "booked solid",
+    "why": "Rep note says merchant is booked solid.",
+    "source": "rep note",
+    "date": "2026-07-25"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "N-012926",
+    "quote": "wants more",
+    "why": "Merchant wants more customers, so is open to a higher cap.",
+    "source": "rep note",
+    "date": "2026-07-25"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 15,
+  "error": null
+ },
+ "M12941": {
+  "merchant_id": "M12941",
+  "flags": [
+   {
+    "flag": "capacity_limit",
+    "id": "DAR-002293",
+    "quote": "We are a small team, just one therapist, so please not higher.",
+    "why": "Merchant says one therapist and asks to keep the cap limited.",
+    "source": "merchant reply",
+    "date": "2026-07-24"
+   },
+   {
+    "flag": "happy_to_raise",
+    "id": "DAR-002293",
+    "quote": "yes happy for you to lift the limit to 20",
+    "why": "Merchant explicitly agreed to raising the cap to 20.",
+    "source": "merchant reply",
+    "date": "2026-07-24"
+   },
+   {
+    "flag": "service_problems",
+    "id": "RF-004228",
+    "quote": "booked for 2, venue only honoured 1",
+    "why": "Customer booking only partly honoured, leading to a refund.",
+    "source": "refund reason",
+    "date": "2026-09-19"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 20,
+  "error": null
+ },
+ "M12942": {
+  "merchant_id": "M12942",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 2,
+  "error": null
+ },
+ "M12964": {
+  "merchant_id": "M12964",
+  "flags": [
+   {
+    "flag": "service_problems",
+    "id": "RF-001227",
+    "quote": "no capacity, voucher gone by the time a slot opened. refund",
+    "why": "Customer refunded because they couldn't get a booking slot.",
+    "source": "refund reason",
+    "date": "2025-10-12"
+   }
+  ],
+  "dropped": [],
+  "n_texts": 1,
+  "error": null
+ },
+ "M12979": {
+  "merchant_id": "M12979",
+  "flags": [],
+  "dropped": [],
+  "n_texts": 10,
+  "error": null
+ }
+}
