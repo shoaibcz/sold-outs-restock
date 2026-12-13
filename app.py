@@ -98,15 +98,19 @@ background:#fff;color:#10204A;text-decoration:none}.row:hover{color:#10204A;back
 .row .txt{flex:1;min-width:0}.row .nm{display:block;font-weight:600}.row .st{display:block;margin-top:2px;font-size:13px;color:#4A5878}
 .row .amt{font-weight:700;font-size:17px;color:#64748B}.row .amt.pos{color:#1D4ED8}
 .empty{padding:24px;text-align:center;color:#4A5878}.empty[hidden]{display:none}
-.detail{display:none;flex-direction:column;gap:16px;padding:14px 16px 24px;scroll-margin-top:0}
+.detail{display:none;flex-direction:column;gap:16px;padding:0 16px 24px;scroll-margin-top:0}
 .detail:target{display:flex}
 body:has(.detail:target) .home{display:none}
-.back{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D6DFF0;
-background:#fff;color:#1D4ED8;font-weight:600;text-decoration:none}
+.dnav{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;
+margin:0 -16px;padding:8px 16px;min-height:60px;background:rgba(245,248,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+border-bottom:1px solid #E1E8F5}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:-8px;padding:0 8px;border-radius:12px;
+color:#1D4ED8;font-weight:600;text-decoration:none}.back:hover{background:#EAF1FF;color:#1D4ED8}
+.back svg{width:20px;height:20px;flex:none}
 .pill{display:inline-block;min-width:96px;text-align:center;padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap}
 .p-call{background:#1D4ED8;color:#fff}.p-cap{background:#DBE7FF;color:#1E3A8A}.p-skip{background:#EEF1F7;color:#47536B}
 .p-dnc{background:#10204A;color:#fff}.p-done{background:#E0F2FE;color:#0C4A6E}
-.detail h2{margin:12px 0 0;font-size:28px;line-height:1.15}
+.detail h2{margin:4px 0 0;font-size:28px;line-height:1.15}
 .big{font-size:64px;line-height:1.1;color:#64748B;font-weight:700;letter-spacing:-.02em}.big.pos{color:#1D4ED8}
 .advice{padding:14px 16px;border-radius:16px;background:#EAF1FF;line-height:1.5}
 .outcome{display:flex;flex-direction:column;gap:8px;margin:0}
@@ -225,9 +229,9 @@ def render_card(c, marker_id=""):
                 f'<label class="l" for="b-{mid}">Your rep id</label><input type="text" id="b-{mid}" name="marked_by" required maxlength="16" value="{rep_id}">'
                 f'<button type="submit" class="btn1">Save note</button></form></details>')
     return f"""<section class="detail" id="m-{mid}" aria-label="{e(c["merchant"])}">
-<a class="back" href="#">Back to list</a>
-<div><span class="pill {"p-done" if m else PILL.get(c["action"], "p-skip")}">{e(status)}</span>
-<h2 class="g">{e(c["merchant"])}</h2><div class="muted">{e(c["deal"])} &middot; {e(c["city"])}</div></div>
+<div class="dnav"><a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All sold-outs</a>
+<span class="pill {"p-done" if m else PILL.get(c["action"], "p-skip")}">{e(status)}</span></div>
+<div><h2 class="g">{e(c["merchant"])}</h2><div class="muted">{e(c["deal"])} &middot; {e(c["city"])}</div></div>
 <div><div class="big g{" pos" if pos else ""}">{e(gbp(c["net_gbp"]))}</div>
 <div class="muted">per call, after your time. Likely {e(gbp(c["net_low"]))} to {e(gbp(c["net_high"]))}.</div></div>
 <div class="advice">{e(c["why"])}</div>
