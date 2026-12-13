@@ -1,16 +1,68 @@
 {
-  "checked_by": "Renee Walsh (Senior AM, H&B North), Desk DM, Tue 09:15 team time",
-  "question": "Right/wrong per merchant on what the note reader flagged",
-  "items": [
-    {"n": 1, "merchant": "M10002 The Linen Room", "ai": "capacity_limit + prefers_no_call (merchant replies)", "renee": "right, leave", "verdict": "right"},
-    {"n": 2, "merchant": "M10005 Pure Glow Aesthetics", "ai": "capacity_limit (rep note 'packed. xmas parties booked'), happy_to_raise, prefers_no_call", "renee": "not capped, idk about the 46 or the text thing", "verdict": "wrong (capacity)"},
-    {"n": 3, "merchant": "M10006 Little Lantern Nail Bar", "ai": "self_serves (rep note 2025-07 'auto top up'), capacity_limit ('two therapists so fine for 15')", "renee": "wrong, ring", "verdict": "wrong"},
-    {"n": 4, "merchant": "M11071 The Lotus Brow Bar", "ai": "self_serves (rep note), prefers_no_call over Christmas", "renee": "wrong, he doesnt top up himself. ring. xmas bit idk", "verdict": "wrong (self_serves)"},
-    {"n": 5, "merchant": "M11104 The Haven Nail Studio", "ai": "service_problems (refund reason, 5-week wait)", "renee": "waits idk, ring", "verdict": "unknown"},
-    {"n": 6, "merchant": "M10286 The Velvet Nail Studio", "ai": "capacity_limit (rep note 2025-10 '1 rooms')", "renee": "wrong, ring", "verdict": "wrong"},
-    {"n": 7, "merchant": "M10001 Bright Skin & Spa", "ai": "capacity_limit (merchant reply 'Full. Not raising it.')", "renee": "right, still true, leave", "verdict": "right"}
-  ],
-  "score": "2 right, 4 wrong, 1 unknown. Right: both based on the merchant's own reply. Wrong: all four based on rep notes.",
-  "change_made": "Only flags from a merchant's own reply (last 9 months) change the advice. Rep notes, reviews and refund reasons are shown as quotes, not acted on. soldouts/today.py DECIDING_SOURCES.",
-  "limits": "n=7, one rep, one region. Enough to change the rule, not to claim an accuracy rate."
+ "checked_by": "Renee Walsh (Senior AM, H&B North), Desk DM, Tue 09:15 team time",
+ "question": "Right/wrong per merchant on what the note reader flagged",
+ "items": [
+  {
+   "n": 1,
+   "merchant": "M10002 The Linen Room",
+   "ai": "capacity_limit + prefers_no_call (merchant replies)",
+   "renee": "right, leave",
+   "verdict": "right"
+  },
+  {
+   "n": 2,
+   "merchant": "M10005 Pure Glow Aesthetics",
+   "ai": "capacity_limit (rep note 'packed. xmas parties booked'), happy_to_raise, prefers_no_call",
+   "renee": "not capped, idk about the 46 or the text thing",
+   "verdict": "wrong (capacity)"
+  },
+  {
+   "n": 3,
+   "merchant": "M10006 Little Lantern Nail Bar",
+   "ai": "self_serves (rep note 2025-07 'auto top up'), capacity_limit ('two therapists so fine for 15')",
+   "renee": "wrong, ring",
+   "verdict": "wrong"
+  },
+  {
+   "n": 4,
+   "merchant": "M11071 The Lotus Brow Bar",
+   "ai": "self_serves (rep note), prefers_no_call over Christmas",
+   "renee": "wrong, he doesnt top up himself. ring. xmas bit idk",
+   "verdict": "wrong (self_serves)"
+  },
+  {
+   "n": 5,
+   "merchant": "M11104 The Haven Nail Studio",
+   "ai": "service_problems (refund reason, 5-week wait)",
+   "renee": "waits idk, ring",
+   "verdict": "unknown"
+  },
+  {
+   "n": 6,
+   "merchant": "M10286 The Velvet Nail Studio",
+   "ai": "capacity_limit (rep note 2025-10 '1 rooms')",
+   "renee": "wrong, ring",
+   "verdict": "wrong"
+  },
+  {
+   "n": 7,
+   "merchant": "M10001 Bright Skin & Spa",
+   "ai": "capacity_limit (merchant reply 'Full. Not raising it.')",
+   "renee": "right, still true, leave",
+   "verdict": "right"
+  }
+ ],
+ "score": "2 right, 4 wrong, 1 unknown. Right: both based on the merchant's own reply. Wrong: all four based on rep notes.",
+ "change_made": "Only flags from a merchant's own reply (last 9 months) change the advice. Rep notes, reviews and refund reasons are shown as quotes, not acted on. soldouts/today.py DECIDING_SOURCES.",
+ "limits": "n=7, one rep, one region. Enough to change the rule, not to claim an accuracy rate.",
+ "after_changes": {
+  "prompt": "v2 (category-aware; seasonal full, out-of-office and descriptive notes excluded) + rules from Renee's second round",
+  "tool_advice_vs_renee": "6 of 7 agree. Miss: M10002 Linen Room, Renee 'leave', tool 'call': merchant's 'booked solid' reply is from 2025-10-14, older than the 9-month window. Errs towards a 12-minute call, not a lost sale.",
+  "flag_counts_v1_to_v2": {
+   "capacity_limit": "42 -> 29",
+   "prefers_no_call": "34 -> 20",
+   "rep_said_leave": "new, 7"
+  },
+  "caveat": "Same 7 merchants were used to design the rules, so 6/7 is a fit, not a test. A fresh sample (and Marcus for Food & Drink) is the real check."
+ }
 }

@@ -22,7 +22,7 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
 | Brief item | Where | State |
 |---|---|---|
 | 1. Rep tool on a phone | `app.py`, `soldouts/today.py`, `soldouts/api.py` | Works. Today's sold-outs, Call / Small raise only / Skip, £ with a range, the quotes, mark a merchant (sandbox `PUT /merchants/{id}/mark`). |
-| 2. Reads the notes, checked against a rep | `soldouts/notes.py`, `results/flags.json`, `results/renee_check.json` | Ran on 151 merchants (today's + Renee Walsh's book), ~$1.10 of $20. Checked with Renee; rules changed twice because of her. |
+| 2. Reads the notes, checked against a rep | `soldouts/notes.py`, `results/flags.json`, `results/renee_check.json` | Ran on 151 merchants (today's + Renee Walsh's book), twice (prompt v1, v2): $1.15 of $20 in total. Checked with Renee; rules changed twice because of her. |
 | 3. The money, in code | `soldouts/money.py`, `soldouts/params.json` | Works. Uplift − rep time − refund risk, per size band, low/mid/high. |
 | 4. Routing change | `routing/` (diff against first commit) | Works, off by default, 31 tests. Not switched on: needs Greg's OK. |
 | 5. How we'll know | `measure/readout.py`, `measure/PLAN.md` | Script + simulated power check. Real readout Mon 14 Jun 2027. |
@@ -50,13 +50,17 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
    Band A/B without a schedule → call; C/D → skip; schedule running → skip. The £25/h is my assumption (no rep cost
    in the data). Ask Dan/Finance for the real one; it's one number in `params.json`.
 5. **The AI reads and quotes; it doesn't decide alone.** Every flag must cite a row id and a quote that appears word for
-   word in that row, or it's dropped (0 dropped so far). Renee checked 7 merchants: **2 right, 4 wrong, 1 unknown**. Both right ones
+   word in that row, or it's dropped (0 dropped in 302 merchant reads; 3 reads errored and are recorded, not guessed). Renee checked 7 merchants: **2 right, 4 wrong, 1 unknown**. Both right ones
    were the merchant's own words; all four wrong ones came from rep shorthand describing the place ("1 rooms",
    "auto top up"). She added: her own "full. leave." means it, older notes go stale, "full over Christmas" isn't
    "full full", and Food & Drink merchants say "full" and mean "send more". So now:
    - a merchant's own "we're full" (last 9 months) → leave it, except Food & Drink;
    - a rep's own explicit call ("full. leave.", last 90 days) → leave it;
    - everything else (descriptions, reviews, refunds) shows as quotes for the rep, never changes the advice.
+
+   After the changes (prompt v2 + these rules) the tool's advice matches Renee on **6 of 7**; the miss (Linen Room)
+   errs towards a call. Those are the same 7 merchants the rules were built from, so that's a fit, not a test.
+   Prompt v2 also cut capacity flags 42 → 29 and "prefers no call" 34 → 20 (out-of-office replies no longer count).
 6. **Routing change is built to be switched off.** Off by default; switch-off output is byte-identical to v2.15.0 (golden
    file test); `env_overrides.json` wins in both directions (tested); a string `"false"` is refused; promised callbacks
    are never suppressed; suppression rows older than 3 days are ignored; if a file would wipe >50% of a rep's list it
