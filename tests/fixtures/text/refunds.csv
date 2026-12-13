@@ -1,0 +1,2 @@
+refund_id,merchant_id,deal_id,created_at,amount_gbp,reason_text
+RF-1,M1,D1-1,2026-07-02 08:00:00,40.00,merchant fully booked

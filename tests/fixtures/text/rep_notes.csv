@@ -1,0 +1,6 @@
+note_id,merchant_id,rep_id,created_at,text
+N-1,M1,R10,2026-05-01 09:00:00,"one man band, diary full most weeks. keep it small"
+N-2,M1,R10,2026-05-01 09:00:00,"one man band, diary full most weeks. keep it small"
+N-3,M1,,2026-06-02 10:00:00,itâ€™s Â£20 off now
+N-4,M2,R10,2026-06-03 10:00:00,Hannah said just do it
+N-5,M1,R10,2024-01-01 10:00:00,too old to matter
