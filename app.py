@@ -110,9 +110,9 @@ def render_card(c, marker_id=""):
 <div class="top"><div><h2>{e(c["merchant"])}</h2><p class="deal">{e(c["deal"])}</p></div>
 <span class="badge {BADGE.get(c["action"], "b-skip")}">{e(c["action_label"])}</span></div>
 <p class="why">{e(c["why"])}</p>
-<div><span class="money">{e(gbp(c["net_gbp"]))}</span> <span class="range">net if called (range {e(gbp(c["net_low"]))} to {e(gbp(c["net_high"]))})</span></div>
-<p class="meta">Band {e(c["band"])} &middot; {e(c["city"])} &middot; cap {e(c["cap"])} &middot; sold out {e(c["sold_out_time"])}<br>
-Auto-replenish: {"yes" if c["auto_replenish"] else "no"} &middot; Refunds (6 mo): {e(share)} &middot; Rep: {e(c["rep"])} ({e(c["rep_id"])})</p>
+<div><span class="money">{e(gbp(c["net_gbp"]))}</span> <span class="range">a call is worth this, after your time (somewhere between {e(gbp(c["net_low"]))} and {e(gbp(c["net_high"]))})</span></div>
+<p class="meta">{e({"A": "Big", "B": "Mid-sized", "C": "Smaller", "D": "Small"}.get(c["band"], c["band"]))} merchant &middot; {e(c["city"])} &middot; cap {e(c["cap"])} &middot; sold out {e(c["sold_out_time"])}<br>
+Tops itself up automatically: {"yes" if c["auto_replenish"] else "no"} &middot; Refunds, last 6 months: {e(share)} &middot; Rep: {e(c["rep"])} ({e(c["rep_id"])})</p>
 {quotes}{mark}
 <details><summary>Mark merchant</summary>
 <form class="markform" method="post" action="/mark">
@@ -132,7 +132,7 @@ def render_page(cards, reps, rep="", today=None, message=None, error=None):
         for rid, name in sorted(reps.items(), key=lambda kv: kv[1] or ""))
     n = counts(shown)
     summary = "".join(f"<span>{e(lbl)}: {n.get(k, 0)}</span>" for k, lbl in
-                      (("call", "Call"), ("check_capacity", "Small raise"), ("skip", "Skip"), ("do_not_contact", "DNC")))
+                      (("call", "Call"), ("check_capacity", "Small raise"), ("skip", "Skip"), ("do_not_contact", "Don't contact")))
     msg = (f'<div class="msg ok">{e(message)}</div>' if message else "") + (f'<div class="msg err">{e(error)}</div>' if error else "")
     body = "".join(render_card(c, rep) for c in shown) or '<p class="card">No sold-outs for this rep today.</p>'
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">

@@ -14,6 +14,9 @@ from pathlib import Path
 PARAMS = json.loads((Path(__file__).resolve().parent / "params.json").read_text())
 
 
+SIZE_WORDS = {"A": "big", "B": "mid-sized", "C": "smaller", "D": "small"}
+
+
 @dataclass
 class Verdict:
     action: str            # "call", "skip", "check_capacity", "do_not_contact"
@@ -52,14 +55,15 @@ def value(size_band, auto_replenish, do_not_contact=False, capacity_flag=False,
     v_mid, v_low, v_high = net(mid), net(low), net(high)
 
     if auto_replenish:
-        return Verdict("skip", "Auto-replenish schedule is running: it restocks within days either way.",
+        return Verdict("skip", "It tops itself up automatically within days, call or no call. Leave it.",
                        v_mid, v_low, v_high, parts)
     if capacity_flag:
         return Verdict("check_capacity",
                        "Worth a call, but notes say they struggle with volume: agree a small raise, not a big one.",
                        v_mid, v_low, v_high, parts)
+    size = SIZE_WORDS[band]
     if v_mid >= params["call_threshold_gbp"]:
-        return Verdict("call", f"A call adds about £{mid:.0f} of GP for a band {band} merchant; worth the 12 minutes.",
+        return Verdict("call", f"A call to a {size} merchant like this adds about £{mid:.0f}. Worth the 12 minutes.",
                        v_mid, v_low, v_high, parts)
-    return Verdict("skip", f"Band {band}: a call adds about £{mid:.0f}, less than it costs in rep time and refunds.",
+    return Verdict("skip", f"For a {size} merchant a call adds about £{mid:.0f}, less than your time costs. Leave it.",
                    v_mid, v_low, v_high, parts)
