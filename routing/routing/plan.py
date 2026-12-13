@@ -18,8 +18,9 @@ DEFAULTS = {
     # Share of suppression-eligible deals that still get a task, so we can measure what
     # suppression costs. Chosen per deal by a stable hash: same deal, same answer, every run.
     "suppression_holdout_pct": 10,
-    # Rows older than this are ignored: a stale file must not keep hiding tasks.
-    "suppression_max_age_days": 3,
+    # Rows older than this are ignored: a stale file must not keep hiding tasks. One missed
+    # nightly build -> yesterday's file still used; two -> nothing suppressed, lists as today.
+    "suppression_max_age_days": 1,
     # Fail-safe: if the file would remove more than this share of the sold-outs in this run's
     # input, suppress nothing and say so. Something upstream is wrong. The input is one rep's
     # file today (see README), so this is per rep; if a run ever takes all reps at once it is
@@ -91,6 +92,10 @@ def apply_suppressions(rows, config, suppressions, today=None):
     deals = {s["deal_id"] for s in live if s["deal_id"]}
     merchants = {s["merchant_id"] for s in live if s["merchant_id"] and not s["deal_id"]}
     notes = []
+    if not suppressions:
+        notes.append("switch is on but the suppression file is missing or empty: nothing suppressed")
+    elif not live:
+        notes.append("switch is on but every suppression row is stale (nightly build not run?): nothing suppressed")
     if len(live) < len(suppressions):
         notes.append(f"ignored {len(suppressions) - len(live)} stale/undated suppression rows")
 

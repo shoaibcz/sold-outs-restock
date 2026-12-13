@@ -105,6 +105,25 @@ class FailSafes(unittest.TestCase):
         self.assertEqual(res["suppressed"], [])
         self.assertTrue(any("stale" in n for n in res["notes"]))
 
+    def test_one_missed_night_still_uses_yesterdays_file(self):
+        r = non_holdout_deal()
+        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True),
+                   suppressions=[sup(deal_id=r["deal_id"], added_on="2026-10-27")], today=TODAY)
+        self.assertEqual(len(res["suppressed"]), 1)
+
+    def test_two_missed_nights_suppress_nothing_and_say_so(self):
+        r = non_holdout_deal()
+        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True),
+                   suppressions=[sup(deal_id=r["deal_id"], added_on="2026-10-26")], today=TODAY)
+        self.assertEqual(res["suppressed"], [])
+        self.assertEqual(res["today"], build_plan(ROWS)[0])
+        self.assertTrue(any("nightly build not run" in n for n in res["notes"]))
+
+    def test_missing_file_with_switch_on_is_logged(self):
+        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True), suppressions=[], today=TODAY)
+        self.assertEqual(res["suppressed"], [])
+        self.assertTrue(any("missing or empty" in n for n in res["notes"]))
+
     def test_undated_rows_are_ignored(self):
         r = non_holdout_deal()
         res = plan(ROWS, config=cfg(suppress_soldout_tasks=True),

@@ -15,9 +15,15 @@ Deals with a running schedule restock within 30 days 96% of the time with no cal
 
 ## Risk
 - **Switch off: none.** Output is byte-identical to 2.15.0 (golden-file test).
-- **Switch on, wrong file:** a stale or bad file could hide real tasks. Guarded: rows older than 3 days are ignored; if the file would remove >50% of the sold-outs in the run's input, nothing is suppressed and the run logs a note (per rep while the input is one rep's file, as the routing README says; per run if all reps come in one file); a non-boolean switch value is refused at start.
+- **Switch on, wrong file:** a stale or bad file could hide real tasks. Guarded: rows older than 1 day are ignored; if the file would remove >50% of the sold-outs in the run's input, nothing is suppressed and the run logs a note (per rep while the input is one rep's file, as the routing README says; per run if all reps come in one file); a non-boolean switch value is refused at start.
 - **Switch on, wrong idea:** if a call on a schedule deal does add GP, we lose it on ~107 tasks a week. Upper bound from history ≈ £1.83 per task (~£10k a year); the holdout measures it.
 - **Precedence:** `env_overrides.json` wins over `routing.json` in both directions (tested). It has no routing keys today.
+
+## Nightly build of the file (needs an owner)
+- `tools/build_suppressions.py` rewrites `input/suppressions.csv` from the schedules export, dated that day. It must run before the overnight routing run.
+- **Proposed:** Merchant Ops runs it as the first step of the routing job, in the same scheduler, so one can't run without the other. **Owner is your call** (Hana: "not my call. Greg's").
+- **The morning it doesn't run:** one missed night, yesterday's file is still used (schedules rarely change overnight). Two or more, every row is stale, nothing is suppressed and reps get their full lists, exactly as today. Each run logs a note when the switch is on and the file is missing, empty or stale, so it shows in the run logs.
+- Input stays one rep's file per run, as the routing README defines it. No new columns in this change.
 
 ## Rollback
 Set `suppress_soldout_tasks` to `false` (or in `env_overrides.json`). Applies from the next run. Nothing else to undo: tasks resume next morning; no data is changed.
