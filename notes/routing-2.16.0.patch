@@ -1,5 +1,5 @@
 diff --git a/routing/routing/plan.py b/routing/routing/plan.py
-index d932c72..6be6ba1 100644
+index d932c72..871d1a2 100644
 --- a/routing/routing/plan.py
 +++ b/routing/routing/plan.py
 @@ -1,9 +1,13 @@
@@ -16,15 +16,16 @@ index d932c72..6be6ba1 100644
  ROOT = Path(__file__).resolve().parent.parent
  
  # Used when a key is missing from config/routing.json.
-@@ -11,6 +15,16 @@ DEFAULTS = {
+@@ -11,6 +15,17 @@ DEFAULTS = {
      "suppressed_deal_ids": [],
      "suppress_soldout_tasks": False,
      "suppression_file": "input/suppressions.csv",
 +    # Share of suppression-eligible deals that still get a task, so we can measure what
 +    # suppression costs. Chosen per deal by a stable hash: same deal, same answer, every run.
 +    "suppression_holdout_pct": 10,
-+    # Rows older than this are ignored: a stale file must not keep hiding tasks.
-+    "suppression_max_age_days": 3,
++    # Rows older than this are ignored: a stale file must not keep hiding tasks. One missed
++    # nightly build -> yesterday's file still used; two -> nothing suppressed, lists as today.
++    "suppression_max_age_days": 1,
 +    # Fail-safe: if the file would remove more than this share of the sold-outs in this run's
 +    # input, suppress nothing and say so. Something upstream is wrong. The input is one rep's
 +    # file today (see README), so this is per rep; if a run ever takes all reps at once it is
@@ -33,7 +34,7 @@ index d932c72..6be6ba1 100644
  }
  
  
-@@ -22,6 +36,9 @@ def load_config():
+@@ -22,6 +37,9 @@ def load_config():
      config = dict(DEFAULTS)
      config.update(json.loads((ROOT / "config" / "routing.json").read_text()))
      config.update(load_overrides().get("routing", {}))
@@ -43,7 +44,7 @@ index d932c72..6be6ba1 100644
      return config
  
  
-@@ -49,33 +66,96 @@ def is_active(row, config):
+@@ -49,33 +67,100 @@ def is_active(row, config):
      return True
  
  
@@ -74,6 +75,10 @@ index d932c72..6be6ba1 100644
 +    deals = {s["deal_id"] for s in live if s["deal_id"]}
 +    merchants = {s["merchant_id"] for s in live if s["merchant_id"] and not s["deal_id"]}
 +    notes = []
++    if not suppressions:
++        notes.append("switch is on but the suppression file is missing or empty: nothing suppressed")
++    elif not live:
++        notes.append("switch is on but every suppression row is stale (nightly build not run?): nothing suppressed")
 +    if len(live) < len(suppressions):
 +        notes.append(f"ignored {len(suppressions) - len(live)} stale/undated suppression rows")
 +
@@ -204,10 +209,10 @@ index 0000000..1d056d2
 +        self.assertNotIn("D2-1", [r["deal_id"] for r in build(S, date(2026, 1, 5))])
 diff --git a/routing/tests/test_suppression.py b/routing/tests/test_suppression.py
 new file mode 100644
-index 0000000..9aed181
+index 0000000..dee71d5
 --- /dev/null
 +++ b/routing/tests/test_suppression.py
-@@ -0,0 +1,161 @@
+@@ -0,0 +1,180 @@
 +"""Sold-out suppression behind `suppress_soldout_tasks`.
 +
 +What Greg needs to be true before switching it on:
@@ -314,6 +319,25 @@ index 0000000..9aed181
 +                   suppressions=[sup(deal_id=r["deal_id"], added_on="2026-10-01")], today=TODAY)
 +        self.assertEqual(res["suppressed"], [])
 +        self.assertTrue(any("stale" in n for n in res["notes"]))
++
++    def test_one_missed_night_still_uses_yesterdays_file(self):
++        r = non_holdout_deal()
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True),
++                   suppressions=[sup(deal_id=r["deal_id"], added_on="2026-10-27")], today=TODAY)
++        self.assertEqual(len(res["suppressed"]), 1)
++
++    def test_two_missed_nights_suppress_nothing_and_say_so(self):
++        r = non_holdout_deal()
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True),
++                   suppressions=[sup(deal_id=r["deal_id"], added_on="2026-10-26")], today=TODAY)
++        self.assertEqual(res["suppressed"], [])
++        self.assertEqual(res["today"], build_plan(ROWS)[0])
++        self.assertTrue(any("nightly build not run" in n for n in res["notes"]))
++
++    def test_missing_file_with_switch_on_is_logged(self):
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True), suppressions=[], today=TODAY)
++        self.assertEqual(res["suppressed"], [])
++        self.assertTrue(any("missing or empty" in n for n in res["notes"]))
 +
 +    def test_undated_rows_are_ignored(self):
 +        r = non_holdout_deal()
