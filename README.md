@@ -32,6 +32,11 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
 
 ## What I found (and decided)
 
+> **Read every £ per call below as an upper bound.** The within-merchant comparison only learns from merchants
+> that were called on some sold-outs and left on others, so it describes those merchants, not the whole band; and
+> reps still choose which of a merchant's sold-outs to call. (Priya Nair, reviewing `analysis/estimate.py`: "'upper-ish'
+> feels like the right wording. I'd keep that caveat in big letters.") The holdout is what turns it into a real number.
+
 1. **About 1 in 5 restock tasks is on a deal that tops itself up.** Sold-outs on a deal with a running auto-replenish
    schedule restocked within 30 days 96% of the time when nobody called, 100% when called, same 30-day GP (£22.6 vs
    £23.1). ~119 a week. Routing can't see schedules, so it makes a task anyway. **Decision:** suppress those tasks,
