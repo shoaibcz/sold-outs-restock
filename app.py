@@ -96,7 +96,7 @@ background:#fff;color:#10204A;text-decoration:none}.row:hover{color:#10204A;back
 .av{flex:0 0 44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-weight:600;font-size:14px;background:#EEF1F7;color:#47536B}
 .av.pos{background:#E3ECFF;color:#1D4ED8}
 .row .txt{flex:1;min-width:0}.row .nm{display:block;font-weight:600}.row .st{display:block;margin-top:2px;font-size:13px;color:#4A5878}
-.row .amt{font-weight:700;font-size:17px;color:#64748B}.row .amt.pos{color:#1D4ED8}
+.row .up{color:#1D4ED8}.row .amt{font-weight:700;font-size:17px;color:#64748B}.row .amt.pos{color:#1D4ED8}
 .empty{padding:24px;text-align:center;color:#4A5878}.empty[hidden]{display:none}
 .detail{display:none;flex-direction:column;gap:16px;padding:0 16px 24px;scroll-margin-top:0}
 .detail:target{display:flex}
@@ -151,9 +151,9 @@ JS = """
  function apply(){
   var t=(q&&q.value||'').trim().toLowerCase(),showNext=!!nx&&f==='all'&&!t,n=0;
   if(nx)nx.hidden=!showNext;
-  rows.forEach(function(r){var ok=(f==='all'||r.dataset.a===f)&&r.dataset.s.indexOf(t)>=0&&!(showNext&&r.dataset.id===nid);r.hidden=!ok;if(ok)n++});
+  rows.forEach(function(r){var ok=(f==='all'||r.dataset.a===f)&&r.dataset.s.indexOf(t)>=0;r.hidden=!ok;if(ok)n++});
   chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false')});
-  if(none)none.hidden=n>0||showNext;
+  if(none)none.hidden=n>0;
  }
  chips.forEach(function(c){c.addEventListener('click',function(){f=c.dataset.f;apply()})});
  if(q)q.addEventListener('input',apply);
@@ -172,13 +172,13 @@ def _done(c):
     return bool(c.get("mark"))
 
 
-def render_row(c):
+def render_row(c, up_next=False):
     mid, pos = e(c["merchant_id"]), c["net_gbp"] > 0
     status = c["mark"].get("reason") if _done(c) and c["mark"].get("mark") == "other" else c["action_label"]
     s = e(" ".join(str(c.get(k) or "") for k in ("merchant", "deal", "city")).lower())
     return (f'<a class="row" href="#m-{mid}" data-id="{mid}" data-a="{e(c["action"])}" data-s="{s}">'
             f'<span class="av{" pos" if pos else ""}" aria-hidden="true">{e(_initials(c["merchant"]))}</span>'
-            f'<span class="txt"><span class="nm">{e(c["merchant"])}</span><span class="st">{e(status)} &middot; {e(c["city"])}</span></span>'
+            f'<span class="txt"><span class="nm">{e(c["merchant"])}</span><span class="st">{"<strong class=up>Up next</strong> &middot; " if up_next else ""}{e(status)} &middot; {e(c["city"])}</span></span>'
             f'<span class="amt g{" pos" if pos else ""}">{e(gbp(c["net_gbp"]))}</span></a>')
 
 
@@ -268,7 +268,7 @@ def render_page(cards, reps, rep="", today=None, message=None, error=None):
         (("call", "Call"), ("check_capacity", "Small raise"), ("skip", "Skip"), ("do_not_contact", "Don't contact")))
     msg = (f'<div class="msg ok" role="status">{e(message)}</div>' if message else "") + \
           (f'<div class="msg err" role="alert">{e(error)}</div>' if error else "")
-    rows = "".join(render_row(c) for c in shown)
+    rows = "".join(render_row(c, best is not None and c is best) for c in shown)
     details = "".join(render_card(c, rep) for c in shown)
     progress = f"{made} of {len(calls)} calls done"
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
