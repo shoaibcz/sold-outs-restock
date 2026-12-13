@@ -39,7 +39,10 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
 2. **Priya's £11/call mostly survives; the £340k doesn't.** Within the same merchant the uplift is A £14.6, B £8.2,
    C £4.1, D £2.0 per connected call (weighted ≈ £10.3). But most of that is already earned by calls reps make today,
    ~19% of tasks are on self-restocking deals, refunds take ~8% and a task costs ~£5 of rep time. Working the whole
-   uncalled queue is worth **~£15k–£36k a year**, not £340k. Data issues fixed on the way: 526 duplicated CRM rows
+   uncalled queue is worth **~£15k–£36k a year**, not £340k.
+   Checked with Priya first, privately (Dan asked that this stays between him, Priya and me until Friday). She
+   confirmed the memo never joined the schedules ("Merchant Ops own them and I didn't have access, so I put it down as a
+   caveat and assumed it was small") and has the script. Data issues fixed on the way: 526 duplicated CRM rows
    (sync replay) and 1,400 "Deal Alert sent" pseudo-calls logged as 0–4s calls in the Feb 2026 migration.
 3. **Don't automate cap raises for top merchants before peak.** It was tried last year: 329 weekly schedules on 72
    band-A merchants, 10 Nov–5 Dec 2025. Their refund share hit **45% in December and 27% in January** (other band-A
