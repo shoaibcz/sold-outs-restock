@@ -1,0 +1,430 @@
+diff --git a/routing/routing/plan.py b/routing/routing/plan.py
+index d932c72..0d0da13 100644
+--- a/routing/routing/plan.py
++++ b/routing/routing/plan.py
+@@ -1,9 +1,13 @@
+ """Build the morning task list for one rep."""
+ import csv
++import hashlib
+ import json
+ import sys
++from datetime import date, timedelta
+ from pathlib import Path
+ 
++from routing.suppressions import load_suppressions
++
+ ROOT = Path(__file__).resolve().parent.parent
+ 
+ # Used when a key is missing from config/routing.json.
+@@ -11,6 +15,14 @@ DEFAULTS = {
+     "suppressed_deal_ids": [],
+     "suppress_soldout_tasks": False,
+     "suppression_file": "input/suppressions.csv",
++    # Share of suppression-eligible deals that still get a task, so we can measure what
++    # suppression costs. Chosen per deal by a stable hash: same deal, same answer, every run.
++    "suppression_holdout_pct": 10,
++    # Rows older than this are ignored: a stale file must not keep hiding tasks.
++    "suppression_max_age_days": 3,
++    # Fail-safe: if the file would remove more than this share of a rep's sold-out tasks,
++    # suppress nothing and say so. Something upstream is wrong.
++    "suppression_max_share": 0.5,
+ }
+ 
+ 
+@@ -22,6 +34,9 @@ def load_config():
+     config = dict(DEFAULTS)
+     config.update(json.loads((ROOT / "config" / "routing.json").read_text()))
+     config.update(load_overrides().get("routing", {}))
++    if not isinstance(config["suppress_soldout_tasks"], bool):
++        # "false" as a string is truthy in Python; refuse rather than guess.
++        raise ValueError("suppress_soldout_tasks must be true or false (JSON boolean)")
+     return config
+ 
+ 
+@@ -49,33 +64,96 @@ def is_active(row, config):
+     return True
+ 
+ 
+-def build_plan(rows, priors=None, config=None):
+-    """Return (today's list, carried over). Each item is a dict with task and rank details."""
++def in_holdout(deal_id, pct):
++    """Stable 0-99 bucket per deal. Same deal -> same bucket on every run and machine."""
++    bucket = int(hashlib.sha256(deal_id.encode()).hexdigest(), 16) % 100
++    return bucket < pct
++
++
++def _fresh(row, today, max_age_days):
++    added = (row.get("added_on") or "").strip()
++    try:
++        return date.fromisoformat(added) >= today - timedelta(days=max_age_days)
++    except ValueError:
++        return False
++
++
++def apply_suppressions(rows, config, suppressions, today=None):
++    """Split rows into (kept, suppressed, notes). Only called when the switch is on.
++
++    Never suppressed: promised callbacks (someone told the merchant we would ring).
++    Held out: a stable pct of eligible deals keep their task and are tagged `holdout`.
++    """
++    today = today or date.today()
++    live = [s for s in suppressions if _fresh(s, today, config["suppression_max_age_days"])]
++    deals = {s["deal_id"] for s in live if s["deal_id"]}
++    merchants = {s["merchant_id"] for s in live if s["merchant_id"] and not s["deal_id"]}
++    notes = []
++    if len(live) < len(suppressions):
++        notes.append(f"ignored {len(suppressions) - len(live)} stale/undated suppression rows")
++
++    kept, suppressed = [], []
++    for r in rows:
++        eligible = (r["deal_id"] in deals or r["merchant_id"] in merchants) and r["callback_promised"] != "1"
++        if not eligible:
++            kept.append(r)
++        elif in_holdout(r["deal_id"], config["suppression_holdout_pct"]):
++            kept.append(dict(r, holdout="1"))
++        else:
++            suppressed.append(r)
++
++    if rows and len(suppressed) / len(rows) > config["suppression_max_share"]:
++        notes.append(f"fail-safe: would suppress {len(suppressed)}/{len(rows)}, suppressing none")
++        return list(rows), [], notes
++    return kept, suppressed, notes
++
++
++def plan(rows, priors=None, config=None, suppressions=None, today=None):
++    """Full result: today's list, carried over, suppressed rows and run notes."""
+     priors = priors or load_priors()
+-    config = config or load_config()
++    config = {**DEFAULTS, **(config or load_config())}
++    suppressed, notes = [], []
++    if config["suppress_soldout_tasks"]:
++        if suppressions is None:
++            suppressions = load_suppressions(ROOT / config["suppression_file"])
++        rows, suppressed, notes = apply_suppressions(rows, config, suppressions, today)
++
+     active = [r for r in rows if is_active(r, config)]
+     promised = [r for r in active if r["callback_promised"] == "1"]
+     rest = [r for r in active
+             if r["callback_promised"] != "1" and int(r["failed_attempts"]) < config["max_failed_attempts"]]
+     rest.sort(key=lambda r: expected_gp(r, priors), reverse=True)
+ 
+-    today, carried, minutes = [], [], 0
++    today_list, carried, minutes = [], [], 0
+     for r in promised + rest:
+         item = {
+             "task_id": r["task_id"], "merchant_id": r["merchant_id"], "merchant_name": r["merchant_name"],
+             "deal_id": r["deal_id"], "reason": "callback" if r in promised else "restock",
+             "expected_gp": round(expected_gp(r, priors), 2),
+         }
++        if r.get("holdout") == "1":
++            item["holdout"] = True
+         if minutes + config["minutes_per_task"] <= config["minutes_per_day"]:
+-            today.append(item)
++            today_list.append(item)
+             minutes += config["minutes_per_task"]
+         else:
+             carried.append(item)
+-    return today, carried
++    return {"today": today_list, "carried": carried, "suppressed": suppressed, "notes": notes}
++
++
++def build_plan(rows, priors=None, config=None):
++    """Return (today's list, carried over). Unchanged signature."""
++    result = plan(rows, priors, config)
++    return result["today"], result["carried"]
+ 
+ 
+ if __name__ == "__main__":
+-    today, carried = build_plan(load_rows(sys.argv[1]))
+-    for item in today:
++    result = plan(load_rows(sys.argv[1]))
++    for item in result["today"]:
+         print(item["task_id"], item["merchant_name"], item["reason"], item["expected_gp"])
+-    print(f"carried over: {len(carried)}")
++    print(f"carried over: {len(result['carried'])}")
++    # Extra lines only when the switch is on, so switch-off output is byte-identical.
++    if load_config()["suppress_soldout_tasks"]:
++        print(f"suppressed: {len(result['suppressed'])}")
++        for n in result["notes"]:
++            print(f"note: {n}")
+diff --git a/routing/tests/golden_plan_v2_15_0.txt b/routing/tests/golden_plan_v2_15_0.txt
+new file mode 100644
+index 0000000..bfdf105
+--- /dev/null
++++ b/routing/tests/golden_plan_v2_15_0.txt
+@@ -0,0 +1,18 @@
++T-0004 Aster Skin Clinic Harrogate callback 2.56
++T-0007 The Linen Room callback 5.34
++T-0010 The Marigold Brow Bar callback 1.19
++T-0034 Willow Aesthetics restock 16.05
++T-0005 Bright Skin & Spa restock 7.73
++T-0014 Pure Glow Aesthetics restock 6.48
++T-0008 Fern Beauty Rooms Sheffield restock 5.97
++T-0033 Fern Beauty Rooms Sheffield restock 5.97
++T-0016 The Serene Massage Studio restock 5.61
++T-0031 Opal Brow Bar Wakefield restock 5.01
++T-0029 Lotus Hair & Beauty Leeds restock 4.96
++T-0026 The Aster Day Spa restock 4.8
++T-0002 Bloom Wellness Rooms restock 4.03
++T-0009 Fern Hair & Beauty restock 3.39
++T-0017 Fern Hair & Beauty restock 3.39
++T-0025 Honey Brow Bar restock 3.11
++T-0019 The Clover Brow Bar restock 2.97
++carried over: 16
+diff --git a/routing/tests/test_build_suppressions.py b/routing/tests/test_build_suppressions.py
+new file mode 100644
+index 0000000..1d056d2
+--- /dev/null
++++ b/routing/tests/test_build_suppressions.py
+@@ -0,0 +1,23 @@
++import unittest
++from datetime import date
++
++from tools.build_suppressions import build
++
++S = [
++    {"schedule_id": "AR-1", "deal_id": "D1-1", "merchant_id": "M1", "start_date": "2026-01-01", "end_date": "", "cadence": "weekly", "top_up_qty": "7"},
++    {"schedule_id": "AR-2", "deal_id": "D2-1", "merchant_id": "M2", "start_date": "2025-11-10", "end_date": "2025-12-05", "cadence": "weekly", "top_up_qty": "12"},
++    {"schedule_id": "AR-3", "deal_id": "D3-1", "merchant_id": "M3", "start_date": "2026-12-01", "end_date": "", "cadence": "monthly", "top_up_qty": "5"},
++    {"schedule_id": "AR-4", "deal_id": "D1-1", "merchant_id": "M1", "start_date": "2026-02-01", "end_date": "", "cadence": "monthly", "top_up_qty": "5"},
++]
++
++
++class BuildTest(unittest.TestCase):
++    def test_only_running_schedules_once_per_deal_dated_today(self):
++        rows = build(S, date(2026, 11, 10))
++        self.assertEqual([r["deal_id"] for r in rows], ["D1-1"])
++        self.assertEqual(rows[0]["added_on"], "2026-11-10")
++        self.assertTrue(rows[0]["reason"].startswith("auto-replenish"))
++
++    def test_ended_schedule_is_not_suppressed(self):
++        self.assertEqual(build(S, date(2026, 1, 5))[0]["deal_id"], "D1-1")
++        self.assertNotIn("D2-1", [r["deal_id"] for r in build(S, date(2026, 1, 5))])
+diff --git a/routing/tests/test_suppression.py b/routing/tests/test_suppression.py
+new file mode 100644
+index 0000000..9aed181
+--- /dev/null
++++ b/routing/tests/test_suppression.py
+@@ -0,0 +1,161 @@
++"""Sold-out suppression behind `suppress_soldout_tasks`.
++
++What Greg needs to be true before switching it on:
++- switch off  -> output identical to 2.15.0 (golden file captured before the change)
++- switch on   -> listed deals lose their task, except promised callbacks and the holdout
++- override    -> env_overrides.json wins over routing.json, both directions
++- fail-safes  -> stale rows ignored; a file that would wipe most of a list suppresses nothing
++"""
++import json
++import subprocess
++import sys
++import unittest
++from datetime import date
++from pathlib import Path
++from unittest import mock
++
++from routing.plan import DEFAULTS, build_plan, in_holdout, load_config, load_rows, plan
++
++ROOT = Path(__file__).resolve().parent.parent
++ROWS = load_rows(ROOT / "input" / "todays_soldouts.csv")
++TODAY = date(2026, 10, 28)
++
++
++def cfg(**kw):
++    c = dict(load_config())
++    c.update(kw)
++    return c
++
++
++def sup(deal_id="", merchant_id="", added_on="2026-10-28"):
++    return {"deal_id": deal_id, "merchant_id": merchant_id, "reason": "auto-replenish weekly",
++            "source": "test", "added_on": added_on}
++
++
++def non_holdout_deal(pct=10):
++    for r in ROWS:
++        if (r["callback_promised"] == "0" and r["do_not_contact"] == "0" and r["failed_attempts"] == "0"
++                and not in_holdout(r["deal_id"], pct)):
++            return r
++    raise AssertionError("fixture has no eligible deal")
++
++
++class SwitchOff(unittest.TestCase):
++    def test_cli_output_identical_to_v2_15_0(self):
++        golden = (ROOT / "tests" / "golden_plan_v2_15_0.txt").read_text()
++        out = subprocess.run([sys.executable, "-m", "routing.plan", "input/todays_soldouts.csv"],
++                             cwd=ROOT, capture_output=True, text=True, check=True).stdout
++        self.assertEqual(out.replace("\r\n", "\n"), golden.replace("\r\n", "\n"))
++
++    def test_switch_off_ignores_a_full_suppression_file(self):
++        everything = [sup(deal_id=r["deal_id"]) for r in ROWS]
++        off = plan(ROWS, config=cfg(suppress_soldout_tasks=False), suppressions=everything, today=TODAY)
++        base_today, base_carried = build_plan(ROWS)
++        self.assertEqual(off["today"], base_today)
++        self.assertEqual(off["carried"], base_carried)
++        self.assertEqual(off["suppressed"], [])
++
++
++class SwitchOn(unittest.TestCase):
++    def test_listed_deal_gets_no_task(self):
++        r = non_holdout_deal()
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True), suppressions=[sup(deal_id=r["deal_id"])], today=TODAY)
++        listed = [i["task_id"] for i in res["today"] + res["carried"]]
++        self.assertNotIn(r["task_id"], listed)
++        self.assertEqual([s["task_id"] for s in res["suppressed"]], [r["task_id"]])
++
++    def test_merchant_row_suppresses_all_its_deals(self):
++        m = "M11688"  # two sold-outs in the fixture
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True, suppression_holdout_pct=0),
++                   suppressions=[sup(merchant_id=m)], today=TODAY)
++        self.assertTrue(all(i["merchant_id"] != m for i in res["today"] + res["carried"]))
++        self.assertEqual(len(res["suppressed"]), 2)
++
++    def test_promised_callback_is_never_suppressed(self):
++        cb = next(r for r in ROWS if r["callback_promised"] == "1")
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True, suppression_holdout_pct=0),
++                   suppressions=[sup(deal_id=cb["deal_id"])], today=TODAY)
++        self.assertIn(cb["task_id"], [i["task_id"] for i in res["today"]])
++
++    def test_holdout_keeps_task_and_is_tagged(self):
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True, suppression_holdout_pct=100),
++                   suppressions=[sup(deal_id=non_holdout_deal()["deal_id"])], today=TODAY)
++        self.assertEqual(res["suppressed"], [])
++        self.assertEqual(sum(1 for i in res["today"] + res["carried"] if i.get("holdout")), 1)
++
++    def test_holdout_is_stable_and_about_the_right_size(self):
++        ids = [f"D{n}-1" for n in range(10000, 14000)]
++        share = sum(in_holdout(d, 10) for d in ids) / len(ids)
++        self.assertTrue(0.08 < share < 0.12, share)
++        self.assertEqual([in_holdout(d, 10) for d in ids[:50]], [in_holdout(d, 10) for d in ids[:50]])
++
++    def test_freed_minutes_go_to_the_next_best_task(self):
++        r = non_holdout_deal()
++        base_today, base_carried = build_plan(ROWS)
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True), suppressions=[sup(deal_id=r["deal_id"])], today=TODAY)
++        self.assertEqual(len(res["today"]), len(base_today))  # day still full
++        self.assertEqual(len(res["carried"]), len(base_carried) - 1)
++
++
++class FailSafes(unittest.TestCase):
++    def test_stale_rows_are_ignored(self):
++        r = non_holdout_deal()
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True),
++                   suppressions=[sup(deal_id=r["deal_id"], added_on="2026-10-01")], today=TODAY)
++        self.assertEqual(res["suppressed"], [])
++        self.assertTrue(any("stale" in n for n in res["notes"]))
++
++    def test_undated_rows_are_ignored(self):
++        r = non_holdout_deal()
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True),
++                   suppressions=[sup(deal_id=r["deal_id"], added_on="")], today=TODAY)
++        self.assertEqual(res["suppressed"], [])
++
++    def test_file_that_would_wipe_the_list_suppresses_nothing(self):
++        everything = [sup(deal_id=r["deal_id"]) for r in ROWS]
++        res = plan(ROWS, config=cfg(suppress_soldout_tasks=True, suppression_holdout_pct=0),
++                   suppressions=everything, today=TODAY)
++        self.assertEqual(res["suppressed"], [])
++        self.assertEqual(res["today"], build_plan(ROWS)[0])
++        self.assertTrue(any("fail-safe" in n for n in res["notes"]))
++
++    def test_partial_config_gets_defaults(self):
++        c = {k: v for k, v in cfg().items() if k not in DEFAULTS}
++        c["suppress_soldout_tasks"] = True
++        plan(ROWS, config=c, suppressions=[], today=TODAY)  # must not KeyError
++
++
++class Overrides(unittest.TestCase):
++    def _with(self, routing_value, override_value):
++        base = json.loads((ROOT / "config" / "routing.json").read_text())
++        base["suppress_soldout_tasks"] = routing_value
++        over = {} if override_value is None else {"routing": {"suppress_soldout_tasks": override_value}}
++        real_read = Path.read_text
++
++        def fake(path, *a, **k):
++            if path.name == "routing.json":
++                return json.dumps(base)
++            if path.name == "env_overrides.json":
++                return json.dumps(over)
++            return real_read(path, *a, **k)
++        with mock.patch.object(Path, "read_text", fake):
++            return load_config()["suppress_soldout_tasks"]
++
++    def test_override_wins_switching_on(self):
++        self.assertIs(self._with(False, True), True)
++
++    def test_override_wins_switching_off(self):
++        # Rollback path: if routing.json was flipped on, the override still turns it off.
++        self.assertIs(self._with(True, False), False)
++
++    def test_string_value_is_refused(self):
++        with self.assertRaises(ValueError):
++            self._with("false", None)
++
++    def test_shipped_override_file_does_not_touch_the_switch(self):
++        over = json.loads((ROOT / "config" / "env_overrides.json").read_text())
++        self.assertNotIn("suppress_soldout_tasks", over.get("routing", {}))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/routing/tools/__init__.py b/routing/tools/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/routing/tools/build_suppressions.py b/routing/tools/build_suppressions.py
+new file mode 100644
+index 0000000..fb31d0c
+--- /dev/null
++++ b/routing/tools/build_suppressions.py
+@@ -0,0 +1,52 @@
++"""Write input/suppressions.csv: deals with an auto-replenish schedule running on --date.
++
++Why these deals: 2025-10..2026-09, sold-outs on a deal with a running schedule were restocked
++within 30 days 96% of the time when left alone and 100% when called; 30-day GP was the same
++(about GBP 23 either way). The call adds nothing measurable, so the task is noise.
++
++Input is the Merchant Ops schedules export (same columns as auto_replenish_schedules.csv).
++Run nightly before routing:  python tools/build_suppressions.py SCHEDULES.csv --date 2026-11-10
++"""
++import argparse
++import csv
++import sys
++from datetime import date
++from pathlib import Path
++
++COLUMNS = ["deal_id", "merchant_id", "reason", "source", "added_on"]
++
++
++def active_on(row, day):
++    start = date.fromisoformat(row["start_date"])
++    end = date.fromisoformat(row["end_date"]) if row["end_date"] else None
++    return start <= day and (end is None or end >= day)
++
++
++def build(schedule_rows, day):
++    out, seen = [], set()
++    for r in schedule_rows:
++        if active_on(r, day) and r["deal_id"] not in seen:
++            seen.add(r["deal_id"])
++            out.append({"deal_id": r["deal_id"], "merchant_id": r["merchant_id"],
++                        "reason": f"auto-replenish {r['cadence']} +{r['top_up_qty']}",
++                        "source": f"schedule {r['schedule_id']}", "added_on": day.isoformat()})
++    return out
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser()
++    ap.add_argument("schedules")
++    ap.add_argument("--date", default=date.today().isoformat())
++    ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "input" / "suppressions.csv"))
++    a = ap.parse_args(argv)
++    with open(a.schedules, newline="") as f:
++        rows = build(csv.DictReader(f), date.fromisoformat(a.date))
++    with open(a.out, "w", newline="") as f:
++        w = csv.DictWriter(f, fieldnames=COLUMNS)
++        w.writeheader()
++        w.writerows(rows)
++    print(f"{len(rows)} deals written to {a.out}", file=sys.stderr)
++
++
++if __name__ == "__main__":
++    main()
