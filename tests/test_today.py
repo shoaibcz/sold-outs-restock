@@ -77,7 +77,7 @@ class CardsTest(unittest.TestCase):
         m5 = next(c for c in cards if c["merchant_id"] == "M5")
         self.assertTrue(m5["capacity_flag"])
         self.assertEqual(m5["flags"][0]["quote"], "no one answered")
-        self.assertEqual(m5["flags"][0]["source"], "review")
+        self.assertEqual(m5["flags"][0]["source"], "merchant reply")
 
     def test_calls_sorted_by_money(self):
         today = {"date": TODAY, "data": [row("M1", "B"), row("M2", "A")]}
