@@ -1,7 +1,8 @@
 # Change request: routing 2.16.0, sold-out suppression for auto-replenish deals
 
 **For:** Greg Lindqvist (Merchant Ops). **Review:** Wed 11 Nov, 15:00. **From:** new builder, sold-outs.
-**Code review:** sent to Hana (diff against 2.15.0). **Status:** proposed, not agreed.
+**Code review:** Hana reviewed the diff against 2.15.0 (Tue 09:27-09:38). Her points (fail-safe scope, nightly build owner and failure mode) are fixed; her reply: "better. stale rows after 1 day, a note when the file's missing or empty, owner as an open question for Greg. that's where it belongs."
+**Status:** proposed. Not yet agreed by Greg; the switch stays off until he says so in writing.
 
 ## What changes
 - Wires the existing `suppress_soldout_tasks` switch and `input/suppressions.csv` (both shipped unused in 2.15.0) into `plan.py`.
