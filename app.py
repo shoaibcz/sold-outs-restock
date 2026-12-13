@@ -180,6 +180,46 @@ body:not(:has(.detail:target)) .nav .n-list,body:has(.detail:target) .nav .n-on{
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.next,.list,.facts,.mark,.nav,.dnav{background:rgba(255,255,255,.94)}}
 """
 
+DARK = r"""
+SEL{color-scheme:dark;background:radial-gradient(520px 360px at 95% -60px,rgba(59,108,240,.45),transparent 70%),radial-gradient(460px 460px at -15% 40%,rgba(14,116,144,.35),transparent 70%),radial-gradient(420px 420px at 105% 85%,rgba(124,58,237,.28),transparent 70%),linear-gradient(#0A1022,#0D1530);background-attachment:fixed}
+SEL body{color:#E6ECFF}
+SEL a{color:#8FB0FF}SEL a:hover{color:#B5CBFF}
+SEL .muted,SEL .row .st,SEL .facts dt,SEL .note small,SEL footer,SEL .empty{color:#9AA8CC}
+SEL .note .q{color:#C8D3F0}
+SEL .top{background:linear-gradient(160deg,#1E3A8A,#1E40AF 55%,#172554)}
+SEL .top select{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+SEL .top select option{color:#10204A}
+SEL .tg .moon{display:none}SEL .tg .sun{display:block}
+SEL .next,SEL .list,SEL .facts,SEL .mark{background:rgba(22,32,64,.62);border-color:rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+SEL .row{color:#E6ECFF;border-bottom-color:rgba(255,255,255,.07)}SEL .row:hover{background:rgba(255,255,255,.06);color:#E6ECFF}SEL .row:active{background:rgba(143,176,255,.12)}
+SEL .row .amt{color:#9AA8CC}SEL .row .amt.pos,SEL .row .up,SEL .big.pos{color:#8FB0FF}SEL .big{color:#9AA8CC}
+SEL .av{background:rgba(255,255,255,.08);color:#C8D3F0}SEL .av.pos{background:rgba(143,176,255,.16);color:#8FB0FF}
+SEL .row.done .av{background:linear-gradient(180deg,#4F7DF3,#1D4ED8);color:#fff}
+SEL .search,SEL .chip,SEL .btn2,SEL .undo,SEL .codes span{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#E6ECFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+SEL .search::placeholder{color:#8190B5}
+SEL .chip[aria-pressed=true],SEL .codes input:checked+span{background:linear-gradient(180deg,#4F7DF3,#1D4ED8);color:#fff;border-color:transparent}
+SEL .pn a.btn2{color:#E6ECFF}
+SEL a.cta,SEL a.cta:hover{color:#fff}
+SEL .next .hd span:first-child{color:#8FB0FF!important}
+SEL .advice{background:rgba(79,125,243,.16);border-color:rgba(255,255,255,.12);color:#E6ECFF}
+SEL .btn3{background:rgba(248,113,113,.1);color:#FCA5A5}
+SEL .dnav{background:rgba(10,16,34,.6);border-bottom-color:rgba(255,255,255,.08)}
+SEL .back{color:#8FB0FF}SEL .back:hover{background:rgba(143,176,255,.12);color:#B5CBFF}
+SEL .p-skip{background:rgba(255,255,255,.1);color:#C8D3F0}SEL .p-cap{background:rgba(143,176,255,.2);color:#C7D8FF}
+SEL .p-done{background:rgba(56,189,248,.18);color:#BAE6FD}SEL .p-dnc{background:#E6ECFF;color:#0A1022}
+SEL .markform textarea,SEL .markform input[type=text]{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#E6ECFF}
+SEL details{border-top-color:rgba(255,255,255,.08)}SEL summary{color:#8FB0FF}
+SEL .nav{background:rgba(18,26,54,.6);border-color:rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
+SEL .nav a{color:#9AA8CC}SEL .nav a:hover{color:#B5CBFF;background:rgba(255,255,255,.08)}
+SEL body:not(:has(.detail:target)) .nav .n-list,SEL body:has(.detail:target) .nav .n-on{background:rgba(143,176,255,.18);color:#B5CBFF}
+SEL .ok{background:rgba(56,189,248,.16)}SEL .err{background:rgba(248,113,113,.18)}
+"""
+CSS += "@media (prefers-color-scheme:dark){" + DARK.replace("SEL", "html:not([data-theme=light])") + "}\n" + DARK.replace("SEL", "html[data-theme=dark]")
+CSS += """.ctl{display:flex;align-items:center;gap:8px}.top select{max-width:150px}
+.tg{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff}
+.tg svg{width:20px;height:20px}.tg .sun{display:none}
+"""
+
 OUTCOMES = {"raised": ("other", "Raised the cap"), "said_no": ("other", "Said no"),
             "no_answer": ("other", "No answer"), "dont_contact": ("no_call", "Don't contact this merchant")}
 OUTCOME_LABEL = {"no_call": "Don't call", "call_first": "Call first", "small_raise_only": "Small raise only",
@@ -211,6 +251,10 @@ JS = r"""
     if(k<1)requestAnimationFrame(step);else pot.textContent=m[1]+m[2]})(performance.now());}}
  [].forEach.call(document.querySelectorAll('[data-act=search]'),function(a){a.addEventListener('click',function(ev){ev.preventDefault();
   if(location.hash)location.hash='';setTimeout(function(){window.scrollTo({top:0,behavior:'smooth'});if(q)q.focus()},60)})});
+ var tg=document.getElementById('tg');
+ if(tg)tg.addEventListener('click',function(){var d=document.documentElement,
+  cur=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),nx=cur==='dark'?'light':'dark';
+  d.dataset.theme=nx;try{localStorage.setItem('theme',nx)}catch(e){}});
  apply();
 })();
 """
@@ -339,6 +383,9 @@ def render_page(cards, reps, rep="", today=None, message=None, error=None):
     details = "".join(render_card(c, rep, ids[i - 1] if i else None, ids[i + 1] if i + 1 < len(ids) else None)
                       for i, c in enumerate(shown))
     progress = f"{made} of {len(calls)} calls done"
+    toggle = ('<button type="button" class="tg" id="tg" aria-label="Switch light and dark" title="Light / dark">'
+              '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+              '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>')
     ic_list = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>'
     ic_call = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
     ic_find = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'
@@ -346,11 +393,11 @@ def render_page(cards, reps, rep="", today=None, message=None, error=None):
               + (f'<a class="n-next" href="#m-{e(best["merchant_id"])}">{ic_call}Next call</a>' if best else "")
               + f'<a class="n-find" href="#" data-act="search">{ic_find}Search</a></nav>')
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Today's sold-outs</title><style>{CSS}</style></head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Today's sold-outs</title><script id="theme">try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><style>{CSS}</style></head>
 <body><div class="home"><header class="top">
 <div class="bar"><div style="font-weight:600">Today's sold-outs</div>
-<form method="get" action="/"><select name="rep" aria-label="Choose a rep" onchange="this.form.submit()">{opts}</select>
-<noscript><button type="submit">Show</button></noscript></form></div>
+<div class="ctl"><form method="get" action="/"><select name="rep" aria-label="Choose a rep" onchange="this.form.submit()">{opts}</select>
+<noscript><button type="submit">Show</button></noscript></form>{toggle}</div></div>
 <div class="pot g">{e(gbp(pot))}</div>
 <div style="margin-top:6px">still to win from {len(todo)} call{"" if len(todo) == 1 else "s"}</div>
 <div class="track" role="img" aria-label="{e(progress)}"><div style="width:{pct}%"></div></div>
