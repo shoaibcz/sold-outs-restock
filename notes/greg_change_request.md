@@ -4,7 +4,8 @@
 **Code review:** Hana reviewed the diff against 2.15.0 (Tue 09:27-09:47). Her points (fail-safe scope, nightly build owner and failure mode) are fixed; her reply: "better. stale rows after 1 day, a note when the file's missing or empty, owner as an open question for Greg. that's where it belongs." After reading the full build script (09:47): "reads fine. switch stays off until Greg says so in writing."
 **Greg (Tue 10:31):** "A config change that removes work and touches no merchant, I can live with before Monday. One page. Small, reversible, off by default. And Hana's seen it. Bring it to tomorrow's 15:00. If it's agreed there it can go through Friday's gate. Keep the holdout."
 **Greg (Tue 10:44):** "Stop numbers are good. Who watches them? A name ... This is a deploy as well as a switch. It goes through Friday's gate and out before 17:00, or it waits for January. ... 25% holdout is fine. June is a long time to wait for an answer, though. Who runs the script we'll settle at 15:00 with Hana in the room."
-**Status:** on the agenda for Wed 15:00. Agreed so far: bring it to review, 25% holdout. Not yet agreed: switching it on; the switch stays off until Greg says so in writing.
+**Greg (Tue 10:54):** "That's a page I can take to tomorrow. Nothing missing. Freeze: switching it off is allowed. Off is the safe direction. If a number trips, it goes off that day and you tell me in writing, same as you'd want from me. Review at 15:00, script owner settled there, then Friday's gate. If it clears both, it goes on."
+**Status:** on the agenda for Wed 15:00. Agreed so far: bring it to review, 25% holdout, switching off during the freeze is allowed (same day, tell Greg in writing). Not yet agreed: switching it on; the switch stays off until Greg says so in writing.
 
 **Timing:** this is a deploy (routing 2.16.0) as well as a switch. It goes through Friday 13 Nov's gate and out before 17:00, or it waits for January (freeze runs to 7 Jan).
 
@@ -34,7 +35,7 @@ Deals with a running schedule restock within 30 days 96% of the time with no cal
 Set `suppress_soldout_tasks` to `false` (or in `env_overrides.json`). Applies from the next run. Nothing else to undo: tasks resume next morning; no data is changed.
 
 ## Who watches, and when (proposed)
-- **Shoaib Mehdi (sold-outs builder)** checks every stop number below every Monday from 16 Nov, using `measure/readout.py`, and posts the result in #uk-soldouts, including during the freeze. Switching off is a config flip with no code; **is that allowed during the freeze if a stop number trips?** (Greg's call.)
+- **Shoaib Mehdi (sold-outs builder)** checks every stop number below every Monday from 16 Nov, using `measure/readout.py`, and posts the result in #uk-soldouts, including during the freeze. Switching off is a config flip with no code; allowed (Greg, Tue 10:54): off the same day if a number trips, and I tell Greg in writing.
 - **First real read, Mon 28 Dec:** sold-outs from the first two weeks (12-25 Nov), 30-day window closed. ~180 suppressed vs ~60 kept, enough to tell 96% restock from the 90% stop line. That answers "is it safe" in seven weeks.
 - **The GP answer still needs until Mon 14 Jun 2027.** A gap of a few pounds per sold-out takes ~26 weeks at 25% to tell apart from zero. Shorter would mean a bigger holdout, which puts tasks back on lists.
 
@@ -50,4 +51,4 @@ Set `suppress_soldout_tasks` to `false` (or in `env_overrides.json`). Applies fr
 2. Who runs `build_suppressions.py` nightly (your team owns the file). To settle at Wed 15:00 with Hana in the room.
 3. ~~25% holdout~~ (yes, Tue 10:44).
 4. OK that I'm the named watcher for the stop numbers, Mondays, in #uk-soldouts.
-5. Can the switch be turned off during the freeze if a stop number trips?
+5. ~~Switch off during the freeze~~ (yes, Tue 10:54: off that day, tell Greg in writing).
