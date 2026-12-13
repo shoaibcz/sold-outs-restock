@@ -63,7 +63,7 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
    Prompt v2 also cut capacity flags 42 → 29 and "prefers no call" 34 → 20 (out-of-office replies no longer count).
 6. **Routing change is built to be switched off.** Off by default; switch-off output is byte-identical to v2.15.0 (golden
    file test); `env_overrides.json` wins in both directions (tested); a string `"false"` is refused; promised callbacks
-   are never suppressed; suppression rows older than 3 days are ignored; if a file would wipe >50% of a rep's list it
+   are never suppressed; suppression rows older than 3 days are ignored; if a file would wipe >50% of the run's input (one rep's file today) it
    suppresses nothing. Rollback = switch off.
 
 ## What it can't do / limits

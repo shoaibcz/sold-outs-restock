@@ -20,8 +20,10 @@ DEFAULTS = {
     "suppression_holdout_pct": 10,
     # Rows older than this are ignored: a stale file must not keep hiding tasks.
     "suppression_max_age_days": 3,
-    # Fail-safe: if the file would remove more than this share of a rep's sold-out tasks,
-    # suppress nothing and say so. Something upstream is wrong.
+    # Fail-safe: if the file would remove more than this share of the sold-outs in this run's
+    # input, suppress nothing and say so. Something upstream is wrong. The input is one rep's
+    # file today (see README), so this is per rep; if a run ever takes all reps at once it is
+    # per run, as the input has no rep column to split on.
     "suppression_max_share": 0.5,
 }
 

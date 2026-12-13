@@ -15,7 +15,7 @@ Deals with a running schedule restock within 30 days 96% of the time with no cal
 
 ## Risk
 - **Switch off: none.** Output is byte-identical to 2.15.0 (golden-file test).
-- **Switch on, wrong file:** a stale or bad file could hide real tasks. Guarded: rows older than 3 days are ignored; if the file would remove >50% of a rep's sold-outs, nothing is suppressed and the run logs a note; a non-boolean switch value is refused at start.
+- **Switch on, wrong file:** a stale or bad file could hide real tasks. Guarded: rows older than 3 days are ignored; if the file would remove >50% of the sold-outs in the run's input, nothing is suppressed and the run logs a note (per rep while the input is one rep's file, as the routing README says; per run if all reps come in one file); a non-boolean switch value is refused at start.
 - **Switch on, wrong idea:** if a call on a schedule deal does add GP, we lose it on ~107 tasks a week. Upper bound from history ≈ £1.83 per task (~£10k a year); the holdout measures it.
 - **Precedence:** `env_overrides.json` wins over `routing.json` in both directions (tested). It has no routing keys today.
 
