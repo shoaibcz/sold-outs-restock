@@ -1,7 +1,7 @@
 /* Gold design. Page #F2F2F2, card #FFF, tile #F5F5F5, text #111, muted #6E6E6E, gold #B07D1C, tint #FBEDCF, gold text #8A5F0E.
    Cards 26px, tiles 18px, pill buttons 52-56px, taps never under 44px. Motion respects prefers-reduced-motion. */
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-y:scroll;scrollbar-gutter:stable}
 body{margin:0;background:#E8E8E8;color:#111;font:15px/1.4 Inter,-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -13,7 +13,7 @@ h1,h2,p{margin:0}
 .muted{color:#6E6E6E}
 
 #app{position:relative;width:100%;max-width:430px;min-height:100dvh;margin:0 auto;background:#F2F2F2;overflow-x:hidden}
-.screen{display:flex;flex-direction:column;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 16px 124px;min-height:100dvh}
+.screen{display:flex;flex-direction:column;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 16px 148px;min-height:100dvh}
 .screen.home{background:linear-gradient(200deg,#F3E9D6 0,#F2F2F2 38%)}
 .fade{animation:fade .28s ease backwards}.push{animation:push .32s cubic-bezier(.22,.8,.24,1) backwards}.up{animation:up .28s ease backwards}
 @keyframes fade{from{opacity:0}}@keyframes push{from{transform:translateX(100%)}}@keyframes up{from{transform:translateY(100%)}}
@@ -147,7 +147,9 @@ details.more p{margin:6px 0;font-weight:400}
 
 /* bottom nav */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(406px,calc(100% - 24px));display:flex;justify-content:space-between;padding:9px;border-radius:99px;background:#111;box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:5}
-.nav button{width:56px;height:56px;border:1px solid #262626;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;color:#FFF}
+.nav button{width:64px;height:58px;border:1px solid #262626;border-radius:99px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent;color:#FFF;font:inherit;font-size:10px;font-weight:500;line-height:1;padding:0}
+.nav button svg{width:20px;height:20px}
+#mlist{display:flex;flex-direction:column;gap:14px;min-height:60vh}
 .nav button[aria-current=page]{border:0;background:#FFF;color:#111}
 
 /* sheets and toast */

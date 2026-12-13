@@ -142,6 +142,9 @@
       return '<button class="chip" data-act="filter" data-f="' + esc(n) + '" aria-pressed="' + on + '">' + esc(n) + '<b>' + k + '</b></button>';
     }).join('');
   }
+  function pressChips() {
+    [].forEach.call(document.querySelectorAll('#chips .chip'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === S.filter)); });
+  }
   function mlist() {
     var q = S.query.trim().toLowerCase();
     var l = cards().filter(function (c) {
@@ -169,7 +172,7 @@
       '<div class="tile gold"><div class="l">Waiting</div><div class="n">' + esc(money(waiting)) + '</div></div>' +
       '<div class="tile"><div class="l">Done</div><div class="n">' + done().length + '</div></div></div>' +
       '<div class="sect"><h2>Filter by Advice</h2><span>Sort: Value</span></div>' +
-      '<div class="chips" id="chips">' + chipsHtml() + '</div><div id="mlist" style="display:contents">' + mlist() + '</div></div>';
+      '<div class="chips" id="chips">' + chipsHtml() + '</div><div id="mlist">' + mlist() + '</div></div>';
   }
 
   function detail(c) {
@@ -246,8 +249,8 @@
   }
 
   function navHtml(v) {
-    var t = function (to, i, l) { return '<button aria-label="' + l + '" data-act="go" data-to="' + to + '"' + (v === to ? ' aria-current="page"' : '') + '>' + ic(i) + '</button>'; };
-    return '<nav class="nav" aria-label="Main">' + t('home', 'home', 'Home') + t('list', 'people', 'Merchants') + t('done', 'check', 'Done today') + t('results', 'chart', 'Results') + t('me', 'user', 'Choose rep') + '</nav>';
+    var t = function (to, i, l, s) { return '<button aria-label="' + l + '" data-act="go" data-to="' + to + '"' + (v === to ? ' aria-current="page"' : '') + '>' + ic(i) + '<span>' + s + '</span></button>'; };
+    return '<nav class="nav" aria-label="Main">' + t('home', 'home', 'Home', 'Home') + t('list', 'people', 'Merchants', 'Merchants') + t('done', 'check', 'Done today', 'Done') + t('results', 'chart', 'Results', 'Results') + t('me', 'user', 'Choose rep', 'Rep') + '</nav>';
   }
 
   // ---- sheets and toast
@@ -357,8 +360,8 @@
       case 'insights': var nx = todo()[0]; if (nx) openMerchant(nx.id); else go('list'); break;
       case 'callnow': S.calling = id; openMerchant(id); break;
       case 'call': S.calling = S.calling === id ? null : id; render(); break;
-      case 'filter': S.filter = t.dataset.f; document.getElementById('chips').innerHTML = chipsHtml(); document.getElementById('mlist').innerHTML = mlist(); break;
-      case 'clear': S.filter = 'All'; S.query = ''; var q = document.getElementById('q'); if (q) q.value = ''; document.getElementById('chips').innerHTML = chipsHtml(); document.getElementById('mlist').innerHTML = mlist(); break;
+      case 'filter': S.filter = t.dataset.f; pressChips(); document.getElementById('mlist').innerHTML = mlist(); break;
+      case 'clear': S.filter = 'All'; S.query = ''; var q = document.getElementById('q'); if (q) q.value = ''; pressChips(); document.getElementById('mlist').innerHTML = mlist(); break;
       case 'quicknote': var n1 = todo()[0]; if (n1) { S.noteFor = n1.id; S.sheet = 'note'; S.draft = ''; S.sheetErr = ''; render(); } else say('No call to add a note to right now.'); break;
       case 'notefor': S.noteFor = id; S.sheet = 'note'; S.draft = ''; S.sheetErr = ''; render(); break;
       case 'kind': S.draft = (document.getElementById('draft') || {}).value || S.draft; S.kind = t.dataset.k; render(); break;
