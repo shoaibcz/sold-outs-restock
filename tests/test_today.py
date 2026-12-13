@@ -187,6 +187,22 @@ class MarkRequestTest(unittest.TestCase):
         status, page = a.mark({"merchant_id": ["M11571"], "mark": ["nope"], "reason": ["x"], "marked_by": ["R1"]})
         self.assertIn("Mark not saved", page)
 
+    def test_one_tap_outcome_and_undo_offline(self):
+        client = OfflineClient(FIX)
+        a = app.App(client, FIX / "flags.json")
+        status, headers = a.mark({"merchant_id": ["M11571"], "outcome": ["raised"], "marked_by": ["R18"], "rep": ["R18"]})
+        self.assertEqual(status, 303)
+        self.assertEqual((client.marks()["M11571"]["mark"], client.marks()["M11571"]["reason"]), ("other", "Raised the cap"))
+        status, page = a.page("R18")
+        self.assertIn("Saved: Raised the cap", page)
+        a.mark({"merchant_id": ["M11571"], "outcome": ["dont_contact"], "marked_by": ["R18"]})
+        self.assertEqual(client.marks()["M11571"]["mark"], "no_call")
+        status, page = a.mark({"merchant_id": ["M11571"], "outcome": ["delete_everything"], "marked_by": ["R18"]})
+        self.assertIn("unknown outcome", page)
+        status, headers = a.unmark({"merchant_id": ["M11571"], "rep": ["R18"]})
+        self.assertEqual(status, 303)
+        self.assertNotIn("M11571", client.marks())
+
 
 if __name__ == "__main__":
     unittest.main()

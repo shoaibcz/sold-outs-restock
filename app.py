@@ -66,143 +66,225 @@ def load_cards(client, flags):
 # --- HTML ---------------------------------------------------------------------------------------
 CSS = """
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#101426;font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-background:radial-gradient(circle at 12% 18%,#8FD3FF 0,transparent 38%),radial-gradient(circle at 82% 8%,#C9A7FF 0,transparent 40%),
-radial-gradient(circle at 70% 92%,#FFB4C8 0,transparent 42%),radial-gradient(circle at 18% 88%,#9CF0D4 0,transparent 40%),#E4E8FA fixed}
-header,.bar,.card,.msg{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.46));
--webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.75);
-box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 18px 44px rgba(40,40,110,.14)}
-@media (prefers-reduced-transparency:reduce){header,.bar,.card{background:#F7F8FC}}
-header{max-width:616px;margin:12px auto 0;width:calc(100% - 24px);border-radius:999px;padding:12px 22px;
-display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap}
-h1{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:0}header p{margin:0;font-size:14px;color:#3A4060}header p strong{color:#101426}
-main{padding:12px;max-width:640px;margin:0 auto}
-select,input,textarea,button{font:inherit;color:inherit}
-button{cursor:pointer;transition:transform .18s ease}button:active{transform:scale(.97)}
-@media (prefers-reduced-motion:reduce){button{transition:none}}
-.bar{border-radius:26px;padding:10px;margin:0 0 12px;display:flex;flex-direction:column;gap:10px}
-form.rep{display:flex;gap:8px;margin:0}
-.bar select,.bar input{width:100%;min-height:46px;padding:0 18px;border:1px solid #fff;border-radius:999px;background:rgba(255,255,255,.75)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.chip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);
-box-shadow:inset 0 1px 1px #fff,0 4px 12px rgba(40,40,110,.1);font-weight:500}
-.chip[aria-pressed=true]{border-color:rgba(255,255,255,.5);background:linear-gradient(180deg,#4B5BEA,#3441C4);color:#fff;
-box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 8px 18px rgba(52,65,196,.35)}
-.card{border-radius:28px;padding:20px;margin:0 0 12px;scroll-margin-top:12px}.card[hidden]{display:none}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.card h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.2}.deal{margin:3px 0 0;color:#3A4060}
-.badge{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;
-white-space:nowrap;border:1px solid rgba(255,255,255,.45);color:#fff}
-.b-call{background:linear-gradient(180deg,#0E8A62,#08684A);box-shadow:0 8px 18px rgba(8,104,74,.3)}
-.b-cap{background:linear-gradient(180deg,#F5B83D,#D99412);color:#2B1D00}
-.b-skip{background:linear-gradient(180deg,#8A90A8,#6B7190)}.b-dnc{background:linear-gradient(180deg,#D93A4E,#B01E36)}
-.worth{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
-.money{font-size:40px;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}.range{color:#3A4060;font-size:14px}
-.why{margin:10px 0 0;padding:12px 16px;background:rgba(255,221,150,.55);border:1px solid rgba(255,255,255,.8);border-radius:18px}
-.meta{color:#3A4060;font-size:14px;margin:10px 0 0}
-details{margin:12px 0 0;border-top:1px solid rgba(58,64,96,.12);padding-top:4px}
-summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:#3441C4}
-blockquote{margin:4px 0 10px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid #fff}
-blockquote small{display:block;color:#3A4060;margin-top:6px;font-size:13px}
-.mark{margin:12px 0 0;padding:12px 16px;border-radius:18px;background:rgba(201,167,255,.35);border:1px solid rgba(255,255,255,.8)}
-.markform{display:flex;flex-direction:column;gap:10px;padding:4px 0 6px}
-.outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;margin:0;padding:0}
-.outcomes legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
-.outcomes label{display:flex}.outcomes input{position:absolute;opacity:0;width:1px;height:1px}
-.outcomes span{flex:1;justify-content:center;text-align:center;display:flex;align-items:center}
-.outcomes input:checked+span{border-color:rgba(255,255,255,.5);background:linear-gradient(180deg,#4B5BEA,#3441C4);color:#fff}
-.outcomes input:focus-visible+span{outline:3px solid #3441C4;outline-offset:2px}
-.markform label.l{font-weight:600;font-size:15px}
-.markform textarea,.markform input[type=text]{width:100%;min-height:46px;padding:12px 14px;border:1px solid #fff;border-radius:18px;
-background:rgba(255,255,255,.7);box-shadow:inset 0 2px 6px rgba(40,40,110,.08);resize:vertical}
-.save{min-height:50px;border:0;border-radius:999px;background:linear-gradient(180deg,#2B3154,#141830);color:#fff;font-weight:600;
-box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 10px 24px rgba(20,24,48,.3)}
-.msg{border-radius:22px;padding:12px 18px;margin:0 0 12px}.ok{background:rgba(156,240,212,.75)}.err{background:rgba(255,180,200,.85)}
-#none{text-align:center;color:#3A4060}
-footer{color:#3A4060;font-size:13px;text-align:center;padding:8px 16px 20px}
+html{background:#F5F8FF}
+body{margin:0 auto;max-width:480px;min-height:100vh;background:#F5F8FF;color:#10204A;font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:hover{filter:brightness(1.12)}
+.g{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+.muted{color:#4A5878}
+.top{background:#1D4ED8;color:#fff;padding:20px 20px 76px;border-radius:0 0 32px 32px}
+.top .bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top form{margin:0}
+.top select{min-height:44px;max-width:200px;padding:0 12px;border-radius:999px;border:1px solid #fff;background:#fff;color:#10204A;font-size:13px}
+.pot{margin-top:22px;font-size:52px;font-weight:700;line-height:1}
+.track{margin-top:16px;height:8px;border-radius:99px;background:#5B7FE8}.track div{height:8px;border-radius:99px;background:#fff}
+.stack{display:flex;flex-direction:column;gap:14px;padding:0 16px 24px;margin-top:-52px}
+.next{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:24px;background:#fff;box-shadow:0 16px 40px rgba(16,32,74,.18)}
+.next[hidden]{display:none}
+.next .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.next h1{margin:0;font-size:24px;line-height:1.2}
+.cta{display:flex;align-items:center;justify-content:center;min-height:56px;border:0;border-radius:16px;background:#1D4ED8;color:#fff;
+font-size:18px;font-weight:600;text-decoration:none}a.cta:hover{color:#fff;filter:brightness(1.12)}
+.search{min-height:48px;width:100%;padding:0 18px;border-radius:999px;border:1px solid #D6DFF0;background:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;flex-shrink:0;padding:2px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #D6DFF0;background:#fff;color:#10204A;font-weight:600}
+.chip[aria-pressed=true]{border-color:#1D4ED8;background:#1D4ED8;color:#fff}
+.list{border-radius:22px;background:#fff;box-shadow:0 4px 18px rgba(16,32,74,.08);overflow:hidden;flex-shrink:0}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:12px 14px;border-bottom:1px solid #E8EDF8;
+background:#fff;color:#10204A;text-decoration:none}.row:hover{color:#10204A;background:#F8FAFF}.row[hidden]{display:none}
+.av{flex:0 0 44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-weight:600;font-size:14px;background:#EEF1F7;color:#47536B}
+.av.pos{background:#E3ECFF;color:#1D4ED8}
+.row .txt{flex:1;min-width:0}.row .nm{display:block;font-weight:600}.row .st{display:block;margin-top:2px;font-size:13px;color:#4A5878}
+.row .amt{font-weight:700;font-size:17px;color:#64748B}.row .amt.pos{color:#1D4ED8}
+.empty{padding:24px;text-align:center;color:#4A5878}.empty[hidden]{display:none}
+.detail{display:none;flex-direction:column;gap:16px;padding:14px 16px 24px;scroll-margin-top:0}
+.detail:target{display:flex}
+body:has(.detail:target) .home{display:none}
+.back{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D6DFF0;
+background:#fff;color:#1D4ED8;font-weight:600;text-decoration:none}
+.pill{display:inline-block;min-width:96px;text-align:center;padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap}
+.p-call{background:#1D4ED8;color:#fff}.p-cap{background:#DBE7FF;color:#1E3A8A}.p-skip{background:#EEF1F7;color:#47536B}
+.p-dnc{background:#10204A;color:#fff}.p-done{background:#E0F2FE;color:#0C4A6E}
+.detail h2{margin:12px 0 0;font-size:28px;line-height:1.15}
+.big{font-size:64px;line-height:1.1;color:#64748B;font-weight:700;letter-spacing:-.02em}.big.pos{color:#1D4ED8}
+.advice{padding:14px 16px;border-radius:16px;background:#EAF1FF;line-height:1.5}
+.outcome{display:flex;flex-direction:column;gap:8px;margin:0}
+.btn1{min-height:56px;border:0;border-radius:16px;background:#1D4ED8;color:#fff;font-weight:600;font-size:17px}
+.two{display:flex;gap:8px}.btn2{flex:1;min-height:48px;border:1px solid #B8C6E4;border-radius:16px;background:#fff;color:#10204A}
+.btn3{min-height:44px;border:0;background:transparent;color:#B42318}
+.saved{display:flex;justify-content:space-between;align-items:center;gap:12px}.saved form{margin:0}
+.undo{min-height:44px;padding:0 20px;border:1px solid #B8C6E4;border-radius:14px;background:#fff;color:#10204A}
+.facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px;border-radius:16px;background:#fff;border:1px solid #D6DFF0}
+.facts dt{color:#4A5878;font-size:12px}.facts dd{margin:2px 0 0;font-weight:600}
+.note{line-height:1.5}.note .q{color:#33415F}.note small{display:block;color:#4A5878;font-size:12px;margin-top:2px}
+.mark{padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #D6DFF0}
+details{border-top:1px solid #E8EDF8;padding-top:4px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:#1D4ED8}
+.markform{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
+.codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;margin:0;padding:0}
+.codes legend{font-weight:600;padding:0;margin-bottom:8px}.codes label{display:flex}
+.codes input{position:absolute;opacity:0;width:1px;height:1px}
+.codes span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid #D6DFF0;border-radius:14px;background:#fff}
+.codes input:checked+span{background:#1D4ED8;border-color:#1D4ED8;color:#fff}.codes input:focus-visible+span{outline:3px solid #1D4ED8;outline-offset:2px}
+.markform label.l{font-weight:600}
+.markform textarea,.markform input[type=text]{width:100%;min-height:44px;padding:10px 14px;border:1px solid #D6DFF0;border-radius:14px;background:#fff;resize:vertical}
+.msg{margin:12px 16px 0;padding:12px 16px;border-radius:16px}.ok{background:#E0F2FE}.err{background:#FEE4E2}
+footer{color:#4A5878;font-size:12px;text-align:center;padding:4px 16px 20px}
 """
 
+OUTCOMES = {"raised": ("other", "Raised the cap"), "said_no": ("other", "Said no"),
+            "no_answer": ("other", "No answer"), "dont_contact": ("no_call", "Don't contact this merchant")}
 OUTCOME_LABEL = {"no_call": "Don't call", "call_first": "Call first", "small_raise_only": "Small raise only",
                  "closed": "Closed", "other": "Other"}
-ACTION_ORDER = {"call": 0, "check_capacity": 1, "skip": 2, "do_not_contact": 3}
+PILL = {"call": "p-call", "check_capacity": "p-cap", "skip": "p-skip", "do_not_contact": "p-dnc"}
+SIZE = {"A": "Larger merchant", "B": "Mid-size merchant", "C": "Smaller merchant", "D": "Small merchant"}
+
 JS = """
 (function(){
- var cards=[].slice.call(document.querySelectorAll('.card[data-a]')),chips=[].slice.call(document.querySelectorAll('.chip[data-f]'));
- var q=document.getElementById('q'),none=document.getElementById('none'),f='all';
+ var rows=[].slice.call(document.querySelectorAll('.row')),chips=[].slice.call(document.querySelectorAll('.chip[data-f]'));
+ var q=document.getElementById('q'),none=document.getElementById('none'),nx=document.getElementById('next'),f='all';
+ var nid=nx?nx.dataset.id:null;
  function apply(){
-  var t=(q&&q.value||'').trim().toLowerCase(),n=0;
-  cards.forEach(function(c){var ok=(f==='all'||c.dataset.a===f)&&c.dataset.s.indexOf(t)>=0;c.hidden=!ok;if(ok)n++});
+  var t=(q&&q.value||'').trim().toLowerCase(),showNext=!!nx&&f==='all'&&!t,n=0;
+  if(nx)nx.hidden=!showNext;
+  rows.forEach(function(r){var ok=(f==='all'||r.dataset.a===f)&&r.dataset.s.indexOf(t)>=0&&!(showNext&&r.dataset.id===nid);r.hidden=!ok;if(ok)n++});
   chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false')});
-  if(none)none.hidden=n>0;
+  if(none)none.hidden=n>0||showNext;
  }
  chips.forEach(function(c){c.addEventListener('click',function(){f=c.dataset.f;apply()})});
  if(q)q.addEventListener('input',apply);
- var saved=new URLSearchParams(location.search).get('saved');
- if(saved){var k=cards.map(function(c){return c.id}).indexOf('m-'+saved),next=cards.slice(k+1).filter(function(c){return c.dataset.marked!=='1'})[0];
-  if(next)setTimeout(function(){next.scrollIntoView({behavior:'smooth'})},400);}
+ window.addEventListener('hashchange',function(){window.scrollTo(0,0)});
+ apply();
 })();
 """
 
 
+def _initials(name):
+    words = [w for w in str(name).split() if w.lower() not in ("the", "&", "and")] or [str(name)]
+    return "".join(w[0] for w in words[:2]).upper()
+
+
+def _done(c):
+    return bool(c.get("mark"))
+
+
+def render_row(c):
+    mid, pos = e(c["merchant_id"]), c["net_gbp"] > 0
+    status = c["mark"].get("reason") if _done(c) and c["mark"].get("mark") == "other" else c["action_label"]
+    s = e(" ".join(str(c.get(k) or "") for k in ("merchant", "deal", "city")).lower())
+    return (f'<a class="row" href="#m-{mid}" data-id="{mid}" data-a="{e(c["action"])}" data-s="{s}">'
+            f'<span class="av{" pos" if pos else ""}" aria-hidden="true">{e(_initials(c["merchant"]))}</span>'
+            f'<span class="txt"><span class="nm">{e(c["merchant"])}</span><span class="st">{e(status)} &middot; {e(c["city"])}</span></span>'
+            f'<span class="amt g{" pos" if pos else ""}">{e(gbp(c["net_gbp"]))}</span></a>')
+
+
 def render_card(c, marker_id=""):
-    mid = e(c["merchant_id"])
-    quotes = ""
-    if c["flags"]:
-        items = "".join(
-            f'<blockquote><strong>{e(FLAG_LABEL.get(f["flag"], f["flag"]))}</strong>: &ldquo;{e(f["quote"])}&rdquo;'
-            f'<small>{e(f["source"])}{", " + e(f["date"]) if f["date"] else ""}{" (" + e(f["id"]) + ")" if f["id"] else ""}'
-            f'{" &middot; " + e(f["why"]) if f["why"] else ""}</small></blockquote>' for f in c["flags"])
-        quotes = f'<details><summary>What the notes say ({len(c["flags"])})</summary>{items}</details>'
-    mark = ""
-    if c.get("mark"):
-        m = c["mark"]
-        when = m.get("marked_at") or m.get("updated_at") or m.get("created_at") or ""
-        mark = (f'<div class="mark">Marked <strong>{e(m.get("mark"))}</strong> by {e(m.get("marked_by"))}'
-                f'{" on " + e(str(when)[:10]) if when else ""}: {e(m.get("reason"))}</div>')
-    current = c["mark"].get("mark") if c.get("mark") else None
-    options = "".join(f'<label><input type="radio" name="mark" value="{e(x)}" required{" checked" if x == current else ""}>'
-                      f'<span class="chip">{e(OUTCOME_LABEL.get(x, x))}</span></label>' for x in MARK_CODES)
-    search = e(" ".join(str(c.get(k) or "") for k in ("merchant", "deal", "city")).lower())
+    mid, pos = e(c["merchant_id"]), c["net_gbp"] > 0
+    rep_id = e(marker_id or c["rep_id"])
+    m = c.get("mark")
+    status = (m.get("reason") if m.get("mark") == "other" else OUTCOME_LABEL.get(m.get("mark"), m.get("mark"))) if m else c["action_label"]
     share = "n/a" if c["refund_share"] is None else f'{c["refund_share"] * 100:.1f}%'
-    return f"""<article class="card" id="m-{mid}" data-a="{e(c["action"])}" data-s="{search}" data-marked="{1 if c.get("mark") else 0}">
-<div class="top"><div><h2>{e(c["merchant"])}</h2><p class="deal">{e(c["deal"])}</p></div>
-<span class="badge {BADGE.get(c["action"], "b-skip")}">{e(c["action_label"])}</span></div>
-<div class="worth"><span class="money">{e(gbp(c["net_gbp"]))}</span><span class="range">{"a call is worth this" if c["net_gbp"] >= 0 else "a call loses this"}, after your time<br>(somewhere between {e(gbp(c["net_low"]))} and {e(gbp(c["net_high"]))})</span></div>
-<p class="why">Before you dial: {e(c["why"])}</p>
-<p class="meta">{e({"A": "Big", "B": "Mid-sized", "C": "Smaller", "D": "Small"}.get(c["band"], c["band"]))} merchant &middot; {e(c["city"])} &middot; cap {e(c["cap"])} &middot; sold out {e(c["sold_out_time"])}<br>
-Tops itself up automatically: {"yes" if c["auto_replenish"] else "no"} &middot; Refunds, last 6 months: {e(share)} &middot; Rep: {e(c["rep"])} ({e(c["rep_id"])})</p>
-{quotes}{mark}
-<details><summary>Mark merchant</summary>
-<form class="markform" method="post" action="/mark">
-<input type="hidden" name="merchant_id" value="{mid}"><input type="hidden" name="rep" value="{e(marker_id)}">
-<fieldset class="outcomes"><legend>What should happen next time?</legend>{options}</fieldset>
-<label class="l" for="r-{mid}">Why</label><textarea id="r-{mid}" name="reason" rows="3" required maxlength="500" placeholder="What did they say? e.g. full till January"></textarea>
-<label class="l" for="b-{mid}">Your rep id</label><input type="text" id="b-{mid}" name="marked_by" required maxlength="16" value="{e(marker_id or c["rep_id"])}">
-<button type="submit" class="save">Save mark</button></form></details>
-</article>"""
+    facts = "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in (
+        ("Cap", c["cap"]), ("Sold out at", c["sold_out_time"]), ("Size", SIZE.get(c["band"], c["band"])),
+        ("Tops up by itself", "yes" if c["auto_replenish"] else "no"), ("Refunds, 6 months", share),
+        ("Rep", f'{c["rep"]} ({c["rep_id"]})')))
+    flags = sorted(c["flags"], key=lambda f: f.get("date") or "", reverse=True)
+
+    def quote(f):
+        return (f'<strong>{e(FLAG_LABEL.get(f["flag"], f["flag"]))}</strong>: <span class="q">&ldquo;{e(f["quote"])}&rdquo;</span>'
+                f'<small>{e(f["source"])}{", " + e(f["date"]) if f["date"] else ""}{" (" + e(f["id"]) + ")" if f["id"] else ""}'
+                f'{" &middot; " + e(f["why"]) if f["why"] else ""}</small>')
+    note = quote(flags[0]) if flags else '<span class="q">No notes yet.</span>'
+    more = ("<details><summary>More notes (" + str(len(flags) - 1) + ")</summary>" +
+            "".join(f'<p class="note">{quote(f)}</p>' for f in flags[1:]) + "</details>") if len(flags) > 1 else ""
+    markline = ""
+    if m:
+        when = m.get("marked_at") or m.get("updated_at") or m.get("created_at") or ""
+        markline = (f'<div class="mark">Marked <strong>{e(m.get("mark"))}</strong> by {e(m.get("marked_by"))}'
+                    f'{" on " + e(str(when)[:10]) if when else ""}: {e(m.get("reason"))}</div>')
+    hidden = f'<input type="hidden" name="merchant_id" value="{mid}"><input type="hidden" name="rep" value="{e(marker_id)}">'
+    if m:
+        after = (f'<div class="saved"><strong>Saved: {e(status)}</strong><form method="post" action="/unmark">{hidden}'
+                 f'<button type="submit" class="undo">Undo</button></form></div>')
+    elif c["action"] != "do_not_contact":
+        after = (f'<form class="outcome" method="post" action="/mark">{hidden}<input type="hidden" name="marked_by" value="{rep_id}">'
+                 f'<div class="muted">After the call, tap what happened</div>'
+                 f'<button type="submit" class="btn1" name="outcome" value="raised">Raised the cap</button>'
+                 f'<div class="two"><button type="submit" class="btn2" name="outcome" value="said_no">Said no</button>'
+                 f'<button type="submit" class="btn2" name="outcome" value="no_answer">No answer</button></div>'
+                 f'<button type="submit" class="btn3" name="outcome" value="dont_contact">Don\'t contact this merchant</button></form>')
+    else:
+        after = ""
+    current = m.get("mark") if m else None
+    codes = "".join(f'<label><input type="radio" name="mark" value="{e(x)}" required{" checked" if x == current else ""}>'
+                    f'<span>{e(OUTCOME_LABEL.get(x, x))}</span></label>' for x in MARK_CODES)
+    markform = (f'<details><summary>Leave a note for next time</summary><form class="markform" method="post" action="/mark">{hidden}'
+                f'<fieldset class="codes"><legend>What should happen next time?</legend>{codes}</fieldset>'
+                f'<label class="l" for="r-{mid}">Why</label><textarea id="r-{mid}" name="reason" rows="3" required maxlength="500" '
+                f'placeholder="What did they say? e.g. full till January"></textarea>'
+                f'<label class="l" for="b-{mid}">Your rep id</label><input type="text" id="b-{mid}" name="marked_by" required maxlength="16" value="{rep_id}">'
+                f'<button type="submit" class="btn1">Save note</button></form></details>')
+    return f"""<section class="detail" id="m-{mid}" aria-label="{e(c["merchant"])}">
+<a class="back" href="#">Back to list</a>
+<div><span class="pill {"p-done" if m else PILL.get(c["action"], "p-skip")}">{e(status)}</span>
+<h2 class="g">{e(c["merchant"])}</h2><div class="muted">{e(c["deal"])} &middot; {e(c["city"])}</div></div>
+<div><div class="big g{" pos" if pos else ""}">{e(gbp(c["net_gbp"]))}</div>
+<div class="muted">per call, after your time. Likely {e(gbp(c["net_low"]))} to {e(gbp(c["net_high"]))}.</div></div>
+<div class="advice">{e(c["why"])}</div>
+{after}
+<dl class="facts">{facts}</dl>
+<div class="note"><strong>Latest note</strong><br>{note}</div>{more}
+{markline}{markform}
+</section>"""
 
 
 def render_page(cards, reps, rep="", today=None, message=None, error=None):
     today = today or {}
-    shown = sorted((c for c in cards if not rep or c["rep_id"] == rep),
-                   key=lambda c: (ACTION_ORDER.get(c["action"], 9), -c["net_gbp"]))
+    shown = sorted((c for c in cards if not rep or c["rep_id"] == rep), key=lambda c: -c["net_gbp"])
     opts = '<option value="">All reps</option>' + "".join(
         f'<option value="{e(rid)}"{" selected" if rid == rep else ""}>{e(name)} ({e(rid)})</option>'
         for rid, name in sorted(reps.items(), key=lambda kv: kv[1] or ""))
     n = counts(shown)
-    summary = f'<button type="button" class="chip" data-f="all" aria-pressed="true">All: {len(shown)}</button>' + "".join(
+    calls = [c for c in shown if c["action"] == "call"]
+    todo = [c for c in calls if not _done(c)]
+    made = len(calls) - len(todo)
+    pot = sum(c["net_gbp"] for c in todo)
+    pct = round(made / len(calls) * 100) if calls else 0
+    best = todo[0] if todo else None
+    nxt = ""
+    if best:
+        nxt = (f'<section class="next" id="next" data-id="{e(best["merchant_id"])}" aria-label="Next call">'
+               f'<div class="hd"><span style="color:#1D4ED8;font-weight:600">Call this one next</span>'
+               f'<span class="g" style="font-weight:700;font-size:22px">{e(gbp(best["net_gbp"]))}</span></div>'
+               f'<div><h1 class="g">{e(best["merchant"])}</h1><div class="muted" style="margin-top:4px">{e(best["deal"])} &middot; {e(best["city"])}</div></div>'
+               f'<div style="line-height:1.45">{e(best["why"])}</div>'
+               f'<a class="cta" href="#m-{e(best["merchant_id"])}">Start this call</a></section>')
+    chips = f'<button type="button" class="chip" data-f="all" aria-pressed="true">All: {len(shown)}</button>' + "".join(
         f'<button type="button" class="chip" data-f="{k}" aria-pressed="false">{e(lbl)}: {n.get(k, 0)}</button>' for k, lbl in
-                      (("call", "Call"), ("check_capacity", "Small raise"), ("skip", "Skip"), ("do_not_contact", "Don't contact")))
-    msg = (f'<div class="msg ok">{e(message)}</div>' if message else "") + (f'<div class="msg err">{e(error)}</div>' if error else "")
-    body = "".join(render_card(c, rep) for c in shown) or '<p class="card">No sold-outs for this rep today.</p>'
+        (("call", "Call"), ("check_capacity", "Small raise"), ("skip", "Skip"), ("do_not_contact", "Don't contact")))
+    msg = (f'<div class="msg ok" role="status">{e(message)}</div>' if message else "") + \
+          (f'<div class="msg err" role="alert">{e(error)}</div>' if error else "")
+    rows = "".join(render_row(c) for c in shown)
+    details = "".join(render_card(c, rep) for c in shown)
+    progress = f"{made} of {len(calls)} calls done"
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Today's sold-outs</title><style>{CSS}</style></head>
-<body><header><h1>Today's sold-outs</h1><p>{e(today.get("date", ""))} &middot; team time <strong>{e(today.get("team_time", ""))}</strong> &middot; <strong>{len(shown)}</strong> task{"" if len(shown) == 1 else "s"}</p></header>
-<main>{msg}<div class="bar"><form class="rep" method="get" action="/"><select name="rep" aria-label="Rep" onchange="this.form.submit()">{opts}</select>
-<noscript><button type="submit" class="chip">Show</button></noscript></form>
-<input type="search" id="q" aria-label="Search merchant, deal or city" placeholder="Search merchant, deal or city">
-<div class="chips" role="group" aria-label="Filter">{summary}</div></div>
-<p id="none" hidden>Nothing matches. Try another search or filter.</p>{body}</main><footer>{e(FOOTER)}</footer><script id="ui">{JS}</script></body></html>"""
+<body><div class="home"><header class="top">
+<div class="bar"><div style="font-weight:600">Today's sold-outs</div>
+<form method="get" action="/"><select name="rep" aria-label="Choose a rep" onchange="this.form.submit()">{opts}</select>
+<noscript><button type="submit">Show</button></noscript></form></div>
+<div class="pot g">{e(gbp(pot))}</div>
+<div style="margin-top:6px">still to win from {len(todo)} call{"" if len(todo) == 1 else "s"}</div>
+<div class="track" role="img" aria-label="{e(progress)}"><div style="width:{pct}%"></div></div>
+<div style="margin-top:8px;font-size:13px">{e(progress)} &middot; {e(today.get("date", ""))}, team time {e(today.get("team_time", ""))}</div>
+</header>
+<div class="stack">{nxt}{msg}
+<input type="search" id="q" class="search" aria-label="Search merchant, deal or city" placeholder="Search merchant, deal or city">
+<div class="chips" role="group" aria-label="Filter">{chips}</div>
+<div class="list">{rows}<div id="none" class="empty" role="status"{" hidden" if shown else ""}>Nothing matches. Try another filter or rep.</div></div>
+</div></div>
+{details}
+<footer>{e(FOOTER)}</footer><script id="ui">{JS}</script></body></html>"""
 
 
 # --- server -------------------------------------------------------------------------------------
@@ -224,13 +306,30 @@ class App:
     def mark(self, form):
         f = {k: (v[0] if v else "") for k, v in form.items()}
         rep, mid = f.get("rep", ""), f.get("merchant_id", "").strip()
+        mark, reason = f.get("mark"), f.get("reason")
+        if f.get("outcome"):  # the one-tap buttons after a call
+            if f["outcome"] not in OUTCOMES:
+                return self.page(rep, error="Mark not saved: unknown outcome")
+            mark, reason = OUTCOMES[f["outcome"]]
         try:
             if not mid:
                 raise ValueError("merchant id missing")
-            self.client.put_mark(mid, f.get("mark"), f.get("reason"), f.get("marked_by"))
+            self.client.put_mark(mid, mark, reason, f.get("marked_by"))
         except (ValueError, ApiError) as ex:
             return self.page(rep, error=f"Mark not saved: {ex}")
         return 303, {"Location": "/?" + urlencode({"rep": rep, "saved": mid}) + f"#m-{mid}"}
+
+
+    def unmark(self, form):
+        f = {k: (v[0] if v else "") for k, v in form.items()}
+        rep, mid = f.get("rep", ""), f.get("merchant_id", "").strip()
+        try:
+            if not mid:
+                raise ValueError("merchant id missing")
+            self.client.delete_mark(mid, "undo in rep tool")
+        except (ValueError, ApiError) as ex:
+            return self.page(rep, error=f"Undo failed: {ex}")
+        return 303, {"Location": "/?" + urlencode({"rep": rep}) + f"#m-{mid}"}
 
 
 def make_handler(app):
@@ -260,14 +359,15 @@ def make_handler(app):
             self._send(status, html)
 
         def do_POST(self):
-            if urlsplit(self.path).path != "/mark":
+            path = urlsplit(self.path).path
+            if path not in ("/mark", "/unmark"):
                 return self._send(404, "Not found", "text/plain")
             origin = self.headers.get("Origin")
             if origin and urlsplit(origin).netloc != self.headers.get("Host"):
                 return self._send(403, "Cross-site form post refused", "text/plain")
             n = min(int(self.headers.get("Content-Length") or 0), 10_000)
             form = parse_qs(self.rfile.read(n).decode("utf-8", "replace"))
-            status, out = app.mark(form)
+            status, out = app.mark(form) if path == "/mark" else app.unmark(form)
             if status == 303:
                 return self._send(303, "", "text/plain", out)
             self._send(status if status != 200 else 400, out)

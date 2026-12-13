@@ -87,6 +87,9 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
 - The tool reads today's sold-outs live but values each deal from history (the sandbox gives no 30-day value).
 - `prefers_no_call` changes how to contact (text/email first), not whether.
 - Marks go to the sandbox only; nothing reads them back into routing yet.
+- The sandbox has no "call outcome" endpoint, only merchant marks. So the one-tap buttons after a call save a mark
+  ("Raised the cap", "Said no", "No answer" as `other`; "Don't contact" as `no_call`), Undo deletes it, and "calls
+  done" counts Call merchants that have a mark. Marks persist, so an old mark also counts as done.
 - The tool isn't hosted; it runs with one command.
 
 ## What I cut, and why
