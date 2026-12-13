@@ -47,7 +47,7 @@
   }
 
   var S = { data: null, loaded: 0, mode: 'loading', filter: 'All', query: '', rep: lsGet('rep') || '',
-            sort: 'value', hideDone: false, sheet: '', kind: 'Can take more', draft: '', cap: 0, noteFor: null, calling: null, toast: null, sheetErr: '', busy: false };
+            cameFrom: '', sort: 'value', hideDone: false, sheet: '', kind: 'Can take more', draft: '', cap: 0, noteFor: null, calling: null, toast: null, sheetErr: '', busy: false };
   var prev = { view: null, sheet: '' };
   var toastTimer = null;
 
@@ -91,13 +91,19 @@
     if (location.hash === t) render(); else location.hash = t;
   }
   function openMerchant(id) {
+    if (route().v !== 'detail') S.cameFrom = location.hash || '#/home';
     var t = '#/m/' + encodeURIComponent(id);
     if (location.hash === t) render(); else location.hash = t;
   }
 
   // ---- shared pieces
+  function goBack() {
+    var t = S.cameFrom || '#/list';
+    S.cameFrom = '';
+    if (location.hash === t) render(); else location.hash = t;
+  }
   function topbar(title, backTo, bare) {
-    return '<div class="bar">' + (backTo ? '<button class="circ" aria-label="Back" data-act="go" data-to="' + backTo + '">' + ic('back') + '</button>' : '<span class="circ" style="visibility:hidden" aria-hidden="true"></span>') +
+    return '<div class="bar">' + (backTo ? '<button class="circ" aria-label="Back" data-act="' + (backTo === 'back' ? 'back' : 'go') + '" data-to="' + backTo + '">' + ic('back') + '</button>' : '<span class="circ" style="visibility:hidden" aria-hidden="true"></span>') +
       '<h1>' + esc(title) + '</h1>' + (bare ? '<span class="circ" style="visibility:hidden" aria-hidden="true"></span>' : '<button class="circ" aria-label="More options" data-act="menu">' + ic('more') + '</button>') + '</div>';
   }
   function anim(view) { return calm || prev.view === view ? '' : (view === 'detail' ? ' push' : ' fade'); }
@@ -202,7 +208,7 @@
     if (c.mark) tl.push({ t: c.status + (c.mark.reason && c.mark.reason !== c.status ? ' (' + c.mark.reason + ')' : ''), g: 'Call', s: 'Logged by ' + c.mark.by + (c.mark.at ? ' · ' + when(c.mark.at) : '') });
     var calling = S.calling === c.id;
     var act = function (cls, a, i, l) { return '<button class="act ' + cls + '" data-act="' + a + '" data-id="' + esc(c.id) + '">' + ic(i) + '<span>' + l + '</span></button>'; };
-    return '<div class="push has-dock" style="min-height:100dvh"><div class="screen" style="min-height:0;padding-bottom:24px">' + topbar('Merchant Details', 'list') +
+    return '<div class="push has-dock" style="min-height:100dvh"><div class="screen" style="min-height:0;padding-bottom:24px">' + topbar('Merchant Details', 'back') +
       '<section class="card profile"><div class="top"><span class="big" aria-hidden="true">' + esc(initials(c.name)) + '</span><span><span class="nm">' + esc(c.name) + '</span>' +
       '<span class="muted" style="font-size:13px">' + esc(c.deal) + ' · ' + esc(c.city) + '</span><span class="pills"><span class="pill">' + esc(c.status || c.group) + '</span><span class="pill line">Sold out</span></span></span></div>' +
       '<div class="two"><div><div class="l">Per call</div><div class="n">' + esc(money(c.value)) + '</div></div><div><div class="l">Cap today</div><div class="n">' + esc(c.cap) + '</div></div></div>' +
@@ -373,6 +379,7 @@
     var a = t.dataset.act, id = t.dataset.id, c = id ? find(id) : null;
     if (a !== 'scrim') e.stopPropagation();
     switch (a) {
+      case 'back': S.sheet = ''; S.calling = null; goBack(); break;
       case 'go': S.sheet = ''; S.calling = null; go(t.dataset.to); break;
       case 'open': S.sheet = ''; S.calling = null; openMerchant(id); break;
       case 'insights': var nx = todo()[0]; if (nx) openMerchant(nx.id); else go('list'); break;
@@ -431,7 +438,7 @@
   var x0 = 0;
   app.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   app.addEventListener('touchend', function (e) {
-    if (route().v === 'detail' && !S.sheet && e.changedTouches[0].clientX - x0 > 80) go('list');
+    if (route().v === 'detail' && !S.sheet && e.changedTouches[0].clientX - x0 > 80) goBack();
   }, { passive: true });
   window.addEventListener('hashchange', render);
   window.addEventListener('online', function () { if (S.mode === 'offline') load(); });
