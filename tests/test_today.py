@@ -194,6 +194,17 @@ class MarkRequestTest(unittest.TestCase):
         self.assertTrue("Notes not read yet" in page or "Nothing in the notes" in page or "Latest note" in page)
         flags = json.loads((FIX / "flags.json").read_text(encoding="utf-8"))
 
+    def test_done_rows_and_prev_next_links(self):
+        client = OfflineClient(FIX)
+        a = app.App(client, FIX / "flags.json")
+        a.mark({"merchant_id": ["M11571"], "outcome": ["no_answer"], "marked_by": ["R18"], "rep": ["R18"]})
+        status, page = a.page("R18")
+        self.assertIn('class="row done"', page)
+        self.assertNotIn('class="pn"', page)  # one merchant for this rep: nothing to step to
+        status, everyone = a.page("")
+        self.assertIn('class="pn"', everyone)
+        self.assertNotIn('class="row done"', app.App(OfflineClient(FIX), FIX / "flags.json").page("R18")[1])
+
     def test_one_tap_outcome_and_undo_offline(self):
         client = OfflineClient(FIX)
         a = app.App(client, FIX / "flags.json")

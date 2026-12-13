@@ -168,6 +168,10 @@ border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 40px rgba(16,32,74,.22),
 .nav a svg{width:22px;height:22px}
 .nav a:hover{color:#1D4ED8;background:rgba(255,255,255,.55)}
 body:not(:has(.detail:target)) .nav .n-list,body:has(.detail:target) .nav .n-on{background:rgba(29,78,216,.13);color:#1D4ED8;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.row.done{opacity:.62}.row.done .nm{text-decoration:line-through;text-decoration-color:rgba(16,32,74,.35)}
+.row.done .av{background:linear-gradient(180deg,#4F7DF3,#1D4ED8);color:#fff}.av svg{width:22px;height:22px}
+.pn{display:flex;gap:8px}.pn>*{flex:1}.pn a.btn2{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;text-decoration:none;color:#10204A;font-weight:600}
+.pn svg{width:18px;height:18px}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes rowin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes slidein{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
@@ -183,7 +187,7 @@ OUTCOME_LABEL = {"no_call": "Don't call", "call_first": "Call first", "small_rai
 PILL = {"call": "p-call", "check_capacity": "p-cap", "skip": "p-skip", "do_not_contact": "p-dnc"}
 SIZE = {"A": "Larger merchant", "B": "Mid-size merchant", "C": "Smaller merchant", "D": "Small merchant"}
 
-JS = """
+JS = r"""
 (function(){
  var rows=[].slice.call(document.querySelectorAll('.row')),chips=[].slice.call(document.querySelectorAll('.chip[data-f]'));
  var q=document.getElementById('q'),none=document.getElementById('none'),nx=document.getElementById('next'),f='all';
@@ -198,6 +202,13 @@ JS = """
  chips.forEach(function(c){c.addEventListener('click',function(){f=c.dataset.f;apply()})});
  if(q)q.addEventListener('input',apply);
  window.addEventListener('hashchange',function(){window.scrollTo(0,0)});
+ var pot=document.querySelector('.pot');
+ if(pot&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){
+  var m=pot.textContent.match(/^(\D*)([\d,]+(?:\.\d+)?)$/);
+  if(m){var end=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,t0=null;
+   (function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/700,1),v=end*(1-Math.pow(1-k,3));
+    pot.textContent=m[1]+v.toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    if(k<1)requestAnimationFrame(step);else pot.textContent=m[1]+m[2]})(performance.now());}}
  [].forEach.call(document.querySelectorAll('[data-act=search]'),function(a){a.addEventListener('click',function(ev){ev.preventDefault();
   if(location.hash)location.hash='';setTimeout(function(){window.scrollTo({top:0,behavior:'smooth'});if(q)q.focus()},60)})});
  apply();
@@ -218,13 +229,15 @@ def render_row(c, up_next=False):
     mid, pos = e(c["merchant_id"]), c["net_gbp"] > 0
     status = c["mark"].get("reason") if _done(c) and c["mark"].get("mark") == "other" else c["action_label"]
     s = e(" ".join(str(c.get(k) or "") for k in ("merchant", "deal", "city")).lower())
-    return (f'<a class="row" href="#m-{mid}" data-id="{mid}" data-a="{e(c["action"])}" data-s="{s}">'
-            f'<span class="av{" pos" if pos else ""}" aria-hidden="true">{e(_initials(c["merchant"]))}</span>'
+    done = _done(c)
+    tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+    return (f'<a class="row{" done" if done else ""}" href="#m-{mid}" data-id="{mid}" data-a="{e(c["action"])}" data-s="{s}">'
+            f'<span class="av{" pos" if pos else ""}" aria-hidden="true">{tick if done else e(_initials(c["merchant"]))}</span>'
             f'<span class="txt"><span class="nm">{e(c["merchant"])}</span><span class="st">{"<strong class=up>Up next</strong> &middot; " if up_next else ""}{e(status)} &middot; {e(c["city"])}</span></span>'
             f'<span class="amt g{" pos" if pos else ""}">{e(gbp(c["net_gbp"]))}</span></a>')
 
 
-def render_card(c, marker_id=""):
+def render_card(c, marker_id="", prev_id=None, next_id=None):
     mid, pos = e(c["merchant_id"]), c["net_gbp"] > 0
     rep_id = e(marker_id or c["rep_id"])
     m = c.get("mark")
@@ -275,6 +288,11 @@ def render_card(c, marker_id=""):
                 f'placeholder="What did they say? e.g. full till January"></textarea>'
                 f'<label class="l" for="b-{mid}">Your rep id</label><input type="text" id="b-{mid}" name="marked_by" required maxlength="16" value="{rep_id}">'
                 f'<button type="submit" class="btn1">Save note</button></form></details>')
+    chev = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg>'
+    pn = ""
+    if prev_id or next_id:
+        pn = ('<div class="pn">' + (f'<a class="btn2" href="#m-{e(prev_id)}">{chev("M15 18l-6-6 6-6")}Previous</a>' if prev_id else "<span></span>")
+              + (f'<a class="btn2" href="#m-{e(next_id)}">Next{chev("M9 18l6-6-6-6")}</a>' if next_id else "<span></span>") + '</div>')
     return f"""<section class="detail" id="m-{mid}" aria-label="{e(c["merchant"])}">
 <div class="dnav"><a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All sold-outs</a>
 <span class="pill {"p-done" if m else PILL.get(c["action"], "p-skip")}">{e(status)}</span></div>
@@ -283,6 +301,7 @@ def render_card(c, marker_id=""):
 <div class="muted">per call, after your time. Likely {e(gbp(c["net_low"]))} to {e(gbp(c["net_high"]))}.</div></div>
 <div class="advice">{e(c["why"])}</div>
 {after}
+{pn}
 <dl class="facts">{facts}</dl>
 <div class="note"><strong>Latest note</strong><br>{note}</div>{more}
 {markline}{markform}
@@ -316,7 +335,9 @@ def render_page(cards, reps, rep="", today=None, message=None, error=None):
     msg = (f'<div class="msg ok" role="status">{e(message)}</div>' if message else "") + \
           (f'<div class="msg err" role="alert">{e(error)}</div>' if error else "")
     rows = "".join(render_row(c, best is not None and c is best) for c in shown)
-    details = "".join(render_card(c, rep) for c in shown)
+    ids = [c["merchant_id"] for c in shown]
+    details = "".join(render_card(c, rep, ids[i - 1] if i else None, ids[i + 1] if i + 1 < len(ids) else None)
+                      for i, c in enumerate(shown))
     progress = f"{made} of {len(calls)} calls done"
     ic_list = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>'
     ic_call = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
