@@ -47,7 +47,9 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
    uncalled queue is worth **~£15k–£36k a year**, not £340k.
    Checked with Priya first, privately (Dan asked that this stays between him, Priya and me until Friday). She
    confirmed the memo never joined the schedules ("Merchant Ops own them and I didn't have access, so I put it down as a
-   caveat and assumed it was small") and has the script. Data issues fixed on the way: 526 duplicated CRM rows
+   caveat and assumed it was small"). She reviewed `analysis/estimate.py` (setup fair; keep the upper-bound caveat; band A
+   schedule deals too thin to call) and is **updating the memo herself** (left-alone definition, schedules, scale-up,
+   recommendation 2). Data issues fixed on the way: 526 duplicated CRM rows
    (sync replay) and 1,400 "Deal Alert sent" pseudo-calls logged as 0–4s calls in the Feb 2026 migration.
 3. **Don't automate cap raises for top merchants before peak.** It was tried last year: 329 weekly schedules on 72
    band-A merchants, 10 Nov–5 Dec 2025. Their refund share hit **45% in December and 27% in January** (other band-A
