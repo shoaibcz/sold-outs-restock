@@ -34,7 +34,7 @@ Deals with a running schedule restock within 30 days 96% of the time with no cal
 Set `suppress_soldout_tasks` to `false` (or in `env_overrides.json`). Applies from the next run. Nothing else to undo: tasks resume next morning; no data is changed.
 
 ## Who watches, and when (proposed)
-- **Shoaib Mehdi (sold-outs builder)** checks every stop number below every Monday from 16 Nov, using `measure/readout.py`, and posts the result in #uk-soldouts, including during the freeze. Switching off is a config change, not a deploy.
+- **Shoaib Mehdi (sold-outs builder)** checks every stop number below every Monday from 16 Nov, using `measure/readout.py`, and posts the result in #uk-soldouts, including during the freeze. Switching off is a config flip with no code; **is that allowed during the freeze if a stop number trips?** (Greg's call.)
 - **First real read, Mon 28 Dec:** sold-outs from the first two weeks (12-25 Nov), 30-day window closed. ~180 suppressed vs ~60 kept, enough to tell 96% restock from the 90% stop line. That answers "is it safe" in seven weeks.
 - **The GP answer still needs until Mon 14 Jun 2027.** A gap of a few pounds per sold-out takes ~26 weeks at 25% to tell apart from zero. Shorter would mean a bigger holdout, which puts tasks back on lists.
 
@@ -50,3 +50,4 @@ Set `suppress_soldout_tasks` to `false` (or in `env_overrides.json`). Applies fr
 2. Who runs `build_suppressions.py` nightly (your team owns the file). To settle at Wed 15:00 with Hana in the room.
 3. ~~25% holdout~~ (yes, Tue 10:44).
 4. OK that I'm the named watcher for the stop numbers, Mondays, in #uk-soldouts.
+5. Can the switch be turned off during the freeze if a stop number trips?
