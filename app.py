@@ -66,42 +66,81 @@ def load_cards(client, flags):
 # --- HTML ---------------------------------------------------------------------------------------
 CSS = """
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font:17px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14121f;
-background:linear-gradient(135deg,#c7d2fe 0%,#e9d5ff 45%,#fbcfe8 75%,#a7f3d0 100%) fixed}
-header,main>*,.panel{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(60,40,120,.10)}
-header{max-width:640px;margin:12px auto 0;width:calc(100% - 24px);border-radius:22px;padding:14px 18px;
-display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0}header p{margin:0;font-size:14px;color:#4b4760}
-header p strong{color:#14121f}
-main{padding:12px;max-width:640px;margin:0 auto}main>*{border-radius:22px}
-select,input,textarea,button{font:inherit}
-form.rep{display:flex;gap:8px;padding:8px;margin:0 0 12px}
-select,input[type=text],textarea{width:100%;min-height:48px;padding:10px 16px;border:1px solid #e4e1ef;border-radius:999px;background:#f7f6fb;color:inherit}
-.markform select,.markform input[type=text]{border-radius:14px}
-button{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#5b3fd6;color:#fff;font-weight:700;
-box-shadow:0 4px 14px rgba(91,63,214,.35);cursor:pointer}
-button:active{transform:translateY(1px)}
-.summary{display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin:0 0 12px}
-.summary span{padding:8px 14px;border-radius:999px;background:#fff;font-size:15px;border:1px solid #ece9f5;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.summary span:first-child{background:#5b3fd6;color:#fff;border-color:#5b3fd6;font-weight:700}
-.card{padding:18px;margin:0 0 12px}
+body{margin:0;min-height:100vh;color:#101426;font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(circle at 12% 18%,#8FD3FF 0,transparent 38%),radial-gradient(circle at 82% 8%,#C9A7FF 0,transparent 40%),
+radial-gradient(circle at 70% 92%,#FFB4C8 0,transparent 42%),radial-gradient(circle at 18% 88%,#9CF0D4 0,transparent 40%),#E4E8FA fixed}
+header,.bar,.card,.msg{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.46));
+-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.75);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 18px 44px rgba(40,40,110,.14)}
+@media (prefers-reduced-transparency:reduce){header,.bar,.card{background:#F7F8FC}}
+header{max-width:616px;margin:12px auto 0;width:calc(100% - 24px);border-radius:999px;padding:12px 22px;
+display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap}
+h1{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:0}header p{margin:0;font-size:14px;color:#3A4060}header p strong{color:#101426}
+main{padding:12px;max-width:640px;margin:0 auto}
+select,input,textarea,button{font:inherit;color:inherit}
+button{cursor:pointer;transition:transform .18s ease}button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+.bar{border-radius:26px;padding:10px;margin:0 0 12px;display:flex;flex-direction:column;gap:10px}
+form.rep{display:flex;gap:8px;margin:0}
+.bar select,.bar input{width:100%;min-height:46px;padding:0 18px;border:1px solid #fff;border-radius:999px;background:rgba(255,255,255,.75)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);
+box-shadow:inset 0 1px 1px #fff,0 4px 12px rgba(40,40,110,.1);font-weight:500}
+.chip[aria-pressed=true]{border-color:rgba(255,255,255,.5);background:linear-gradient(180deg,#4B5BEA,#3441C4);color:#fff;
+box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 8px 18px rgba(52,65,196,.35)}
+.card{border-radius:28px;padding:20px;margin:0 0 12px;scroll-margin-top:12px}.card[hidden]{display:none}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.card h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0}.deal{margin:2px 0 0;color:#4b4760}
-.badge{flex:none;display:inline-block;padding:8px 16px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
-.b-call{background:#2f6f4f;color:#fff;box-shadow:0 4px 12px rgba(47,111,79,.35)}.b-cap{background:#fde68a;color:#3b2a00}
-.b-skip{background:#eceaf3;color:#3f3b52}.b-dnc{background:#b91c1c;color:#fff}
-.why{margin:12px 0 8px}
-.money{font-size:34px;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.range{color:#5d5873;font-size:15px}
-.meta{color:#5d5873;font-size:14px;margin:10px 0 0}
-details{margin:12px 0 0;border-top:1px solid #ece9f5;padding-top:6px}
-summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:#5b3fd6}
-blockquote{margin:6px 0 10px;padding:12px 14px;border-radius:14px;background:#fdf3c4;border:1px solid #f5e39a}
-blockquote small{display:block;color:#5d5873;margin-top:6px;font-size:13px}
-.mark{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#ede9fe}
-.markform label{display:block;margin:10px 0 4px;font-size:14px;font-weight:700}.markform button{width:100%;margin-top:14px}
-.msg{padding:12px 16px;margin:0 0 12px}.ok{background:#dcfce7}.err{background:#fee2e2}
-footer{color:#4b4760;font-size:13px;text-align:center;padding:16px}
+.card h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.2}.deal{margin:3px 0 0;color:#3A4060}
+.badge{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;
+white-space:nowrap;border:1px solid rgba(255,255,255,.45);color:#fff}
+.b-call{background:linear-gradient(180deg,#0E8A62,#08684A);box-shadow:0 8px 18px rgba(8,104,74,.3)}
+.b-cap{background:linear-gradient(180deg,#F5B83D,#D99412);color:#2B1D00}
+.b-skip{background:linear-gradient(180deg,#8A90A8,#6B7190)}.b-dnc{background:linear-gradient(180deg,#D93A4E,#B01E36)}
+.worth{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.money{font-size:40px;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}.range{color:#3A4060;font-size:14px}
+.why{margin:10px 0 0;padding:12px 16px;background:rgba(255,221,150,.55);border:1px solid rgba(255,255,255,.8);border-radius:18px}
+.meta{color:#3A4060;font-size:14px;margin:10px 0 0}
+details{margin:12px 0 0;border-top:1px solid rgba(58,64,96,.12);padding-top:4px}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:#3441C4}
+blockquote{margin:4px 0 10px;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.7);border:1px solid #fff}
+blockquote small{display:block;color:#3A4060;margin-top:6px;font-size:13px}
+.mark{margin:12px 0 0;padding:12px 16px;border-radius:18px;background:rgba(201,167,255,.35);border:1px solid rgba(255,255,255,.8)}
+.markform{display:flex;flex-direction:column;gap:10px;padding:4px 0 6px}
+.outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;margin:0;padding:0}
+.outcomes legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+.outcomes label{display:flex}.outcomes input{position:absolute;opacity:0;width:1px;height:1px}
+.outcomes span{flex:1;justify-content:center;text-align:center;display:flex;align-items:center}
+.outcomes input:checked+span{border-color:rgba(255,255,255,.5);background:linear-gradient(180deg,#4B5BEA,#3441C4);color:#fff}
+.outcomes input:focus-visible+span{outline:3px solid #3441C4;outline-offset:2px}
+.markform label.l{font-weight:600;font-size:15px}
+.markform textarea,.markform input[type=text]{width:100%;min-height:46px;padding:12px 14px;border:1px solid #fff;border-radius:18px;
+background:rgba(255,255,255,.7);box-shadow:inset 0 2px 6px rgba(40,40,110,.08);resize:vertical}
+.save{min-height:50px;border:0;border-radius:999px;background:linear-gradient(180deg,#2B3154,#141830);color:#fff;font-weight:600;
+box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 10px 24px rgba(20,24,48,.3)}
+.msg{border-radius:22px;padding:12px 18px;margin:0 0 12px}.ok{background:rgba(156,240,212,.75)}.err{background:rgba(255,180,200,.85)}
+#none{text-align:center;color:#3A4060}
+footer{color:#3A4060;font-size:13px;text-align:center;padding:8px 16px 20px}
+"""
+
+OUTCOME_LABEL = {"no_call": "Don't call", "call_first": "Call first", "small_raise_only": "Small raise only",
+                 "closed": "Closed", "other": "Other"}
+ACTION_ORDER = {"call": 0, "check_capacity": 1, "skip": 2, "do_not_contact": 3}
+JS = """
+(function(){
+ var cards=[].slice.call(document.querySelectorAll('.card[data-a]')),chips=[].slice.call(document.querySelectorAll('.chip[data-f]'));
+ var q=document.getElementById('q'),none=document.getElementById('none'),f='all';
+ function apply(){
+  var t=(q&&q.value||'').trim().toLowerCase(),n=0;
+  cards.forEach(function(c){var ok=(f==='all'||c.dataset.a===f)&&c.dataset.s.indexOf(t)>=0;c.hidden=!ok;if(ok)n++});
+  chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false')});
+  if(none)none.hidden=n>0;
+ }
+ chips.forEach(function(c){c.addEventListener('click',function(){f=c.dataset.f;apply()})});
+ if(q)q.addEventListener('input',apply);
+ var saved=new URLSearchParams(location.search).get('saved');
+ if(saved){var k=cards.map(function(c){return c.id}).indexOf('m-'+saved),next=cards.slice(k+1).filter(function(c){return c.dataset.marked!=='1'})[0];
+  if(next)setTimeout(function(){next.scrollIntoView({behavior:'smooth'})},400);}
+})();
 """
 
 
@@ -120,43 +159,50 @@ def render_card(c, marker_id=""):
         when = m.get("marked_at") or m.get("updated_at") or m.get("created_at") or ""
         mark = (f'<div class="mark">Marked <strong>{e(m.get("mark"))}</strong> by {e(m.get("marked_by"))}'
                 f'{" on " + e(str(when)[:10]) if when else ""}: {e(m.get("reason"))}</div>')
-    options = "".join(f'<option value="{e(x)}"{" selected" if c.get("mark") and c["mark"].get("mark") == x else ""}>'
-                      f'{e(x)}</option>' for x in MARK_CODES)
+    current = c["mark"].get("mark") if c.get("mark") else None
+    options = "".join(f'<label><input type="radio" name="mark" value="{e(x)}" required{" checked" if x == current else ""}>'
+                      f'<span class="chip">{e(OUTCOME_LABEL.get(x, x))}</span></label>' for x in MARK_CODES)
+    search = e(" ".join(str(c.get(k) or "") for k in ("merchant", "deal", "city")).lower())
     share = "n/a" if c["refund_share"] is None else f'{c["refund_share"] * 100:.1f}%'
-    return f"""<article class="card" id="m-{mid}">
+    return f"""<article class="card" id="m-{mid}" data-a="{e(c["action"])}" data-s="{search}" data-marked="{1 if c.get("mark") else 0}">
 <div class="top"><div><h2>{e(c["merchant"])}</h2><p class="deal">{e(c["deal"])}</p></div>
 <span class="badge {BADGE.get(c["action"], "b-skip")}">{e(c["action_label"])}</span></div>
-<p class="why">{e(c["why"])}</p>
-<div><span class="money">{e(gbp(c["net_gbp"]))}</span> <span class="range">a call is worth this, after your time (somewhere between {e(gbp(c["net_low"]))} and {e(gbp(c["net_high"]))})</span></div>
+<div class="worth"><span class="money">{e(gbp(c["net_gbp"]))}</span><span class="range">{"a call is worth this" if c["net_gbp"] >= 0 else "a call loses this"}, after your time<br>(somewhere between {e(gbp(c["net_low"]))} and {e(gbp(c["net_high"]))})</span></div>
+<p class="why">Before you dial: {e(c["why"])}</p>
 <p class="meta">{e({"A": "Big", "B": "Mid-sized", "C": "Smaller", "D": "Small"}.get(c["band"], c["band"]))} merchant &middot; {e(c["city"])} &middot; cap {e(c["cap"])} &middot; sold out {e(c["sold_out_time"])}<br>
 Tops itself up automatically: {"yes" if c["auto_replenish"] else "no"} &middot; Refunds, last 6 months: {e(share)} &middot; Rep: {e(c["rep"])} ({e(c["rep_id"])})</p>
 {quotes}{mark}
 <details><summary>Mark merchant</summary>
 <form class="markform" method="post" action="/mark">
 <input type="hidden" name="merchant_id" value="{mid}"><input type="hidden" name="rep" value="{e(marker_id)}">
-<label for="k-{mid}">Mark</label><select id="k-{mid}" name="mark">{options}</select>
-<label for="r-{mid}">Reason</label><input type="text" id="r-{mid}" name="reason" required maxlength="500" placeholder="Why, in a sentence">
-<label for="b-{mid}">Your rep id</label><input type="text" id="b-{mid}" name="marked_by" required maxlength="16" value="{e(marker_id or c["rep_id"])}">
-<button type="submit">Save mark</button></form></details>
+<fieldset class="outcomes"><legend>What should happen next time?</legend>{options}</fieldset>
+<label class="l" for="r-{mid}">Why</label><textarea id="r-{mid}" name="reason" rows="3" required maxlength="500" placeholder="What did they say? e.g. full till January"></textarea>
+<label class="l" for="b-{mid}">Your rep id</label><input type="text" id="b-{mid}" name="marked_by" required maxlength="16" value="{e(marker_id or c["rep_id"])}">
+<button type="submit" class="save">Save mark</button></form></details>
 </article>"""
 
 
 def render_page(cards, reps, rep="", today=None, message=None, error=None):
     today = today or {}
-    shown = [c for c in cards if not rep or c["rep_id"] == rep]
+    shown = sorted((c for c in cards if not rep or c["rep_id"] == rep),
+                   key=lambda c: (ACTION_ORDER.get(c["action"], 9), -c["net_gbp"]))
     opts = '<option value="">All reps</option>' + "".join(
         f'<option value="{e(rid)}"{" selected" if rid == rep else ""}>{e(name)} ({e(rid)})</option>'
         for rid, name in sorted(reps.items(), key=lambda kv: kv[1] or ""))
     n = counts(shown)
-    summary = f"<span>All: {len(shown)}</span>" + "".join(f"<span>{e(lbl)}: {n.get(k, 0)}</span>" for k, lbl in
+    summary = f'<button type="button" class="chip" data-f="all" aria-pressed="true">All: {len(shown)}</button>' + "".join(
+        f'<button type="button" class="chip" data-f="{k}" aria-pressed="false">{e(lbl)}: {n.get(k, 0)}</button>' for k, lbl in
                       (("call", "Call"), ("check_capacity", "Small raise"), ("skip", "Skip"), ("do_not_contact", "Don't contact")))
     msg = (f'<div class="msg ok">{e(message)}</div>' if message else "") + (f'<div class="msg err">{e(error)}</div>' if error else "")
     body = "".join(render_card(c, rep) for c in shown) or '<p class="card">No sold-outs for this rep today.</p>'
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Today's sold-outs</title><style>{CSS}</style></head>
 <body><header><h1>Today's sold-outs</h1><p>{e(today.get("date", ""))} &middot; team time <strong>{e(today.get("team_time", ""))}</strong> &middot; <strong>{len(shown)}</strong> task{"" if len(shown) == 1 else "s"}</p></header>
-<main>{msg}<form class="rep" method="get" action="/"><select name="rep" aria-label="Rep" onchange="this.form.submit()">{opts}</select><button type="submit">Show</button></form>
-<div class="summary">{summary}</div>{body}</main><footer>{e(FOOTER)}</footer></body></html>"""
+<main>{msg}<div class="bar"><form class="rep" method="get" action="/"><select name="rep" aria-label="Rep" onchange="this.form.submit()">{opts}</select>
+<noscript><button type="submit" class="chip">Show</button></noscript></form>
+<input type="search" id="q" aria-label="Search merchant, deal or city" placeholder="Search merchant, deal or city">
+<div class="chips" role="group" aria-label="Filter">{summary}</div></div>
+<p id="none" hidden>Nothing matches. Try another search or filter.</p>{body}</main><footer>{e(FOOTER)}</footer><script id="ui">{JS}</script></body></html>"""
 
 
 # --- server -------------------------------------------------------------------------------------
