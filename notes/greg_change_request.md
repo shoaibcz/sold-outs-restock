@@ -1,0 +1,35 @@
+# Change request: routing 2.16.0, sold-out suppression for auto-replenish deals
+
+**For:** Greg Lindqvist (Merchant Ops). **Review:** Wed 11 Nov, 15:00. **From:** new builder, sold-outs.
+**Code review:** sent to Hana (diff against 2.15.0). **Status:** proposed, not agreed.
+
+## What changes
+- Wires the existing `suppress_soldout_tasks` switch and `input/suppressions.csv` (both shipped unused in 2.15.0) into `plan.py`.
+- With the switch **on**: a sold-out on a deal listed in the file gets no restock task. Listed = an auto-replenish schedule running that day (`tools/build_suppressions.py`, from your team's schedules export).
+- Not suppressed, ever: promised callbacks; do-not-contact handling unchanged.
+- A fixed share of listed deals keeps its task (holdout, by hash of deal_id), tagged in output, so we can measure what suppression costs. **Asking for 25%** (`suppression_holdout_pct: 25`); default in code is 10.
+- No change to caps, schedules, Deal Alerts, ranking or priors. `env_overrides.json` untouched.
+
+## Why
+Deals with a running schedule restock within 30 days 96% of the time with no call (100% with one), same 30-day GP. ~119 such tasks a week; ~107 come off lists after the holdout, ~21 rep-hours a week back to calls that pay.
+
+## Risk
+- **Switch off: none.** Output is byte-identical to 2.15.0 (golden-file test).
+- **Switch on, wrong file:** a stale or bad file could hide real tasks. Guarded: rows older than 3 days are ignored; if the file would remove >50% of a rep's sold-outs, nothing is suppressed and the run logs a note; a non-boolean switch value is refused at start.
+- **Switch on, wrong idea:** if a call on a schedule deal does add GP, we lose it on ~107 tasks a week. Upper bound from history ≈ £1.83 per task (~£10k a year); the holdout measures it.
+- **Precedence:** `env_overrides.json` wins over `routing.json` in both directions (tested). It has no routing keys today.
+
+## Rollback
+Set `suppress_soldout_tasks` to `false` (or in `env_overrides.json`). Applies from the next run. Nothing else to undo: tasks resume next morning; no data is changed.
+
+## When to stop (any one → switch off)
+- Suppressed-arm restock within 30 days < 90% (history 96%).
+- Refund share for suppressed-arm merchants > 3 points above the holdout arm, or above 8%.
+- Reps' overdue count goes up instead of down.
+- Fail-safe or "stale rows" notes appear in run logs two nights running.
+- Readout (Mon 14 Jun 2027): switch off if the 90% CI upper bound on GP per sold-out is below −£2.
+
+## What I need from you
+1. OK to bring it to Wednesday's review, and to switch it on before the freeze if it passes.
+2. Who runs `build_suppressions.py` nightly (your team owns the file).
+3. 25% holdout, or the default 10% (10% likely never gives a clear answer).
