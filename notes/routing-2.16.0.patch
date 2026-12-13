@@ -1,5 +1,5 @@
 diff --git a/routing/routing/plan.py b/routing/routing/plan.py
-index d932c72..0d0da13 100644
+index d932c72..6be6ba1 100644
 --- a/routing/routing/plan.py
 +++ b/routing/routing/plan.py
 @@ -1,9 +1,13 @@
@@ -16,7 +16,7 @@ index d932c72..0d0da13 100644
  ROOT = Path(__file__).resolve().parent.parent
  
  # Used when a key is missing from config/routing.json.
-@@ -11,6 +15,14 @@ DEFAULTS = {
+@@ -11,6 +15,16 @@ DEFAULTS = {
      "suppressed_deal_ids": [],
      "suppress_soldout_tasks": False,
      "suppression_file": "input/suppressions.csv",
@@ -25,13 +25,15 @@ index d932c72..0d0da13 100644
 +    "suppression_holdout_pct": 10,
 +    # Rows older than this are ignored: a stale file must not keep hiding tasks.
 +    "suppression_max_age_days": 3,
-+    # Fail-safe: if the file would remove more than this share of a rep's sold-out tasks,
-+    # suppress nothing and say so. Something upstream is wrong.
++    # Fail-safe: if the file would remove more than this share of the sold-outs in this run's
++    # input, suppress nothing and say so. Something upstream is wrong. The input is one rep's
++    # file today (see README), so this is per rep; if a run ever takes all reps at once it is
++    # per run, as the input has no rep column to split on.
 +    "suppression_max_share": 0.5,
  }
  
  
-@@ -22,6 +34,9 @@ def load_config():
+@@ -22,6 +36,9 @@ def load_config():
      config = dict(DEFAULTS)
      config.update(json.loads((ROOT / "config" / "routing.json").read_text()))
      config.update(load_overrides().get("routing", {}))
@@ -41,7 +43,7 @@ index d932c72..0d0da13 100644
      return config
  
  
-@@ -49,33 +64,96 @@ def is_active(row, config):
+@@ -49,33 +66,96 @@ def is_active(row, config):
      return True
  
  
