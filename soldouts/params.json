@@ -1,0 +1,17 @@
+{
+  "_source": "analysis/estimate.py on data-pack.zip, sold-outs 2025-10..2026-09. Uplift = within-merchant difference in 30-day GP, connected call (>=120s, deduped, Deal-Alert pseudo-calls removed) vs left alone. 90% cluster-bootstrap interval. Upper bound: reps still pick which deals to call.",
+  "call_uplift_gbp": {
+    "no_schedule": {"A": [12.34, 14.64, 16.91], "B": [6.81, 8.18, 9.47], "C": [2.91, 4.09, 5.33], "D": [0.96, 2.04, 3.20]},
+    "auto_replenish": {"A": [0.0, 0.0, 3.07], "B": [0.0, 0.0, 1.31], "C": [-1.11, 0.0, 0.96], "D": [0.0, 0.0, 0.38]}
+  },
+  "_auto_note": "Deals with a running schedule restock 96% (left alone) vs 100% (called) within 30 days, same 30-day GP. Point estimate set to 0; raw within-merchant numbers (A 14.6, B 3.2) are driven by the Nov-Dec 2025 bulk schedules whose refunds landed after day 30.",
+  "minutes_per_task": 12,
+  "rep_cost_gbp_per_hour": 25,
+  "_rep_cost_note": "ASSUMPTION, not from data: loaded cost of an account manager hour. Change here.",
+  "refund_drag": {
+    "baseline_share": 0.08,
+    "capacity_flag_multiplier": 2.3,
+    "_note": "Refunds as share of GP+refunds run ~6-8%. After a call that raised the cap >1.5x, the merchant's refund share two months later was 13.8% vs 6.1% (x2.3). Last peak's bulk auto cap raise on 72 band-A merchants: 45% in Dec 2025, 27% in Jan 2026, vs 8% for other A merchants."
+  },
+  "call_threshold_gbp": 2.0
+}
