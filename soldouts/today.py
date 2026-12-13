@@ -62,6 +62,7 @@ def merchant_flags(flags, merchant_id):
     return out
 
 
+DECIDING_SOURCES = ("merchant reply",)
 FLAG_MAX_AGE_DAYS = 270  # older flags are shown but don't change today's advice
 
 
@@ -79,7 +80,10 @@ def build_card(row, on, schedules, months, flags, mark=None):
     share = refund_share(months.get(mid, []), on)
     fl = merchant_flags(flags, mid)
     recent = [f for f in fl if _recent(f.get("date"), on)]
-    capacity = any(f["flag"] in CAPACITY_FLAGS for f in recent)
+    # Checked with Renee Walsh (results/renee_check.json): flags were right when the merchant
+    # said it in their own words, wrong 4/4 times when taken from rep shorthand. So only a
+    # merchant's own recent reply changes the advice; everything else is shown, not acted on.
+    capacity = any(f["flag"] in CAPACITY_FLAGS and f.get("source") in DECIDING_SOURCES for f in recent)
     v = value(row.get("size_band"), auto, do_not_contact=bool(row.get("do_not_contact")),
               capacity_flag=capacity, merchant_refund_share=share)
     if v.action in ("call", "check_capacity") and any(f["flag"] == "prefers_no_call" for f in recent):

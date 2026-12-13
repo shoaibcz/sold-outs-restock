@@ -67,7 +67,7 @@ class CardsTest(unittest.TestCase):
             row("M5", "A"), row("M6", "A", dnc=True)]}
         schedules = {"M4": [sched("DX", "2025-01-01")]}
         flags = {"M5": {"flags": [{"flag": "service_problems", "id": "rv1", "quote": "no one answered",
-                                   "why": "x", "source": "review", "date": "2026-10-01"}]}}
+                                   "why": "x", "source": "merchant reply", "date": "2026-10-01"}]}}
         cards = build_cards(today, schedules, {}, flags)
         self.assertEqual([c["merchant_id"] for c in cards], ["M3", "M2", "M5", "M1", "M4", "M6"])
         self.assertEqual([c["action"] for c in cards],
@@ -193,10 +193,10 @@ if __name__ == "__main__":
 
 
 class FlagAgeTest(unittest.TestCase):
-    def _card(self, date, flag="capacity_limit"):
+    def _card(self, date, flag="capacity_limit", source="merchant reply"):
         from soldouts.today import build_card
         row = {"merchant_id": "MX", "deal_id": "DX-1", "size_band": "A", "do_not_contact": False}
-        flags = {"MX": {"flags": [{"flag": flag, "quote": "booked solid", "date": date, "source": "rep note"}]}}
+        flags = {"MX": {"flags": [{"flag": flag, "quote": "booked solid", "date": date, "source": source}]}}
         return build_card(row, "2026-11-10", {}, {}, flags)
 
     def test_recent_capacity_flag_changes_advice(self):
@@ -211,3 +211,9 @@ class FlagAgeTest(unittest.TestCase):
         c = self._card("2026-10-01", flag="prefers_no_call")
         self.assertEqual(c["action"], "call")
         self.assertIn("text or email", c["why"])
+
+
+    def test_rep_note_capacity_flag_is_shown_but_does_not_decide(self):
+        c = self._card("2026-09-01", source="rep note")
+        self.assertEqual(c["action"], "call")
+        self.assertEqual(len(c["flags"]), 1)
