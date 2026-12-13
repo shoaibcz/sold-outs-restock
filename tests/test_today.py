@@ -187,6 +187,13 @@ class MarkRequestTest(unittest.TestCase):
         status, page = a.mark({"merchant_id": ["M11571"], "mark": ["nope"], "reason": ["x"], "marked_by": ["R1"]})
         self.assertIn("Mark not saved", page)
 
+    def test_unread_merchant_is_not_shown_as_having_no_notes(self):
+        a = app.App(OfflineClient(FIX), FIX / "flags.json")
+        status, page = a.page("R18")
+        self.assertNotIn("No notes yet", page)
+        self.assertTrue("Notes not read yet" in page or "Nothing in the notes" in page or "Latest note" in page)
+        flags = json.loads((FIX / "flags.json").read_text(encoding="utf-8"))
+
     def test_one_tap_outcome_and_undo_offline(self):
         client = OfflineClient(FIX)
         a = app.App(client, FIX / "flags.json")

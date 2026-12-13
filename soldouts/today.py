@@ -116,7 +116,7 @@ def build_card(row, on, schedules, months, flags, mark=None):
         "action": v.action, "action_label": ACTION_LABEL.get(v.action, v.action), "why": v.why,
         "net_gbp": v.net_gbp, "net_low": v.net_low, "net_high": v.net_high, "parts": v.parts,
         "auto_replenish": auto, "refund_share": share,
-        "capacity_flag": capacity, "flags": fl, "mark": mark,
+        "capacity_flag": capacity, "flags": fl, "notes_read": mid in (flags or {}), "mark": mark,
     }
 
 

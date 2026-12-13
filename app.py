@@ -198,7 +198,12 @@ def render_card(c, marker_id=""):
         return (f'<strong>{e(FLAG_LABEL.get(f["flag"], f["flag"]))}</strong>: <span class="q">&ldquo;{e(f["quote"])}&rdquo;</span>'
                 f'<small>{e(f["source"])}{", " + e(f["date"]) if f["date"] else ""}{" (" + e(f["id"]) + ")" if f["id"] else ""}'
                 f'{" &middot; " + e(f["why"]) if f["why"] else ""}</small>')
-    note = quote(flags[0]) if flags else '<span class="q">No notes yet.</span>'
+    if flags:
+        note = quote(flags[0])
+    elif c.get("notes_read", True):
+        note = '<span class="q">Nothing in the notes that changes the advice.</span>'
+    else:
+        note = '<span class="q">Notes not read yet for this merchant, so the advice above uses size and history only.</span>'
     more = ("<details><summary>More notes (" + str(len(flags) - 1) + ")</summary>" +
             "".join(f'<p class="note">{quote(f)}</p>' for f in flags[1:]) + "</details>") if len(flags) > 1 else ""
     markline = ""
