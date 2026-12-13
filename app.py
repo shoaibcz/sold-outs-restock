@@ -134,6 +134,46 @@ details{border-top:1px solid #E8EDF8;padding-top:4px}summary{min-height:44px;dis
 .markform textarea,.markform input[type=text]{width:100%;min-height:44px;padding:10px 14px;border:1px solid #D6DFF0;border-radius:14px;background:#fff;resize:vertical}
 .msg{margin:12px 16px 0;padding:12px 16px;border-radius:16px}.ok{background:#E0F2FE}.err{background:#FEE4E2}
 footer{color:#4A5878;font-size:12px;text-align:center;padding:4px 16px 20px}
+/* ---- glass layer: translucent surfaces, pill buttons, motion, floating nav ---- */
+html{background:radial-gradient(520px 360px at 95% -60px,rgba(99,140,255,.6),transparent 70%),radial-gradient(460px 460px at -15% 40%,rgba(125,211,252,.5),transparent 70%),radial-gradient(420px 420px at 105% 85%,rgba(167,139,250,.32),transparent 70%),linear-gradient(#EEF4FF,#E2EBFF);background-attachment:fixed}
+body{background:transparent;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+:focus-visible{outline:3px solid rgba(29,78,216,.55);outline-offset:2px}
+.top{background:linear-gradient(160deg,#3B6CF0,#1D4ED8 55%,#1E40AF);box-shadow:0 10px 30px rgba(29,78,216,.28)}
+.track{background:rgba(255,255,255,.28)}
+.track div{transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both;transition:width .5s}
+.next,.list,.facts,.mark{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(16,32,74,.12),inset 0 1px 0 rgba(255,255,255,.85)}
+.row{background:transparent;border-bottom:1px solid rgba(16,32,74,.07);animation:rowin .3s cubic-bezier(.2,.8,.2,1) both}
+.row:hover{background:rgba(255,255,255,.55)}.row:active{background:rgba(29,78,216,.09)}
+.row:nth-child(2){animation-delay:.03s}.row:nth-child(3){animation-delay:.06s}.row:nth-child(4){animation-delay:.09s}
+.row:nth-child(5){animation-delay:.12s}.row:nth-child(6){animation-delay:.15s}.row:nth-child(n+7){animation-delay:.18s}
+.av{border-radius:50%;background:rgba(238,241,247,.8)}.av.pos{background:rgba(219,231,255,.85)}
+.advice{background:rgba(219,231,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:22px}
+.cta,.btn1,.btn2,.btn3,.undo,.back,.chip,.search,.pill,.top select,.codes span,.msg{border-radius:999px}
+.markform textarea,.markform input[type=text]{border-radius:22px;background:rgba(255,255,255,.7)}
+.cta,.btn1{background:linear-gradient(180deg,#4F7DF3,#1D4ED8);box-shadow:0 8px 20px rgba(29,78,216,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn2,.undo,.chip,.search,.codes span{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 2px 10px rgba(16,32,74,.08)}
+.chip[aria-pressed=true],.codes input:checked+span{background:linear-gradient(180deg,#4F7DF3,#1D4ED8);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(29,78,216,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn3{background:rgba(180,35,24,.06)}
+.dnav{background:rgba(245,248,255,.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,.7)}
+button,.cta,.row,.back,.chip,.nav a{transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .16s,background .2s,box-shadow .2s,color .2s}
+button:active,.cta:active,.back:active,.chip:active,.nav a:active{transform:scale(.96)}
+.detail:target{animation:slidein .34s cubic-bezier(.2,.8,.2,1)}
+.home{animation:fadein .3s ease}
+.nav{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;width:min(448px,calc(100% - 24px));
+display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);
+border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 40px rgba(16,32,74,.22),inset 0 1px 0 rgba(255,255,255,.9)}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:999px;color:#47536B;font-size:11px;font-weight:600;text-decoration:none}
+.nav a svg{width:22px;height:22px}
+.nav a:hover{color:#1D4ED8;background:rgba(255,255,255,.55)}
+body:not(:has(.detail:target)) .nav .n-list,body:has(.detail:target) .nav .n-on{background:rgba(29,78,216,.13);color:#1D4ED8;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rowin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slidein{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.next,.list,.facts,.mark,.nav,.dnav{background:rgba(255,255,255,.94)}}
 """
 
 OUTCOMES = {"raised": ("other", "Raised the cap"), "said_no": ("other", "Said no"),
@@ -158,6 +198,8 @@ JS = """
  chips.forEach(function(c){c.addEventListener('click',function(){f=c.dataset.f;apply()})});
  if(q)q.addEventListener('input',apply);
  window.addEventListener('hashchange',function(){window.scrollTo(0,0)});
+ [].forEach.call(document.querySelectorAll('[data-act=search]'),function(a){a.addEventListener('click',function(ev){ev.preventDefault();
+  if(location.hash)location.hash='';setTimeout(function(){window.scrollTo({top:0,behavior:'smooth'});if(q)q.focus()},60)})});
  apply();
 })();
 """
@@ -276,6 +318,12 @@ def render_page(cards, reps, rep="", today=None, message=None, error=None):
     rows = "".join(render_row(c, best is not None and c is best) for c in shown)
     details = "".join(render_card(c, rep) for c in shown)
     progress = f"{made} of {len(calls)} calls done"
+    ic_list = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>'
+    ic_call = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
+    ic_find = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'
+    navbar = (f'<nav class="nav" aria-label="Main"><a class="n-list" href="#">{ic_list}List</a>'
+              + (f'<a class="n-next" href="#m-{e(best["merchant_id"])}">{ic_call}Next call</a>' if best else "")
+              + f'<a class="n-find" href="#" data-act="search">{ic_find}Search</a></nav>')
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Today's sold-outs</title><style>{CSS}</style></head>
 <body><div class="home"><header class="top">
@@ -293,6 +341,7 @@ def render_page(cards, reps, rep="", today=None, message=None, error=None):
 <div class="list">{rows}<div id="none" class="empty" role="status"{" hidden" if shown else ""}>Nothing matches. Try another filter or rep.</div></div>
 </div></div>
 {details}
+{navbar}
 <footer>{e(FOOTER)}</footer><script id="ui">{JS}</script></body></html>"""
 
 
