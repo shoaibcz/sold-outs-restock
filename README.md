@@ -84,6 +84,10 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
   call the deal that's hottest this week". The holdout only tests suppression, not the uplift of calls in general.
 - **Auto-replenish deals, band A:** within merchant a call still shows £14.6 [£2.8, £27.8] on only 47 calls (mostly
   last year's bulk schedules). Treated as ~0 on the raw comparison; the holdout settles it.
+- **Refunds are a flat 8% in every £ figure** (`REFUND_DRAG`, the merchant_months baseline). Big cap raises show 14.4% vs
+  6.1% for small ones, but that is pulled up by the bulk-raise merchants (12.8% without them, 7.3% median) and reps choose
+  who gets a big raise. If every extra call ended in a big raise, the totals would be ~7% lower; only some do, so the
+  real effect is smaller. Read the £ ranges as upper-ish. (Raised by Priya Nair, reviewing `analysis/estimate.py`.)
 - The tool reads today's sold-outs live but values each deal from history (the sandbox gives no 30-day value).
 - `prefers_no_call` changes how to contact (text/email first), not whether.
 - Marks go to the sandbox only; nothing reads them back into routing yet.
