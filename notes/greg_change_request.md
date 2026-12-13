@@ -2,7 +2,8 @@
 
 **For:** Greg Lindqvist (Merchant Ops). **Review:** Wed 11 Nov, 15:00. **From:** new builder, sold-outs.
 **Code review:** Hana reviewed the diff against 2.15.0 (Tue 09:27-09:47). Her points (fail-safe scope, nightly build owner and failure mode) are fixed; her reply: "better. stale rows after 1 day, a note when the file's missing or empty, owner as an open question for Greg. that's where it belongs." After reading the full build script (09:47): "reads fine. switch stays off until Greg says so in writing."
-**Status:** proposed. Not yet agreed by Greg; the switch stays off until he says so in writing.
+**Greg (Tue 10:31):** "A config change that removes work and touches no merchant, I can live with before Monday. One page. Small, reversible, off by default. And Hana's seen it. Bring it to tomorrow's 15:00. If it's agreed there it can go through Friday's gate. Keep the holdout."
+**Status:** on the agenda for Wed 15:00. Not yet agreed; the switch stays off until Greg says so in writing.
 
 ## What changes
 - Wires the existing `suppress_soldout_tasks` switch and `input/suppressions.csv` (both shipped unused in 2.15.0) into `plan.py`.
@@ -12,7 +13,7 @@
 - No change to caps, schedules, Deal Alerts, ranking or priors. `env_overrides.json` untouched.
 
 ## Why
-Deals with a running schedule restock within 30 days 96% of the time with no call (100% with one), same 30-day GP. ~119 such tasks a week; ~107 come off lists after the holdout, ~21 rep-hours a week back to calls that pay.
+Deals with a running schedule restock within 30 days 96% of the time with no call (100% with one), same 30-day GP. ~119 such tasks a week (last 13 weeks of the data pack: sold-outs joined on deal_id to a schedule running on the sold-out date); ~107 come off lists with a 10% holdout, ~89 with 25%, ~21 rep-hours a week back to calls that pay.
 
 ## Risk
 - **Switch off: none.** Output is byte-identical to 2.15.0 (golden-file test).
@@ -37,6 +38,6 @@ Set `suppress_soldout_tasks` to `false` (or in `env_overrides.json`). Applies fr
 - Readout (Mon 14 Jun 2027): switch off if the 90% CI upper bound on GP per sold-out is below −£2.
 
 ## What I need from you
-1. OK to bring it to Wednesday's review, and to switch it on before the freeze if it passes.
+1. ~~OK to bring it to Wednesday's review~~ (yes, Tue 10:31). Switch it on before the freeze if it passes at the review and Friday's gate.
 2. Who runs `build_suppressions.py` nightly (your team owns the file).
 3. 25% holdout, or the default 10% (10% likely never gives a clear answer).
