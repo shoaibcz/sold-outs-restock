@@ -249,7 +249,7 @@
   }
 
   function navHtml(v) {
-    var t = function (to, i, l, s) { return '<button aria-label="' + l + '" data-act="go" data-to="' + to + '"' + (v === to ? ' aria-current="page"' : '') + '>' + ic(i) + '<span>' + s + '</span></button>'; };
+    var t = function (to, i, l, s) { return '<button aria-label="' + l + '" data-act="go" data-to="' + to + '"' + (v === to ? ' aria-current="page"' : '') + '>' + ic(i) + '</button>'; };
     return '<nav class="nav" aria-label="Main">' + t('home', 'home', 'Home', 'Home') + t('list', 'people', 'Merchants', 'Merchants') + t('done', 'check', 'Done today', 'Done') + t('results', 'chart', 'Results', 'Results') + t('me', 'user', 'Choose rep', 'Rep') + '</nav>';
   }
 
