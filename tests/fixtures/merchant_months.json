@@ -1,0 +1,1806 @@
+{
+ "M10048": [
+  {
+   "merchant_id": "M10048",
+   "month": "2025-05",
+   "gp_gbp": 80.69,
+   "vouchers_sold": 11,
+   "refunds_gbp": 4.53,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2025-06",
+   "gp_gbp": 138.01,
+   "vouchers_sold": 19,
+   "refunds_gbp": 6.06,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2025-07",
+   "gp_gbp": 144.78,
+   "vouchers_sold": 21,
+   "refunds_gbp": 5.83,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2025-08",
+   "gp_gbp": 80.62,
+   "vouchers_sold": 11,
+   "refunds_gbp": 4.85,
+   "live_deals": 2,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2025-09",
+   "gp_gbp": 171.75,
+   "vouchers_sold": 24,
+   "refunds_gbp": 15.33,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2025-10",
+   "gp_gbp": 103.46,
+   "vouchers_sold": 14,
+   "refunds_gbp": 9.46,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2025-11",
+   "gp_gbp": 113.86,
+   "vouchers_sold": 15,
+   "refunds_gbp": 4.93,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2025-12",
+   "gp_gbp": 209.7,
+   "vouchers_sold": 29,
+   "refunds_gbp": 18.92,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2026-01",
+   "gp_gbp": 65.38,
+   "vouchers_sold": 8,
+   "refunds_gbp": 3.5,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2026-02",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2026-03",
+   "gp_gbp": 102.2,
+   "vouchers_sold": 14,
+   "refunds_gbp": 8.57,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2026-04",
+   "gp_gbp": 195.52,
+   "vouchers_sold": 28,
+   "refunds_gbp": 7.51,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2026-05",
+   "gp_gbp": 109.78,
+   "vouchers_sold": 15,
+   "refunds_gbp": 4.13,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2026-06",
+   "gp_gbp": 130.09,
+   "vouchers_sold": 18,
+   "refunds_gbp": 6.61,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2026-07",
+   "gp_gbp": 116.27,
+   "vouchers_sold": 16,
+   "refunds_gbp": 5.62,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2026-08",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2026-09",
+   "gp_gbp": 127.89,
+   "vouchers_sold": 17,
+   "refunds_gbp": 9.76,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10048",
+   "month": "2026-10",
+   "gp_gbp": 145.73,
+   "vouchers_sold": 20,
+   "refunds_gbp": 10.17,
+   "live_deals": 2,
+   "sold_out_events": 0
+  }
+ ],
+ "M10168": [
+  {
+   "merchant_id": "M10168",
+   "month": "2025-05",
+   "gp_gbp": 53.13,
+   "vouchers_sold": 7,
+   "refunds_gbp": 2.26,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2025-06",
+   "gp_gbp": 33.86,
+   "vouchers_sold": 4,
+   "refunds_gbp": 1.27,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2025-07",
+   "gp_gbp": 31.12,
+   "vouchers_sold": 4,
+   "refunds_gbp": 1.92,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2025-08",
+   "gp_gbp": 7.99,
+   "vouchers_sold": 1,
+   "refunds_gbp": 0.68,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2025-09",
+   "gp_gbp": 44.42,
+   "vouchers_sold": 6,
+   "refunds_gbp": 2.8,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2025-10",
+   "gp_gbp": 39.89,
+   "vouchers_sold": 5,
+   "refunds_gbp": 2.99,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2025-11",
+   "gp_gbp": 32.28,
+   "vouchers_sold": 4,
+   "refunds_gbp": 2.25,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2025-12",
+   "gp_gbp": 62.61,
+   "vouchers_sold": 9,
+   "refunds_gbp": 5.4,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2026-01",
+   "gp_gbp": 28.04,
+   "vouchers_sold": 4,
+   "refunds_gbp": 2.09,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2026-02",
+   "gp_gbp": 35.87,
+   "vouchers_sold": 5,
+   "refunds_gbp": 1.43,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2026-03",
+   "gp_gbp": 30.62,
+   "vouchers_sold": 4,
+   "refunds_gbp": 2.65,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2026-04",
+   "gp_gbp": 43.92,
+   "vouchers_sold": 6,
+   "refunds_gbp": 2.24,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2026-05",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2026-06",
+   "gp_gbp": 34.22,
+   "vouchers_sold": 4,
+   "refunds_gbp": 1.42,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2026-07",
+   "gp_gbp": 46.95,
+   "vouchers_sold": 6,
+   "refunds_gbp": 4.03,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2026-08",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2026-09",
+   "gp_gbp": 25.77,
+   "vouchers_sold": 3,
+   "refunds_gbp": 1.09,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10168",
+   "month": "2026-10",
+   "gp_gbp": 45.27,
+   "vouchers_sold": 6,
+   "refunds_gbp": 3.27,
+   "live_deals": 1,
+   "sold_out_events": 1
+  }
+ ],
+ "M10240": [
+  {
+   "merchant_id": "M10240",
+   "month": "2025-05",
+   "gp_gbp": 417.3,
+   "vouchers_sold": 48,
+   "refunds_gbp": 27.52,
+   "live_deals": 6,
+   "sold_out_events": 5
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2025-06",
+   "gp_gbp": 424.56,
+   "vouchers_sold": 44,
+   "refunds_gbp": 22.08,
+   "live_deals": 6,
+   "sold_out_events": 6
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2025-07",
+   "gp_gbp": 517.52,
+   "vouchers_sold": 56,
+   "refunds_gbp": 47.42,
+   "live_deals": 6,
+   "sold_out_events": 6
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2025-08",
+   "gp_gbp": 562.71,
+   "vouchers_sold": 63,
+   "refunds_gbp": 31.81,
+   "live_deals": 6,
+   "sold_out_events": 6
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2025-09",
+   "gp_gbp": 500.74,
+   "vouchers_sold": 56,
+   "refunds_gbp": 36.3,
+   "live_deals": 6,
+   "sold_out_events": 6
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2025-10",
+   "gp_gbp": 584.91,
+   "vouchers_sold": 67,
+   "refunds_gbp": 42.21,
+   "live_deals": 6,
+   "sold_out_events": 6
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2025-11",
+   "gp_gbp": 363.71,
+   "vouchers_sold": 40,
+   "refunds_gbp": 324.92,
+   "live_deals": 6,
+   "sold_out_events": 5
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2025-12",
+   "gp_gbp": 561.81,
+   "vouchers_sold": 62,
+   "refunds_gbp": 106.14,
+   "live_deals": 6,
+   "sold_out_events": 4
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2026-01",
+   "gp_gbp": 541.35,
+   "vouchers_sold": 60,
+   "refunds_gbp": 21.48,
+   "live_deals": 6,
+   "sold_out_events": 5
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2026-02",
+   "gp_gbp": 598.77,
+   "vouchers_sold": 66,
+   "refunds_gbp": 52.05,
+   "live_deals": 6,
+   "sold_out_events": 5
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2026-03",
+   "gp_gbp": 363.71,
+   "vouchers_sold": 41,
+   "refunds_gbp": 359.4,
+   "live_deals": 6,
+   "sold_out_events": 5
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2026-04",
+   "gp_gbp": 579.23,
+   "vouchers_sold": 62,
+   "refunds_gbp": 125.22,
+   "live_deals": 6,
+   "sold_out_events": 5
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2026-05",
+   "gp_gbp": 434.51,
+   "vouchers_sold": 46,
+   "refunds_gbp": 32.54,
+   "live_deals": 6,
+   "sold_out_events": 6
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2026-06",
+   "gp_gbp": 363.71,
+   "vouchers_sold": 39,
+   "refunds_gbp": 25.11,
+   "live_deals": 6,
+   "sold_out_events": 6
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2026-07",
+   "gp_gbp": 399.66,
+   "vouchers_sold": 43,
+   "refunds_gbp": 36.81,
+   "live_deals": 6,
+   "sold_out_events": 6
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2026-08",
+   "gp_gbp": 594.17,
+   "vouchers_sold": 64,
+   "refunds_gbp": 43.94,
+   "live_deals": 6,
+   "sold_out_events": 4
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2026-09",
+   "gp_gbp": 487.08,
+   "vouchers_sold": 53,
+   "refunds_gbp": 33.26,
+   "live_deals": 6,
+   "sold_out_events": 4
+  },
+  {
+   "merchant_id": "M10240",
+   "month": "2026-10",
+   "gp_gbp": 549.7,
+   "vouchers_sold": 58,
+   "refunds_gbp": 39.86,
+   "live_deals": 6,
+   "sold_out_events": 6
+  }
+ ],
+ "M10444": [
+  {
+   "merchant_id": "M10444",
+   "month": "2025-05",
+   "gp_gbp": 176.19,
+   "vouchers_sold": 19,
+   "refunds_gbp": 9.49,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2025-06",
+   "gp_gbp": 224.99,
+   "vouchers_sold": 25,
+   "refunds_gbp": 15.88,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2025-07",
+   "gp_gbp": 305.35,
+   "vouchers_sold": 34,
+   "refunds_gbp": 16.88,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2025-08",
+   "gp_gbp": 186.71,
+   "vouchers_sold": 20,
+   "refunds_gbp": 16.63,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2025-09",
+   "gp_gbp": 227.38,
+   "vouchers_sold": 25,
+   "refunds_gbp": 15.79,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2025-10",
+   "gp_gbp": 141.62,
+   "vouchers_sold": 16,
+   "refunds_gbp": 9.46,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2025-11",
+   "gp_gbp": 323.09,
+   "vouchers_sold": 36,
+   "refunds_gbp": 20.96,
+   "live_deals": 3,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2025-12",
+   "gp_gbp": 416.2,
+   "vouchers_sold": 44,
+   "refunds_gbp": 34.84,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2026-01",
+   "gp_gbp": 269.44,
+   "vouchers_sold": 29,
+   "refunds_gbp": 10.93,
+   "live_deals": 3,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2026-02",
+   "gp_gbp": 183.71,
+   "vouchers_sold": 20,
+   "refunds_gbp": 11.5,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2026-03",
+   "gp_gbp": 618.98,
+   "vouchers_sold": 66,
+   "refunds_gbp": 28.62,
+   "live_deals": 3,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2026-04",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2026-05",
+   "gp_gbp": 181.98,
+   "vouchers_sold": 19,
+   "refunds_gbp": 13.25,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2026-06",
+   "gp_gbp": 252.16,
+   "vouchers_sold": 28,
+   "refunds_gbp": 13.93,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2026-07",
+   "gp_gbp": 186.27,
+   "vouchers_sold": 21,
+   "refunds_gbp": 13.17,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2026-08",
+   "gp_gbp": 194.96,
+   "vouchers_sold": 21,
+   "refunds_gbp": 8.61,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2026-09",
+   "gp_gbp": 368.87,
+   "vouchers_sold": 40,
+   "refunds_gbp": 18.38,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10444",
+   "month": "2026-10",
+   "gp_gbp": 210.55,
+   "vouchers_sold": 23,
+   "refunds_gbp": 16.32,
+   "live_deals": 3,
+   "sold_out_events": 1
+  }
+ ],
+ "M10658": [
+  {
+   "merchant_id": "M10658",
+   "month": "2025-05",
+   "gp_gbp": 92.48,
+   "vouchers_sold": 19,
+   "refunds_gbp": 8.51,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2025-06",
+   "gp_gbp": 160.53,
+   "vouchers_sold": 31,
+   "refunds_gbp": 10.16,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2025-07",
+   "gp_gbp": 90.27,
+   "vouchers_sold": 17,
+   "refunds_gbp": 6.12,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2025-08",
+   "gp_gbp": 326.87,
+   "vouchers_sold": 68,
+   "refunds_gbp": 28.95,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2025-09",
+   "gp_gbp": 72.22,
+   "vouchers_sold": 14,
+   "refunds_gbp": 5.11,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2025-10",
+   "gp_gbp": 192.66,
+   "vouchers_sold": 38,
+   "refunds_gbp": 10.71,
+   "live_deals": 3,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2025-11",
+   "gp_gbp": 145.68,
+   "vouchers_sold": 28,
+   "refunds_gbp": 12.18,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2025-12",
+   "gp_gbp": 254.56,
+   "vouchers_sold": 51,
+   "refunds_gbp": 19.22,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2026-01",
+   "gp_gbp": 131.76,
+   "vouchers_sold": 26,
+   "refunds_gbp": 11.64,
+   "live_deals": 3,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2026-02",
+   "gp_gbp": 83.54,
+   "vouchers_sold": 16,
+   "refunds_gbp": 5.36,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2026-03",
+   "gp_gbp": 129.39,
+   "vouchers_sold": 26,
+   "refunds_gbp": 6.46,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2026-04",
+   "gp_gbp": 182.33,
+   "vouchers_sold": 35,
+   "refunds_gbp": 11.48,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2026-05",
+   "gp_gbp": 106.46,
+   "vouchers_sold": 20,
+   "refunds_gbp": 9.04,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2026-06",
+   "gp_gbp": 179.15,
+   "vouchers_sold": 36,
+   "refunds_gbp": 14.45,
+   "live_deals": 3,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2026-07",
+   "gp_gbp": 197.73,
+   "vouchers_sold": 37,
+   "refunds_gbp": 8.54,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2026-08",
+   "gp_gbp": 165.47,
+   "vouchers_sold": 32,
+   "refunds_gbp": 11.08,
+   "live_deals": 3,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2026-09",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10658",
+   "month": "2026-10",
+   "gp_gbp": 205.27,
+   "vouchers_sold": 40,
+   "refunds_gbp": 12.59,
+   "live_deals": 3,
+   "sold_out_events": 2
+  }
+ ],
+ "M10703": [
+  {
+   "merchant_id": "M10703",
+   "month": "2025-05",
+   "gp_gbp": 157.1,
+   "vouchers_sold": 23,
+   "refunds_gbp": 10.93,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2025-06",
+   "gp_gbp": 121.47,
+   "vouchers_sold": 16,
+   "refunds_gbp": 5.43,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2025-07",
+   "gp_gbp": 110.17,
+   "vouchers_sold": 15,
+   "refunds_gbp": 5.91,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2025-08",
+   "gp_gbp": 104.47,
+   "vouchers_sold": 14,
+   "refunds_gbp": 4.79,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2025-09",
+   "gp_gbp": 94.61,
+   "vouchers_sold": 13,
+   "refunds_gbp": 7.92,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2025-10",
+   "gp_gbp": 101.55,
+   "vouchers_sold": 14,
+   "refunds_gbp": 8.98,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2025-11",
+   "gp_gbp": 121.51,
+   "vouchers_sold": 16,
+   "refunds_gbp": 5.32,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2025-12",
+   "gp_gbp": 219.03,
+   "vouchers_sold": 30,
+   "refunds_gbp": 14.98,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2026-01",
+   "gp_gbp": 123.58,
+   "vouchers_sold": 17,
+   "refunds_gbp": 8.86,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2026-02",
+   "gp_gbp": 77.8,
+   "vouchers_sold": 10,
+   "refunds_gbp": 4.06,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2026-03",
+   "gp_gbp": 34.51,
+   "vouchers_sold": 4,
+   "refunds_gbp": 3.17,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2026-04",
+   "gp_gbp": 53.26,
+   "vouchers_sold": 7,
+   "refunds_gbp": 4.93,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2026-05",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2026-06",
+   "gp_gbp": 81.65,
+   "vouchers_sold": 12,
+   "refunds_gbp": 4.51,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2026-07",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2026-08",
+   "gp_gbp": 79.51,
+   "vouchers_sold": 10,
+   "refunds_gbp": 3.08,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2026-09",
+   "gp_gbp": 116.72,
+   "vouchers_sold": 16,
+   "refunds_gbp": 9.54,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M10703",
+   "month": "2026-10",
+   "gp_gbp": 63.89,
+   "vouchers_sold": 9,
+   "refunds_gbp": 5.01,
+   "live_deals": 1,
+   "sold_out_events": 1
+  }
+ ],
+ "M11287": [
+  {
+   "merchant_id": "M11287",
+   "month": "2025-05",
+   "gp_gbp": 277.24,
+   "vouchers_sold": 38,
+   "refunds_gbp": 22.68,
+   "live_deals": 5,
+   "sold_out_events": 3
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2025-06",
+   "gp_gbp": 484.84,
+   "vouchers_sold": 66,
+   "refunds_gbp": 33.74,
+   "live_deals": 5,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2025-07",
+   "gp_gbp": 401.22,
+   "vouchers_sold": 58,
+   "refunds_gbp": 27.49,
+   "live_deals": 5,
+   "sold_out_events": 4
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2025-08",
+   "gp_gbp": 668.21,
+   "vouchers_sold": 96,
+   "refunds_gbp": 61.91,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2025-09",
+   "gp_gbp": 487.5,
+   "vouchers_sold": 69,
+   "refunds_gbp": 21.77,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2025-10",
+   "gp_gbp": 639.45,
+   "vouchers_sold": 94,
+   "refunds_gbp": 31.09,
+   "live_deals": 5,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2025-11",
+   "gp_gbp": 760.63,
+   "vouchers_sold": 106,
+   "refunds_gbp": 31.79,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2025-12",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2026-01",
+   "gp_gbp": 381.28,
+   "vouchers_sold": 55,
+   "refunds_gbp": 21.29,
+   "live_deals": 5,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2026-02",
+   "gp_gbp": 371.59,
+   "vouchers_sold": 55,
+   "refunds_gbp": 32.28,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2026-03",
+   "gp_gbp": 526.38,
+   "vouchers_sold": 72,
+   "refunds_gbp": 41.23,
+   "live_deals": 5,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2026-04",
+   "gp_gbp": 719.64,
+   "vouchers_sold": 106,
+   "refunds_gbp": 32.13,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2026-05",
+   "gp_gbp": 414.76,
+   "vouchers_sold": 60,
+   "refunds_gbp": 27.99,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2026-06",
+   "gp_gbp": 496.42,
+   "vouchers_sold": 69,
+   "refunds_gbp": 40.55,
+   "live_deals": 5,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2026-07",
+   "gp_gbp": 429.08,
+   "vouchers_sold": 61,
+   "refunds_gbp": 30.55,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2026-08",
+   "gp_gbp": 825.29,
+   "vouchers_sold": 117,
+   "refunds_gbp": 72.32,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2026-09",
+   "gp_gbp": 600.76,
+   "vouchers_sold": 85,
+   "refunds_gbp": 47.51,
+   "live_deals": 5,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11287",
+   "month": "2026-10",
+   "gp_gbp": 487.57,
+   "vouchers_sold": 71,
+   "refunds_gbp": 21.56,
+   "live_deals": 5,
+   "sold_out_events": 2
+  }
+ ],
+ "M11395": [
+  {
+   "merchant_id": "M11395",
+   "month": "2025-05",
+   "gp_gbp": 246.12,
+   "vouchers_sold": 49,
+   "refunds_gbp": 12.04,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2025-06",
+   "gp_gbp": 162.88,
+   "vouchers_sold": 32,
+   "refunds_gbp": 13.53,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2025-07",
+   "gp_gbp": 150.6,
+   "vouchers_sold": 30,
+   "refunds_gbp": 9.7,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2025-08",
+   "gp_gbp": 165.45,
+   "vouchers_sold": 32,
+   "refunds_gbp": 8.04,
+   "live_deals": 2,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2025-09",
+   "gp_gbp": 311.57,
+   "vouchers_sold": 61,
+   "refunds_gbp": 15.81,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2025-10",
+   "gp_gbp": 203.77,
+   "vouchers_sold": 42,
+   "refunds_gbp": 15.84,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2025-11",
+   "gp_gbp": 44.89,
+   "vouchers_sold": 8,
+   "refunds_gbp": 2.79,
+   "live_deals": 2,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2025-12",
+   "gp_gbp": 135.14,
+   "vouchers_sold": 27,
+   "refunds_gbp": 8.68,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2026-01",
+   "gp_gbp": 64.44,
+   "vouchers_sold": 13,
+   "refunds_gbp": 4.52,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2026-02",
+   "gp_gbp": 156.02,
+   "vouchers_sold": 30,
+   "refunds_gbp": 6.21,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2026-03",
+   "gp_gbp": 205.2,
+   "vouchers_sold": 39,
+   "refunds_gbp": 11.88,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2026-04",
+   "gp_gbp": 245.4,
+   "vouchers_sold": 46,
+   "refunds_gbp": 14.28,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2026-05",
+   "gp_gbp": 134.8,
+   "vouchers_sold": 27,
+   "refunds_gbp": 5.95,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2026-06",
+   "gp_gbp": 343.36,
+   "vouchers_sold": 71,
+   "refunds_gbp": 20.49,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2026-07",
+   "gp_gbp": 208.2,
+   "vouchers_sold": 41,
+   "refunds_gbp": 8.35,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2026-08",
+   "gp_gbp": 233.17,
+   "vouchers_sold": 44,
+   "refunds_gbp": 10.42,
+   "live_deals": 2,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2026-09",
+   "gp_gbp": 126.53,
+   "vouchers_sold": 25,
+   "refunds_gbp": 8.21,
+   "live_deals": 2,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11395",
+   "month": "2026-10",
+   "gp_gbp": 112.11,
+   "vouchers_sold": 21,
+   "refunds_gbp": 9.5,
+   "live_deals": 2,
+   "sold_out_events": 1
+  }
+ ],
+ "M11571": [
+  {
+   "merchant_id": "M11571",
+   "month": "2025-05",
+   "gp_gbp": 216.98,
+   "vouchers_sold": 43,
+   "refunds_gbp": 19.98,
+   "live_deals": 5,
+   "sold_out_events": 4
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2025-06",
+   "gp_gbp": 506.18,
+   "vouchers_sold": 104,
+   "refunds_gbp": 25.57,
+   "live_deals": 5,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2025-07",
+   "gp_gbp": 417.87,
+   "vouchers_sold": 85,
+   "refunds_gbp": 33.31,
+   "live_deals": 5,
+   "sold_out_events": 3
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2025-08",
+   "gp_gbp": 1074.47,
+   "vouchers_sold": 216,
+   "refunds_gbp": 78.06,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2025-09",
+   "gp_gbp": 258.84,
+   "vouchers_sold": 51,
+   "refunds_gbp": 18.16,
+   "live_deals": 5,
+   "sold_out_events": 4
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2025-10",
+   "gp_gbp": 280.74,
+   "vouchers_sold": 58,
+   "refunds_gbp": 24.17,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2025-11",
+   "gp_gbp": 344.34,
+   "vouchers_sold": 69,
+   "refunds_gbp": 17.58,
+   "live_deals": 5,
+   "sold_out_events": 4
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2025-12",
+   "gp_gbp": 421.92,
+   "vouchers_sold": 85,
+   "refunds_gbp": 34.66,
+   "live_deals": 5,
+   "sold_out_events": 3
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2026-01",
+   "gp_gbp": 385.48,
+   "vouchers_sold": 73,
+   "refunds_gbp": 24.91,
+   "live_deals": 5,
+   "sold_out_events": 3
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2026-02",
+   "gp_gbp": 593.62,
+   "vouchers_sold": 119,
+   "refunds_gbp": 49.82,
+   "live_deals": 5,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2026-03",
+   "gp_gbp": 191.51,
+   "vouchers_sold": 38,
+   "refunds_gbp": 13.11,
+   "live_deals": 5,
+   "sold_out_events": 3
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2026-04",
+   "gp_gbp": 743.11,
+   "vouchers_sold": 155,
+   "refunds_gbp": 57.3,
+   "live_deals": 5,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2026-05",
+   "gp_gbp": 465.64,
+   "vouchers_sold": 92,
+   "refunds_gbp": 29.05,
+   "live_deals": 5,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2026-06",
+   "gp_gbp": 948.62,
+   "vouchers_sold": 182,
+   "refunds_gbp": 54.78,
+   "live_deals": 5,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2026-07",
+   "gp_gbp": 694.53,
+   "vouchers_sold": 133,
+   "refunds_gbp": 49.39,
+   "live_deals": 5,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2026-08",
+   "gp_gbp": 485.03,
+   "vouchers_sold": 96,
+   "refunds_gbp": 43.36,
+   "live_deals": 5,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2026-09",
+   "gp_gbp": 590.7,
+   "vouchers_sold": 116,
+   "refunds_gbp": 38.4,
+   "live_deals": 5,
+   "sold_out_events": 4
+  },
+  {
+   "merchant_id": "M11571",
+   "month": "2026-10",
+   "gp_gbp": 436.35,
+   "vouchers_sold": 90,
+   "refunds_gbp": 30.1,
+   "live_deals": 5,
+   "sold_out_events": 3
+  }
+ ],
+ "M11893": [
+  {
+   "merchant_id": "M11893",
+   "month": "2025-05",
+   "gp_gbp": 371.6,
+   "vouchers_sold": 75,
+   "refunds_gbp": 33.1,
+   "live_deals": 4,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2025-06",
+   "gp_gbp": 624.39,
+   "vouchers_sold": 122,
+   "refunds_gbp": 25.86,
+   "live_deals": 4,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2025-07",
+   "gp_gbp": 324.71,
+   "vouchers_sold": 62,
+   "refunds_gbp": 23.93,
+   "live_deals": 4,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2025-08",
+   "gp_gbp": 411,
+   "vouchers_sold": 83,
+   "refunds_gbp": 29.55,
+   "live_deals": 4,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2025-09",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2025-10",
+   "gp_gbp": 877.53,
+   "vouchers_sold": 178,
+   "refunds_gbp": 68.41,
+   "live_deals": 4,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2025-11",
+   "gp_gbp": 409.64,
+   "vouchers_sold": 79,
+   "refunds_gbp": 34.69,
+   "live_deals": 4,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2025-12",
+   "gp_gbp": 665.1,
+   "vouchers_sold": 129,
+   "refunds_gbp": 41.24,
+   "live_deals": 4,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2026-01",
+   "gp_gbp": 700.01,
+   "vouchers_sold": 142,
+   "refunds_gbp": 30.34,
+   "live_deals": 4,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2026-02",
+   "gp_gbp": 698.79,
+   "vouchers_sold": 138,
+   "refunds_gbp": 37.24,
+   "live_deals": 4,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2026-03",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2026-04",
+   "gp_gbp": 657.41,
+   "vouchers_sold": 131,
+   "refunds_gbp": 29.73,
+   "live_deals": 4,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2026-05",
+   "gp_gbp": 311.55,
+   "vouchers_sold": 62,
+   "refunds_gbp": 11.76,
+   "live_deals": 4,
+   "sold_out_events": 4
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2026-06",
+   "gp_gbp": 787.95,
+   "vouchers_sold": 149,
+   "refunds_gbp": 70.66,
+   "live_deals": 4,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2026-07",
+   "gp_gbp": 297.52,
+   "vouchers_sold": 60,
+   "refunds_gbp": 19.04,
+   "live_deals": 4,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2026-08",
+   "gp_gbp": 188.02,
+   "vouchers_sold": 35,
+   "refunds_gbp": 8.67,
+   "live_deals": 4,
+   "sold_out_events": 2
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2026-09",
+   "gp_gbp": 426.82,
+   "vouchers_sold": 81,
+   "refunds_gbp": 20.33,
+   "live_deals": 4,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M11893",
+   "month": "2026-10",
+   "gp_gbp": 818.83,
+   "vouchers_sold": 159,
+   "refunds_gbp": 48.27,
+   "live_deals": 4,
+   "sold_out_events": 1
+  }
+ ],
+ "M12820": [
+  {
+   "merchant_id": "M12820",
+   "month": "2025-05",
+   "gp_gbp": 0,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0,
+   "live_deals": 0,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2025-06",
+   "gp_gbp": 8.04,
+   "vouchers_sold": 1,
+   "refunds_gbp": 0.49,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2025-07",
+   "gp_gbp": 17.96,
+   "vouchers_sold": 3,
+   "refunds_gbp": 1.59,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2025-08",
+   "gp_gbp": 9.9,
+   "vouchers_sold": 1,
+   "refunds_gbp": 0.74,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2025-09",
+   "gp_gbp": 12,
+   "vouchers_sold": 2,
+   "refunds_gbp": 0.56,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2025-10",
+   "gp_gbp": 21.17,
+   "vouchers_sold": 4,
+   "refunds_gbp": 1.83,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2025-11",
+   "gp_gbp": 21.83,
+   "vouchers_sold": 4,
+   "refunds_gbp": 1.06,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2025-12",
+   "gp_gbp": 22.23,
+   "vouchers_sold": 4,
+   "refunds_gbp": 1.43,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2026-01",
+   "gp_gbp": 13,
+   "vouchers_sold": 2,
+   "refunds_gbp": 0.86,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2026-02",
+   "gp_gbp": 12.17,
+   "vouchers_sold": 2,
+   "refunds_gbp": 1.08,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2026-03",
+   "gp_gbp": 18.02,
+   "vouchers_sold": 3,
+   "refunds_gbp": 1.18,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2026-04",
+   "gp_gbp": 21.98,
+   "vouchers_sold": 4,
+   "refunds_gbp": 1.25,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2026-05",
+   "gp_gbp": 13.83,
+   "vouchers_sold": 2,
+   "refunds_gbp": 0.91,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2026-06",
+   "gp_gbp": 20.74,
+   "vouchers_sold": 4,
+   "refunds_gbp": 1.93,
+   "live_deals": 1,
+   "sold_out_events": 0
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2026-07",
+   "gp_gbp": 5.69,
+   "vouchers_sold": 1,
+   "refunds_gbp": 0.33,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2026-08",
+   "gp_gbp": 2.45,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0.1,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2026-09",
+   "gp_gbp": 3.58,
+   "vouchers_sold": 0,
+   "refunds_gbp": 0.24,
+   "live_deals": 1,
+   "sold_out_events": 1
+  },
+  {
+   "merchant_id": "M12820",
+   "month": "2026-10",
+   "gp_gbp": 17.04,
+   "vouchers_sold": 3,
+   "refunds_gbp": 1.3,
+   "live_deals": 1,
+   "sold_out_events": 0
+  }
+ ]
+}

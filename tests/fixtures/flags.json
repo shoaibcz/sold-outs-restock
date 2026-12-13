@@ -1,0 +1,8 @@
+{
+ "M11571": {"merchant_id": "M11571", "flags": [
+  {"flag": "capacity_limit", "id": "FIXTURE-N1", "quote": "kitchen is flat out, keep the cap small please", "why": "Fixture: says they can't take many more covers.", "source": "rep note", "date": "2026-10-02"}
+ ], "dropped": [], "n_texts": 1, "error": null},
+ "M11395": {"merchant_id": "M11395", "flags": [
+  {"flag": "happy_to_raise", "id": "FIXTURE-R1", "quote": "yes top up whenever it sells out", "why": "Fixture: standing OK to top up.", "source": "merchant reply", "date": "2026-09-14"}
+ ], "dropped": [], "n_texts": 1, "error": null}
+}

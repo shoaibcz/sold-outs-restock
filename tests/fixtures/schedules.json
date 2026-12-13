@@ -1,0 +1,55 @@
+{
+ "M10048": [],
+ "M10168": [],
+ "M10240": [],
+ "M10444": [],
+ "M10658": [],
+ "M10703": [
+  {
+   "schedule_id": "AR-00496",
+   "deal_id": "D10703-1",
+   "merchant_id": "M10703",
+   "start_date": "2024-07-26",
+   "end_date": null,
+   "cadence": "monthly",
+   "top_up_qty": 7,
+   "created_by": "merchant_ops"
+  }
+ ],
+ "M11287": [],
+ "M11395": [],
+ "M11571": [],
+ "M11893": [
+  {
+   "schedule_id": "AR-01340",
+   "deal_id": "D11893-1",
+   "merchant_id": "M11893",
+   "start_date": "2025-03-30",
+   "end_date": null,
+   "cadence": "weekly",
+   "top_up_qty": 19,
+   "created_by": "merchant_ops"
+  },
+  {
+   "schedule_id": "AR-01341",
+   "deal_id": "D11893-2",
+   "merchant_id": "M11893",
+   "start_date": "2024-05-08",
+   "end_date": "2025-03-26",
+   "cadence": "monthly",
+   "top_up_qty": 24,
+   "created_by": "merchant_ops"
+  },
+  {
+   "schedule_id": "AR-01342",
+   "deal_id": "D11893-3",
+   "merchant_id": "M11893",
+   "start_date": "2024-12-07",
+   "end_date": "2025-05-18",
+   "cadence": "weekly",
+   "top_up_qty": 22,
+   "created_by": "merchant_ops"
+  }
+ ],
+ "M12820": []
+}
