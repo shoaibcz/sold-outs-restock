@@ -97,7 +97,7 @@
 
   // ---- shared pieces
   function topbar(title, backTo, bare) {
-    return '<div class="bar"><button class="circ" aria-label="Back" data-act="go" data-to="' + backTo + '">' + ic('back') + '</button>' +
+    return '<div class="bar">' + (backTo ? '<button class="circ" aria-label="Back" data-act="go" data-to="' + backTo + '">' + ic('back') + '</button>' : '<span class="circ" style="visibility:hidden" aria-hidden="true"></span>') +
       '<h1>' + esc(title) + '</h1>' + (bare ? '<span class="circ" style="visibility:hidden" aria-hidden="true"></span>' : '<button class="circ" aria-label="More options" data-act="menu">' + ic('more') + '</button>') + '</div>';
   }
   function anim(view) { return calm || prev.view === view ? '' : (view === 'detail' ? ' push' : ' fade'); }
@@ -171,7 +171,7 @@
   }
   function list() {
     var all = cards(), waiting = todo().reduce(function (t, c) { return t + c.value; }, 0);
-    return '<div class="screen' + anim('list') + '">' + topbar('Merchants', 'home') +
+    return '<div class="screen' + anim('list') + '">' + topbar('Merchants', '') +
       '<div class="search"><label><span aria-hidden="true">' + ic('search', 20) + '</span><input type="search" id="q" aria-label="Search merchants" placeholder="Search merchants or deals" value="' + esc(S.query) + '"></label>' +
       '<button class="circ dark" aria-label="Sort and filter" data-act="filtersheet">' + ic('filter') + '</button></div>' +
       '<div class="tiles"><div class="tile"><div class="l">Sold out</div><div class="n">' + all.length + '</div></div>' +
@@ -219,14 +219,14 @@
 
   function doneV() {
     var l = done();
-    return '<div class="screen' + anim('done') + '">' + topbar('Done Today', 'home') +
+    return '<div class="screen' + anim('done') + '">' + topbar('Done Today', '') +
       (l.length ? l.map(function (c) {
         return '<button class="doneitem" data-act="open" data-id="' + esc(c.id) + '"><span class="w">' + esc(c.name) + '</span><span class="pill">' + esc(c.status) + '</span></button>';
       }).join('') : '<div class="empty">No calls logged yet.</div>') + '</div>';
   }
   function results() {
     var agreed = done().filter(function (c) { return c.status === 'Agreed'; }).length;
-    return '<div class="screen' + anim('results') + '">' + topbar('Results', 'home') +
+    return '<div class="screen' + anim('results') + '">' + topbar('Results', '') +
       '<div class="grid2"><div class="stat"><div class="n" style="margin-top:0">' + done().length + '</div><div class="l">Calls made</div></div>' +
       '<div class="stat"><div class="n" style="margin-top:0">' + agreed + '</div><div class="l">Agreed</div></div></div>' +
       '<div class="card"><h2 style="font-size:17px;font-weight:500">Measured result</h2><p class="muted" style="margin-top:8px;line-height:1.5">' +
@@ -235,7 +235,7 @@
   }
   function meV() {
     var reps = [{ id: '', name: 'All reps' }].concat(S.data.reps);
-    return '<div class="screen' + anim('me') + '">' + topbar('Who is calling?', 'home', true) + reps.map(function (r) {
+    return '<div class="screen' + anim('me') + '">' + topbar('Who is calling?', '', true) + reps.map(function (r) {
       return '<button class="rep" data-act="pickrep" data-id="' + esc(r.id) + '" aria-pressed="' + (S.rep === r.id) + '">' + esc(r.name) + '</button>';
     }).join('') + '</div>';
   }
