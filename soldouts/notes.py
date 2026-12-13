@@ -22,6 +22,7 @@ FLAGS = {
     "happy_to_raise": "merchant has said yes to raising the cap, or gave standing OK to top up",
     "self_serves": "merchant raises the cap themselves (Deal Alert link, replies 'yes top up') without needing a call",
     "prefers_no_call": "merchant prefers email, asked not to be called, or is away / unreachable for a while",
+    "rep_said_leave": "a rep note where the rep states their own decision to leave it / not raise / not call (e.g. 'full. leave.', 'not raising, leave till Jan'). Not a description of the place",
     "service_problems": "customers report cancellations, double bookings, no answer, or ask for refunds because they couldn't book",
 }
 SOURCES = [  # file, id column, text column, label
@@ -83,13 +84,22 @@ def load_items(data_dir, merchant_ids, since="2025-06-01", per_source=25):
     return out
 
 
-def build_prompt(merchant_id, items):
+def build_prompt(merchant_id, items, category=""):
     lines = "\n".join(f"[{x['id']}] ({x['source']}, {x['date']}){' [cut off]' if x['truncated'] else ''} {x['text']}"
                       for x in items)
     flag_list = "\n".join(f"- {k}: {v}" for k, v in FLAGS.items())
     return f"""You help a sales team decide which sold-out deals are worth a phone call.
 Below is free text about one merchant ({merchant_id}): rep call notes, the merchant's replies to automated
 sold-out emails, customer reviews and refund reasons. Rep notes are terse and full of abbreviations.
+
+Merchant category: {category or "unknown"}.
+
+Read carefully:
+- Being full or booked for a specific period (e.g. "full over Christmas") is NOT capacity_limit. Only flag
+  capacity_limit when they can't take more customers in general (staff, rooms, diary).
+- For Food & Drink (restaurants), "full" or "packed" usually means busy and doing well, not a limit.
+- Out-of-office auto-replies are not prefers_no_call.
+- A rep describing the place ("1 rooms", "auto top up") is not rep_said_leave; only the rep's own decision is.
 
 Flag only what the text clearly supports. Possible flags:
 {flag_list}
@@ -157,11 +167,11 @@ class GatewayLLM:
         raise RuntimeError("gateway kept failing")
 
 
-def read_merchant(merchant_id, items, llm):
+def read_merchant(merchant_id, items, llm, category=""):
     if not items:
         return {"merchant_id": merchant_id, "flags": [], "dropped": [], "n_texts": 0, "error": None}
     try:
-        raw, error = parse_json(llm(build_prompt(merchant_id, items))).get("flags", []), None
+        raw, error = parse_json(llm(build_prompt(merchant_id, items, category))).get("flags", []), None
     except Exception as e:  # one bad merchant must not stop the batch
         raw, error = [], str(e)
     kept, dropped = verify(raw, items)
@@ -179,11 +189,16 @@ def main(argv=None):
     out_path = Path(a.out)
     done = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
     items = load_items(a.data, ids)
+    cats = {}
+    mpath = Path(a.data) / "merchants.csv"
+    if mpath.exists():
+        with open(mpath, newline="", encoding="utf-8") as f:
+            cats = {r["merchant_id"]: r["category"] for r in csv.DictReader(f)}
     llm = GatewayLLM(a.model)
     for i, m in enumerate(ids):
         if m in done and not done[m].get("error"):
             continue
-        done[m] = read_merchant(m, items.get(m, []), llm)
+        done[m] = read_merchant(m, items.get(m, []), llm, cats.get(m, ""))
         print(f"{i + 1}/{len(ids)} {m}: {[f['flag'] for f in done[m]['flags']]}", file=sys.stderr)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(done, indent=1, ensure_ascii=False), encoding="utf-8")

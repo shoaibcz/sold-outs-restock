@@ -193,14 +193,17 @@ if __name__ == "__main__":
 
 
 class FlagAgeTest(unittest.TestCase):
-    def _card(self, date, flag="capacity_limit", source="merchant reply"):
+    def _card(self, date, flag="capacity_limit", source="merchant reply", category="Health & Beauty"):
         from soldouts.today import build_card
-        row = {"merchant_id": "MX", "deal_id": "DX-1", "size_band": "A", "do_not_contact": False}
+        row = {"merchant_id": "MX", "deal_id": "DX-1", "size_band": "A", "do_not_contact": False,
+               "category": category}
         flags = {"MX": {"flags": [{"flag": flag, "quote": "booked solid", "date": date, "source": source}]}}
         return build_card(row, "2026-11-10", {}, {}, flags)
 
     def test_recent_capacity_flag_changes_advice(self):
-        self.assertEqual(self._card("2026-09-01")["action"], "check_capacity")
+        c = self._card("2026-09-01")
+        self.assertEqual(c["action"], "skip")  # Renee: merchant said full -> leave
+        self.assertIn("Merchant said", c["why"])
 
     def test_old_capacity_flag_is_shown_but_does_not_change_advice(self):
         c = self._card("2025-01-01")
@@ -217,3 +220,18 @@ class FlagAgeTest(unittest.TestCase):
         c = self._card("2026-09-01", source="rep note")
         self.assertEqual(c["action"], "call")
         self.assertEqual(len(c["flags"]), 1)
+
+
+    def test_recent_rep_call_to_leave_counts(self):
+        c = self._card("2026-10-01", flag="rep_said_leave", source="rep note")
+        self.assertEqual(c["action"], "skip")
+        self.assertIn("Rep's own call", c["why"])
+
+    def test_old_rep_call_to_leave_does_not(self):
+        self.assertEqual(self._card("2026-05-01", flag="rep_said_leave", source="rep note")["action"], "call")
+
+
+    def test_full_at_a_restaurant_means_busy_not_a_limit(self):
+        c = self._card("2026-09-01", category="Food & Drink")
+        self.assertEqual(c["action"], "call")
+        self.assertEqual(len(c["flags"]), 1)  # still shown

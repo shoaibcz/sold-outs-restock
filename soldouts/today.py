@@ -66,10 +66,14 @@ DECIDING_SOURCES = ("merchant reply",)
 FLAG_MAX_AGE_DAYS = 270  # older flags are shown but don't change today's advice
 
 
-def _recent(d, on):
+REP_CALL_MAX_AGE_DAYS = 90
+FULL_MEANS_BUSY_CATEGORIES = ("Food & Drink",)
+
+
+def _recent(d, on, max_age=FLAG_MAX_AGE_DAYS):
     try:
         on_d = on if isinstance(on, date) else _day(on)
-        return (on_d - _day(d)).days <= FLAG_MAX_AGE_DAYS
+        return (on_d - _day(d)).days <= max_age
     except Exception:
         return False
 
@@ -83,9 +87,22 @@ def build_card(row, on, schedules, months, flags, mark=None):
     # Checked with Renee Walsh (results/renee_check.json): flags were right when the merchant
     # said it in their own words, wrong 4/4 times when taken from rep shorthand. So only a
     # merchant's own recent reply changes the advice; everything else is shown, not acted on.
-    capacity = any(f["flag"] in CAPACITY_FLAGS and f.get("source") in DECIDING_SOURCES for f in recent)
+    capacity = any(f["flag"] in CAPACITY_FLAGS and f.get("source") in DECIDING_SOURCES for f in recent) \
+        and (row.get("category") or "") not in FULL_MEANS_BUSY_CATEGORIES
+    # Renee: "when i write full. leave. i mean it" but "older ones are out of date". So a rep's
+    # explicit call counts too, for 90 days. Descriptions of the place never decide.
+    leave = [f for f in fl if f["flag"] == "rep_said_leave" and _recent(f.get("date"), on, REP_CALL_MAX_AGE_DAYS)]
     v = value(row.get("size_band"), auto, do_not_contact=bool(row.get("do_not_contact")),
               capacity_flag=capacity, merchant_refund_share=share)
+    # Renee: "full over xmas isnt the same as full full. marcus's lot write full and mean send
+    # more. theyre restaurants". So "full" only decides outside Food & Drink.
+    full_means_limit = (row.get("category") or "") not in FULL_MEANS_BUSY_CATEGORIES
+    said_full = [f for f in recent if f["flag"] == "capacity_limit" and f.get("source") in DECIDING_SOURCES
+                 and full_means_limit]
+    if said_full and v.action in ("call", "check_capacity"):
+        v.action, v.why = "skip", f"Merchant said: \"{said_full[0]['quote']}\" ({said_full[0]['date']})."
+    elif leave and v.action in ("call", "check_capacity"):
+        v.action, v.why = "skip", f"Rep's own call: \"{leave[0]['quote']}\" ({leave[0]['date']})."
     if v.action in ("call", "check_capacity") and any(f["flag"] == "prefers_no_call" for f in recent):
         v.why += " They prefer not to be rung: text or email first."
     return {
