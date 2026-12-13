@@ -4,3 +4,5 @@ __pycache__/
 data/raw/
 *.pkl
 .cache/
+results/flag_answers.json
+results/rep_notes.json

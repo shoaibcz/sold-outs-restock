@@ -105,33 +105,6 @@ class CardsTest(unittest.TestCase):
         self.assertFalse(next(c for c in cards if c["deal_id"] == "D11893-2")["auto_replenish"])  # ended 2025
 
 
-class HtmlTest(unittest.TestCase):
-    def test_everything_is_escaped(self):
-        evil = '<script>alert("x")</script>'
-        r = row("M1", "A", name=evil)
-        r["deal_name"] = "Fish & <b>Chips</b>"
-        flags = {"M1": {"flags": [{"flag": "capacity_limit", "quote": "\"><img src=x onerror=1>",
-                                   "source": "rep note", "date": "2026-10-01", "why": "<i>w</i>"}]}}
-        marks = {"M1": {"merchant_id": "M1", "mark": "other", "reason": "<script>bad()</script>", "marked_by": "R1"}}
-        cards = build_cards({"date": TODAY, "data": [r]}, {}, {}, flags, marks)
-        page = app.render_page(cards, {"R10": "<b>rep</b>"}, "", {"date": TODAY})
-        self.assertNotIn("<script>", page)
-        self.assertNotIn("<img", page)
-        self.assertNotIn("<b>", page)
-        self.assertIn("&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;", page)
-        self.assertIn("Fish &amp; &lt;b&gt;Chips&lt;/b&gt;", page)
-
-    def test_rep_filter_and_badges(self):
-        today = {"date": TODAY, "data": [row("M1", "A", rep="R1"), row("M2", "D", rep="R2")]}
-        cards = build_cards(today, {}, {}, None)
-        page = app.render_page(cards, {"R1": "One", "R2": "Two"}, "R1", today)
-        self.assertIn('id="m-M1"', page)
-        self.assertNotIn('id="m-M2"', page)
-        self.assertIn('value="R1" selected', page)
-        self.assertIn(">Call<", page)
-        self.assertIn(app.FOOTER, page)
-
-
 class FakeResp:
     def __init__(self, body):
         self.body = body
@@ -176,54 +149,92 @@ class MarkRequestTest(unittest.TestCase):
     def test_payload_helper(self):
         self.assertEqual(mark_payload("closed", "shut", "r1"), {"mark": "closed", "reason": "shut", "marked_by": "R1"})
 
-    def test_app_mark_flow_offline(self):
-        a = app.App(OfflineClient(FIX), FIX / "flags.json")
-        status, headers = a.mark({"merchant_id": ["M11571"], "mark": ["small_raise_only"],
-                                  "reason": ["kitchen full"], "marked_by": ["R18"], "rep": ["R18"]})
-        self.assertEqual(status, 303)
-        self.assertIn("#m-M11571", headers["Location"])
-        status, page = a.page("R18")
-        self.assertIn("small_raise_only</strong> by R18", page)
-        status, page = a.mark({"merchant_id": ["M11571"], "mark": ["nope"], "reason": ["x"], "marked_by": ["R1"]})
-        self.assertIn("Mark not saved", page)
 
-    def test_unread_merchant_is_not_shown_as_having_no_notes(self):
-        a = app.App(OfflineClient(FIX), FIX / "flags.json")
-        status, page = a.page("R18")
-        self.assertNotIn("No notes yet", page)
-        self.assertTrue("Notes not read yet" in page or "Nothing in the notes" in page or "Latest note" in page)
-        flags = json.loads((FIX / "flags.json").read_text(encoding="utf-8"))
+class ApiTest(unittest.TestCase):
+    MID = "M11571"
 
-    def test_done_rows_and_prev_next_links(self):
-        client = OfflineClient(FIX)
-        a = app.App(client, FIX / "flags.json")
-        a.mark({"merchant_id": ["M11571"], "outcome": ["no_answer"], "marked_by": ["R18"], "rep": ["R18"]})
-        status, page = a.page("R18")
-        self.assertIn('class="row done"', page)
-        self.assertNotIn('class="pn"', page)  # one merchant for this rep: nothing to step to
-        status, everyone = a.page("")
-        self.assertIn('class="pn"', everyone)
-        self.assertNotIn('class="row done"', app.App(OfflineClient(FIX), FIX / "flags.json").page("R18")[1])
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.client = OfflineClient(FIX)
+        self.a = app.App(self.client, FIX / "flags.json", self.tmp.name)
 
-    def test_one_tap_outcome_and_undo_offline(self):
-        client = OfflineClient(FIX)
-        a = app.App(client, FIX / "flags.json")
-        status, headers = a.mark({"merchant_id": ["M11571"], "outcome": ["raised"], "marked_by": ["R18"], "rep": ["R18"]})
-        self.assertEqual(status, 303)
-        self.assertEqual((client.marks()["M11571"]["mark"], client.marks()["M11571"]["reason"]), ("other", "Raised the cap"))
-        status, page = a.page("R18")
-        self.assertIn("Saved: Raised the cap", page)
-        a.mark({"merchant_id": ["M11571"], "outcome": ["dont_contact"], "marked_by": ["R18"]})
-        self.assertEqual(client.marks()["M11571"]["mark"], "no_call")
-        status, page = a.mark({"merchant_id": ["M11571"], "outcome": ["delete_everything"], "marked_by": ["R18"]})
-        self.assertIn("unknown outcome", page)
-        status, headers = a.unmark({"merchant_id": ["M11571"], "rep": ["R18"]})
-        self.assertEqual(status, 303)
-        self.assertNotIn("M11571", client.marks())
+    def card(self):
+        return next(c for c in self.a.cards()["cards"] if c["id"] == self.MID)
 
+    def test_cards_shape(self):
+        d = self.a.cards()
+        self.assertEqual(len(d["cards"]), len(self.client.today()["data"]))
+        self.assertEqual(d["footer"], app.FOOTER)
+        for k in ("id", "name", "deal", "value", "cap", "group", "advice", "flags", "notes", "logged", "notes_read", "rep_id"):
+            self.assertIn(k, d["cards"][0])
+        self.assertEqual(d["kinds"], list(app.NOTE_KINDS))
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_raised_needs_cap_not_below_current(self):
+        cap = int(self.card()["cap"])
+        for bad in (cap - 5, "50", None, True, 10**6):
+            with self.assertRaises(app.Refused):
+                self.a.mark({"merchant_id": self.MID, "rep": "R18", "outcome": "raised", "cap": bad})
+        self.assertNotIn(self.MID, self.client.marks())
+        self.a.mark({"merchant_id": self.MID, "rep": "R18", "outcome": "raised", "cap": cap + 20})
+        m = self.client.marks()[self.MID]
+        self.assertEqual((m["mark"], m["reason"]), ("other", f"Raised the cap to {cap + 20}"))
+        c = self.card()
+        self.assertTrue(c["logged"])
+        self.assertEqual(c["status"], "Agreed")
+        self.assertEqual(c["agreed_cap"], cap + 20)
+
+    def test_outcomes_and_undo(self):
+        self.a.mark({"merchant_id": self.MID, "rep": "R18", "outcome": "said_no"})
+        self.assertEqual(self.client.marks()[self.MID]["reason"], "Said no")
+        self.a.mark({"merchant_id": self.MID, "rep": "R18", "outcome": "no_answer"})
+        self.assertEqual(self.client.marks()[self.MID]["reason"], "No answer")
+        self.a.mark({"merchant_id": self.MID, "rep": "R18", "outcome": "dont_contact"})
+        self.assertEqual(self.client.marks()[self.MID]["mark"], "no_call")
+        with self.assertRaises(app.Refused):
+            self.a.mark({"merchant_id": self.MID, "outcome": "delete_everything"})
+        with self.assertRaises(app.Refused):
+            self.a.mark({"merchant_id": "NOPE", "outcome": "said_no"})
+        self.a.unmark({"merchant_id": self.MID})
+        self.assertNotIn(self.MID, self.client.marks())
+        self.assertFalse(self.card()["logged"])
+
+    def test_notes(self):
+        with self.assertRaises(app.Refused):
+            self.a.note({"merchant_id": self.MID, "kind": "Gossip", "text": "x"})
+        with self.assertRaises(app.Refused):
+            self.a.note({"merchant_id": self.MID, "kind": "Can take more", "text": "   "})
+        self.a.note({"merchant_id": self.MID, "rep": "R18", "kind": "Can take more", "text": "Says rammed all week"})
+        self.assertNotIn(self.MID, self.client.marks())  # a plain note stays local
+        self.assertEqual(self.card()["notes"][0]["text"], "Says rammed all week")
+        self.a.note({"merchant_id": self.MID, "rep": "R18", "kind": "Don't contact", "text": "Asked us to stop"})
+        self.assertEqual(self.client.marks()[self.MID]["mark"], "no_call")
+
+    def test_flag_answers(self):
+        flagged = next(c for c in self.a.cards()["cards"] if c["flags"])
+        q = flagged["flags"][0]["quote"]
+        with self.assertRaises(app.Refused):
+            self.a.answer({"merchant_id": flagged["id"], "quote": q, "answer": "maybe"})
+        with self.assertRaises(app.Refused):
+            self.a.answer({"merchant_id": flagged["id"], "quote": "not a real quote", "answer": "yes"})
+        self.a.answer({"merchant_id": flagged["id"], "quote": q, "answer": "no"})
+        again = next(c for c in self.a.cards()["cards"] if c["id"] == flagged["id"])
+        self.assertEqual(again["flags"][0]["answer"], "no")
+
+    def test_text_is_not_html_escaped_by_the_server(self):
+        # escaping is done once, in the browser (esc() in web/app.js); the API returns plain text
+        evil = "<script>x</script>"
+        r = row("M1", "A", name=evil)
+        cards = build_cards({"date": TODAY, "data": [r]}, {}, {}, None)
+        self.assertEqual(app.card_json(cards[0], {}, {})["name"], evil)
+
+    def test_static_files_and_escaping_helper_exist(self):
+        for f in ("index.html", "app.css", "app.js"):
+            self.assertTrue((app.WEB / f).is_file(), f)
+        js = (app.WEB / "app.js").read_text(encoding="utf-8")
+        self.assertIn("function esc(", js)
+        self.assertNotIn("eval(", js)
 
 
 class FlagAgeTest(unittest.TestCase):

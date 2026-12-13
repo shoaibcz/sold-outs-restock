@@ -21,7 +21,7 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
 
 | Brief item | Where | State |
 |---|---|---|
-| 1. Rep tool on a phone | `app.py`, `soldouts/today.py`, `soldouts/api.py` | Works. Two phone screens (`screenshots/phone-list.jpg`, `phone-detail.jpg`): list with the best call next, filters and search; detail with £ and range, advice, the quotes, one-tap outcomes after the call, Undo, and a note for next time (sandbox marks). |
+| 1. Rep tool on a phone | `app.py`, `web/` (index.html, app.css, app.js), `soldouts/today.py`, `soldouts/api.py` | Works. A phone-first single page built from the Gold design: Home (next call), Merchants (search, advice filters, priority bars), merchant detail (£ and range, advice, latest quote with Yes/No, timeline), Done today, Results, choose-rep. Outcomes after a call (Mark agreed with a new cap in steps of 5, Said no, No answer, Don't call) with Undo; notes for next time. Screens in `screenshots/`. |
 | 2. Reads the notes, checked against a rep | `soldouts/notes.py`, `results/flags.json`, `results/renee_check.json` | Ran on 151 merchants (today's + Renee Walsh's book), twice (prompt v1, v2): $1.15 of $20 in total. Checked with Renee; rules changed twice because of her. |
 | 3. The money, in code | `soldouts/money.py`, `soldouts/params.json` | Works. Uplift − rep time − refund risk, per size band, low/mid/high. |
 | 4. Routing change | `routing/` (diff against first commit) | Works, off by default, 32 tests. Not switched on. Greg took it to review Wed 11 Nov 15:00 and agreed the 25% holdout; the owner of the nightly script is settled there. |
@@ -94,7 +94,11 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
 - The sandbox has no "call outcome" endpoint, only merchant marks. So the one-tap buttons after a call save a mark
   ("Raised the cap", "Said no", "No answer" as `other`; "Don't contact" as `no_call`), Undo deletes it, and "calls
   done" counts Call merchants that have a mark. Marks persist, so an old mark also counts as done.
-- The tool isn't hosted; it runs with one command.
+- The tool isn't hosted; it runs with one command. `app.py` is a small stdlib server: it serves `web/` and a JSON API (`GET /api/cards`; `POST /api/mark`, `/api/unmark`, `/api/note`, `/api/answer`). All money maths stays on the server; the page only draws it and escapes all text.
+- **No phone numbers in the data**, so the Call button can't dial. It shows "Calling..." with a line to dial from your own phone.
+- **"Mark agreed" records the new cap as a sandbox mark** ("Raised the cap to N", code `other`). There is no API to change the real cap, so nothing else changes.
+- The sandbox keeps one mark per merchant, so a later outcome replaces an earlier one. Plain notes and Yes/No answers on quotes are stored locally (`results/rep_notes.json`, `results/flag_answers.json`, git-ignored); only a "Don't contact" note reaches the shared mark.
+- The Results screen shows no measured uplift yet: that comes from the holdout readout (Mon 14 Jun 2027).
 
 ## What I cut, and why
 
