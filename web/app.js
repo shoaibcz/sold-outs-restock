@@ -96,9 +96,9 @@
   }
 
   // ---- shared pieces
-  function topbar(title, backTo) {
+  function topbar(title, backTo, bare) {
     return '<div class="bar"><button class="circ" aria-label="Back" data-act="go" data-to="' + backTo + '">' + ic('back') + '</button>' +
-      '<h1>' + esc(title) + '</h1><button class="circ" aria-label="More options" data-act="menu">' + ic('more') + '</button></div>';
+      '<h1>' + esc(title) + '</h1>' + (bare ? '<span class="circ" style="visibility:hidden" aria-hidden="true"></span>' : '<button class="circ" aria-label="More options" data-act="menu">' + ic('more') + '</button>') + '</div>';
   }
   function anim(view) { return calm || prev.view === view ? '' : (view === 'detail' ? ' push' : ' fade'); }
 
@@ -235,7 +235,7 @@
   }
   function meV() {
     var reps = [{ id: '', name: 'All reps' }].concat(S.data.reps);
-    return '<div class="screen' + anim('me') + '">' + topbar('Who is calling?', 'home') + reps.map(function (r) {
+    return '<div class="screen' + anim('me') + '">' + topbar('Who is calling?', 'home', true) + reps.map(function (r) {
       return '<button class="rep" data-act="pickrep" data-id="' + esc(r.id) + '" aria-pressed="' + (S.rep === r.id) + '">' + esc(r.name) + '</button>';
     }).join('') + '</div>';
   }
