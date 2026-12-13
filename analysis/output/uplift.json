@@ -1,0 +1,184 @@
+{
+  "period": [
+    "2025-10-01",
+    "2026-09-30"
+  ],
+  "bootstrap": {
+    "reps": 2000,
+    "seed": 7,
+    "level": 0.9,
+    "cluster": "merchant"
+  },
+  "memo": {
+    "weighted_diff": 11.08,
+    "by_band": {
+      "A": 17.43,
+      "B": 7.95,
+      "C": 3.48,
+      "D": 1.86
+    },
+    "annual_gbp": 345838,
+    "tasks_per_week_actual": 586
+  },
+  "fixes": {
+    "duplicates": 526,
+    "pseudo_calls": 1400,
+    "moved_to_left_alone": 814,
+    "schedule_restock30": {
+      "called": 1.0,
+      "left alone": 0.956
+    },
+    "schedule_gp": {
+      "called": 23.08,
+      "left alone": 22.61
+    }
+  },
+  "uplift_gbp": {
+    "no_schedule": {
+      "A": {
+        "mid": 14.64,
+        "low": 12.2,
+        "high": 17.02,
+        "merchants": 283,
+        "called": 3492
+      },
+      "B": {
+        "mid": 8.18,
+        "low": 6.69,
+        "high": 9.55,
+        "merchants": 533,
+        "called": 2800
+      },
+      "C": {
+        "mid": 4.09,
+        "low": 2.88,
+        "high": 5.24,
+        "merchants": 527,
+        "called": 1124
+      },
+      "D": {
+        "mid": 2.04,
+        "low": 1.02,
+        "high": 3.07,
+        "merchants": 273,
+        "called": 351
+      }
+    },
+    "schedule_running": {
+      "A": {
+        "mid": 14.56,
+        "low": 2.77,
+        "high": 27.78,
+        "merchants": 31,
+        "called": 47
+      },
+      "B": {
+        "mid": 3.23,
+        "low": 1.42,
+        "high": 5.06,
+        "merchants": 99,
+        "called": 136
+      },
+      "C": {
+        "mid": -0.14,
+        "low": -1.16,
+        "high": 0.86,
+        "merchants": 126,
+        "called": 160
+      },
+      "D": {
+        "mid": 0.94,
+        "low": 0.37,
+        "high": 1.59,
+        "merchants": 97,
+        "called": 114
+      }
+    }
+  },
+  "uplift_weighted_by_calls_no_schedule": 10.29,
+  "refund_after_big_raise": {
+    "big": 0.1438,
+    "small": 0.0608,
+    "big_median": 0.0732,
+    "big_excl_bulk_merchants": 0.1281
+  },
+  "bulk_raise": {
+    "schedules": 329,
+    "merchants": 72,
+    "share": {
+      "2025-11": {
+        "bulk": 0.081,
+        "otherA": 0.074
+      },
+      "2025-12": {
+        "bulk": 0.453,
+        "otherA": 0.083
+      },
+      "2026-01": {
+        "bulk": 0.272,
+        "otherA": 0.085
+      },
+      "2026-02": {
+        "bulk": 0.078,
+        "otherA": 0.085
+      }
+    },
+    "extra_refunds_dec_jan": 38933,
+    "nov_gp_gained": {
+      "vs Oct 2025": 7408,
+      "vs Aug-Oct 2025": 5082
+    }
+  },
+  "suppressible_per_week": 119.2,
+  "schedule_soldout_profile": {
+    "A": {
+      "share": 0.115,
+      "mean": 74.82,
+      "between_cv": 0.77,
+      "within_cv": 0.44,
+      "restock30": 0.965,
+      "merchants": 95
+    },
+    "B": {
+      "share": 0.29,
+      "mean": 24.77,
+      "between_cv": 0.51,
+      "within_cv": 0.53,
+      "restock30": 0.954,
+      "merchants": 209
+    },
+    "C": {
+      "share": 0.342,
+      "mean": 14.5,
+      "between_cv": 0.72,
+      "within_cv": 0.49,
+      "restock30": 0.961,
+      "merchants": 403
+    },
+    "D": {
+      "share": 0.253,
+      "mean": 7.94,
+      "between_cv": 0.64,
+      "within_cv": 0.42,
+      "restock30": 0.953,
+      "merchants": 431
+    }
+  },
+  "value": {
+    "switch_gbp_per_year": [
+      14494,
+      62920
+    ],
+    "slots_per_week": 107.3,
+    "connect_rate_ab": 0.72,
+    "suppression_cost_ub_per_task": 1.83,
+    "memo_same_formula_corrected": [
+      158861,
+      234355
+    ],
+    "memo_incremental_corrected": [
+      15192,
+      36338
+    ]
+  }
+}
