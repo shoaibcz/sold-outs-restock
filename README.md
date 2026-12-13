@@ -24,7 +24,7 @@ Numbers behind every claim below: `python analysis/estimate.py --data <data-pack
 | 1. Rep tool on a phone | `app.py`, `soldouts/today.py`, `soldouts/api.py` | Works. Two phone screens (`screenshots/phone-list.jpg`, `phone-detail.jpg`): list with the best call next, filters and search; detail with £ and range, advice, the quotes, one-tap outcomes after the call, Undo, and a note for next time (sandbox marks). |
 | 2. Reads the notes, checked against a rep | `soldouts/notes.py`, `results/flags.json`, `results/renee_check.json` | Ran on 151 merchants (today's + Renee Walsh's book), twice (prompt v1, v2): $1.15 of $20 in total. Checked with Renee; rules changed twice because of her. |
 | 3. The money, in code | `soldouts/money.py`, `soldouts/params.json` | Works. Uplift − rep time − refund risk, per size band, low/mid/high. |
-| 4. Routing change | `routing/` (diff against first commit) | Works, off by default, 31 tests. Not switched on. Greg took it to review Wed 11 Nov 15:00 and agreed the 25% holdout; the owner of the nightly script is settled there. |
+| 4. Routing change | `routing/` (diff against first commit) | Works, off by default, 32 tests. Not switched on. Greg took it to review Wed 11 Nov 15:00 and agreed the 25% holdout; the owner of the nightly script is settled there. |
 | 5. How we'll know | `measure/readout.py`, `measure/PLAN.md` | Script + simulated power check. Real readout Mon 14 Jun 2027. |
 | 6. Repo, tests, README | here | 30+ commits, ~70 tests. |
 | 7. AI sessions | handed in separately | |
