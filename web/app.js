@@ -47,7 +47,7 @@
   }
 
   var S = { data: null, loaded: 0, mode: 'loading', filter: 'All', query: '', rep: lsGet('rep') || '',
-            sheet: '', kind: 'Can take more', draft: '', cap: 0, noteFor: null, calling: null, toast: null, sheetErr: '', busy: false };
+            sort: 'value', hideDone: false, sheet: '', kind: 'Can take more', draft: '', cap: 0, noteFor: null, calling: null, toast: null, sheetErr: '', busy: false };
   var prev = { view: null, sheet: '' };
   var toastTimer = null;
 
@@ -98,7 +98,7 @@
   // ---- shared pieces
   function topbar(title, backTo) {
     return '<div class="bar"><button class="circ" aria-label="Back" data-act="go" data-to="' + backTo + '">' + ic('back') + '</button>' +
-      '<h1>' + esc(title) + '</h1><button class="circ" aria-label="Choose rep" data-act="go" data-to="me">' + ic('more') + '</button></div>';
+      '<h1>' + esc(title) + '</h1><button class="circ" aria-label="More options" data-act="menu">' + ic('more') + '</button></div>';
   }
   function anim(view) { return calm || prev.view === view ? '' : (view === 'detail' ? ' push' : ' fade'); }
 
@@ -142,14 +142,20 @@
       return '<button class="chip" data-act="filter" data-f="' + esc(n) + '" aria-pressed="' + on + '">' + esc(n) + '<b>' + k + '</b></button>';
     }).join('');
   }
+  var SORTS = { value: 'Value', time: 'Sold out time', name: 'Name' };
   function pressChips() {
     [].forEach.call(document.querySelectorAll('#chips .chip'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === S.filter)); });
   }
-  function mlist() {
+  function visible() {
     var q = S.query.trim().toLowerCase();
     var l = cards().filter(function (c) {
       return (S.filter === 'All' || c.group === S.filter) && (c.name + ' ' + c.city + ' ' + c.deal).toLowerCase().indexOf(q) >= 0;
-    }).sort(byValue);
+    }).filter(function (c) { return !(S.hideDone && c.logged); }).sort(S.sort === 'name' ? function (a, b) { return a.name.localeCompare(b.name); } : S.sort === 'time' ? function (a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; } : byValue);
+    return l;
+  }
+  function mlistCount() { return visible().length; }
+  function mlist() {
+    var l = visible();
     if (!l.length) return '<div class="empty" role="status">Nothing matches. Try another filter or rep.</div>';
     return l.map(function (c) {
       var p = pct(c);
@@ -167,11 +173,11 @@
     var all = cards(), waiting = todo().reduce(function (t, c) { return t + c.value; }, 0);
     return '<div class="screen' + anim('list') + '">' + topbar('Merchants', 'home') +
       '<div class="search"><label><span aria-hidden="true">' + ic('search', 20) + '</span><input type="search" id="q" aria-label="Search merchants" placeholder="Search merchants or deals" value="' + esc(S.query) + '"></label>' +
-      '<button class="circ dark" aria-label="Clear filters" data-act="clear">' + ic('filter') + '</button></div>' +
+      '<button class="circ dark" aria-label="Sort and filter" data-act="filtersheet">' + ic('filter') + '</button></div>' +
       '<div class="tiles"><div class="tile"><div class="l">Sold out</div><div class="n">' + all.length + '</div></div>' +
       '<div class="tile gold"><div class="l">Waiting</div><div class="n">' + esc(money(waiting)) + '</div></div>' +
       '<div class="tile"><div class="l">Done</div><div class="n">' + done().length + '</div></div></div>' +
-      '<div class="sect"><h2>Filter by Advice</h2><span>Sort: Value</span></div>' +
+      '<div class="sect"><h2>Filter by Advice</h2><span>Sort: ' + esc(SORTS[S.sort]) + '</span></div>' +
       '<div class="chips" id="chips">' + chipsHtml() + '</div><div id="mlist">' + mlist() + '</div></div>';
   }
 
@@ -263,6 +269,18 @@
         '<input type="text" id="draft" aria-label="Note" placeholder="What did you learn?" maxlength="500" value="' + esc(S.draft) + '">' +
         (S.sheetErr ? '<p class="formerr" role="alert">' + esc(S.sheetErr) + '</p>' : '') +
         '<div class="btns"><button class="btn gold big" data-act="savenote"' + (S.busy ? ' disabled' : '') + '>Save note</button><button class="btn out big" data-act="close">Cancel</button></div></div></div>';
+    }
+    if (S.sheet === 'filter') {
+      return '<div class="scrim" data-act="scrim"><div class="sheet' + cls + '" role="dialog" aria-label="Sort and filter"><h2>Sort and filter</h2>' +
+        '<div class="kinds">' + Object.keys(SORTS).map(function (k) { return '<button class="kind" data-act="sort" data-k="' + k + '" aria-pressed="' + (S.sort === k) + '">' + esc(SORTS[k]) + '</button>'; }).join('') + '</div>' +
+        '<div class="kinds"><button class="kind" data-act="hidedone" aria-pressed="' + S.hideDone + '">Hide merchants already called</button></div>' +
+        '<div class="btns"><button class="btn gold big" data-act="close">Show ' + mlistCount() + ' merchants</button><button class="btn out big" data-act="clear">Reset</button></div></div></div>';
+    }
+    if (S.sheet === 'menu') {
+      return '<div class="scrim" data-act="scrim"><div class="sheet' + cls + '" role="dialog" aria-label="Options"><h2>Options</h2>' +
+        '<button class="rep" data-act="go" data-to="me">Choose who is calling' + (repName() ? ' (' + esc(repName()) + ')' : '') + '</button>' +
+        '<button class="rep" data-act="refresh">Refresh the list</button>' +
+        '<button class="rep" data-act="close">Close</button></div></div>';
     }
     if (S.sheet === 'cap') {
       c = find(route().id);
@@ -361,7 +379,12 @@
       case 'callnow': S.calling = id; openMerchant(id); break;
       case 'call': S.calling = S.calling === id ? null : id; render(); break;
       case 'filter': S.filter = t.dataset.f; pressChips(); document.getElementById('mlist').innerHTML = mlist(); break;
-      case 'clear': S.filter = 'All'; S.query = ''; var q = document.getElementById('q'); if (q) q.value = ''; pressChips(); document.getElementById('mlist').innerHTML = mlist(); break;
+      case 'filtersheet': S.sheet = 'filter'; render(); break;
+      case 'menu': S.sheet = 'menu'; render(); break;
+      case 'refresh': S.sheet = ''; load(); break;
+      case 'sort': S.sort = t.dataset.k; render(); break;
+      case 'hidedone': S.hideDone = !S.hideDone; render(); break;
+      case 'clear': S.filter = 'All'; S.query = ''; S.sort = 'value'; S.hideDone = false; render(); break;
       case 'quicknote': var n1 = todo()[0]; if (n1) { S.noteFor = n1.id; S.sheet = 'note'; S.draft = ''; S.sheetErr = ''; render(); } else say('No call to add a note to right now.'); break;
       case 'notefor': S.noteFor = id; S.sheet = 'note'; S.draft = ''; S.sheetErr = ''; render(); break;
       case 'kind': S.draft = (document.getElementById('draft') || {}).value || S.draft; S.kind = t.dataset.k; render(); break;
