@@ -5,7 +5,7 @@
 **Greg (Tue 10:31):** "A config change that removes work and touches no merchant, I can live with before Monday. One page. Small, reversible, off by default. And Hana's seen it. Bring it to tomorrow's 15:00. If it's agreed there it can go through Friday's gate. Keep the holdout."
 **Greg (Tue 10:44):** "Stop numbers are good. Who watches them? A name ... This is a deploy as well as a switch. It goes through Friday's gate and out before 17:00, or it waits for January. ... 25% holdout is fine. June is a long time to wait for an answer, though. Who runs the script we'll settle at 15:00 with Hana in the room."
 **Greg (Tue 10:54):** "That's a page I can take to tomorrow. Nothing missing. Freeze: switching it off is allowed. Off is the safe direction. If a number trips, it goes off that day and you tell me in writing, same as you'd want from me. Review at 15:00, script owner settled there, then Friday's gate. If it clears both, it goes on."
-**Status:** on the agenda for Wed 15:00. Agreed so far: bring it to review, 25% holdout, switching off during the freeze is allowed (same day, tell Greg in writing). Not yet agreed: switching it on; the switch stays off until Greg says so in writing.
+**Status (Wed 16:13):** reviewed Wed 15:00; goes to Friday's gate, 11:00 (Greg: "Nothing new needed from you"). Agreed: 25% holdout, switching off during the freeze is allowed (same day, tell Greg in writing), script owner is Merchant Ops. Not yet agreed: switching it on; the switch stays off until Greg says so in writing.
 
 **Timing:** this is a deploy (routing 2.16.0) as well as a switch. It goes through Friday 13 Nov's gate and out before 17:00, or it waits for January (freeze runs to 7 Jan).
 
@@ -17,7 +17,7 @@
 - No change to caps, schedules, Deal Alerts, ranking or priors. `env_overrides.json` untouched.
 
 ## Why
-Deals with a running schedule restock within 30 days 96% of the time with no call (100% with one), same 30-day GP. ~119 such tasks a week (last 13 weeks of the data pack: sold-outs joined on deal_id to a schedule running on the sold-out date); ~107 come off lists with a 10% holdout, ~89 with 25%, ~21 rep-hours a week back to calls that pay.
+Deals with a running schedule restock within 30 days 96% of the time with no call (100% with one), same 30-day GP. ~119 such tasks a week (last 13 weeks of the data pack: sold-outs joined on deal_id to a schedule running on the sold-out date); ~107 come off lists with a 10% holdout, ~89 with 25% (the agreed holdout), ~18 rep-hours a week back to calls that pay (89 × 12 min).
 
 ## Risk
 - **Switch off: none.** Output is byte-identical to 2.15.0 (golden-file test).
@@ -25,9 +25,9 @@ Deals with a running schedule restock within 30 days 96% of the time with no cal
 - **Switch on, wrong idea:** if a call on a schedule deal does add GP, we lose it on ~107 tasks a week. Upper bound from history ≈ £1.83 per task (~£10k a year); the holdout measures it.
 - **Precedence:** `env_overrides.json` wins over `routing.json` in both directions (tested). It has no routing keys today.
 
-## Nightly build of the file (needs an owner)
+## Nightly build of the file (owner settled: Merchant Ops)
 - `tools/build_suppressions.py` rewrites `input/suppressions.csv` from the schedules export, dated that day. It must run before the overnight routing run.
-- **Proposed:** Merchant Ops runs it as the first step of the routing job, in the same scheduler, so one can't run without the other. **Owner is your call** (Hana: "not my call. Greg's").
+- **Owner (Greg, Wed 16:13):** "my team runs it, first step of the routing job, same scheduler, as your page proposed." Merchant Ops runs it as the first step of the routing job, in the same scheduler, so one can't run without the other.
 - **The morning it doesn't run:** one missed night, yesterday's file is still used (schedules rarely change overnight). Two or more, every row is stale, nothing is suppressed and reps get their full lists, exactly as today. Each run logs a note when the switch is on and the file is missing, empty or stale, so it shows in the run logs.
 - Input stays one rep's file per run, as the routing README defines it. No new columns in this change.
 
@@ -48,7 +48,7 @@ Set `suppress_soldout_tasks` to `false` (or in `env_overrides.json`). Applies fr
 
 ## What I need from you
 1. ~~OK to bring it to Wednesday's review~~ (yes, Tue 10:31). Switch it on before the freeze if it passes at the review and Friday's gate.
-2. Who runs `build_suppressions.py` nightly (your team owns the file). To settle at Wed 15:00 with Hana in the room.
+2. ~~Who runs `build_suppressions.py` nightly~~ (Merchant Ops, as the first step of the routing job, same scheduler: Greg, Wed 16:13).
 3. ~~25% holdout~~ (yes, Tue 10:44).
 4. OK that I'm the named watcher for the stop numbers, Mondays, in #uk-soldouts.
 5. ~~Switch off during the freeze~~ (yes, Tue 10:54: off that day, tell Greg in writing).
